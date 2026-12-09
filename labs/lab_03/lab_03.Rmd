@@ -1,0 +1,73 @@
+---
+title: "lab_03"
+author: "Derek Willis"
+date: "2026-01-16"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## TASK: Load libraries
+
+```{r}
+# Turn off scientific notation
+options(scipen=999)
+
+# Load the tidyverse
+
+# Load janitor
+```
+
+## TASK: Load data and clean up the column names
+
+Load the two datasets we worked with in the pre_lab that are in the data folder: the Maryland payments to vendors and Maryland grants and loans AND, using janitor, change the column names so that they are lower-cased and any spaces are replaced with underscores.
+
+```{r}
+# Load in the Maryland state agency payments data, making sure that it correctly sets the datatypes using all of the rows
+
+# Load in the Maryland grants and loan data
+```
+
+## Answer questions
+
+Q1: You want to know how much money state agencies have paid to a particular sports team or organization, but to do that you'll need to find the variations of how that organization might be listed. Pick one -- the Ravens, the Orioles, the Naval Academy Athletic Association, the Maryland Jockey Club or another sports organization -- and write code to find rows where the vendor name contains the name you're searching for, starting with a simple word or phrase and then getting more complex if needed. Watch out for vendors that match your search but aren't the organization you want (there's an adult day care center with "RAVENS" in its name, for example). NOTE: you need to pick one that has at least some payments!
+
+HINT: you should use filter() just once, and inside your filter you want to look for the variations one at a time. Think "this version OR that version."
+
+When you have found as many as possible, save the result to a new dataframe called `sports_orgs`. Write the organization you picked, and how many records you found.
+
+A1:
+
+```{r}
+```
+
+Q2: Using that `sports_orgs` dataframe, write code to calculate the total amount of payments to that organization for each fiscal year. Which fiscal year had the largest total amount? Are there any aspects of the results that stand out to you? Look at the agency_name column, too: which state agencies are paying this organization, and what questions does that raise?
+
+A2:
+
+```{r}
+```
+
+Q3. The Whiting-Turner Contracting Company is one of the largest builders in Maryland, and has done work for the Maryland Stadium Authority, among other agencies. Use `filter()` and `str_detect()` to find state payments to Whiting-Turner and save them to a new dataframe. Then look carefully at that list - what cleaning will it require to ensure that you can standardize the vendor names? Are there vendors with "WHITING" in their name that aren't the construction company? Write a plan - not code for this step - describing how you would clean up the records so that the end result is that you'd have each unique vendor listed only once. You _can_ write code for this, but that's optional. What's required is a step-by-step process.
+
+A3.
+
+```{r}
+```
+
+Q4: The Maryland Stadium Authority gives grants to bring sporting events to the state and to support youth and amateur sports. Using the grants and loan data, filter the data to find grants from the Stadium Authority; you'll want to make sure that you locate all of them (remember that capitalization varies in the grantor column). Then calculate the total amount of money for each grantee. Write a sentence or two describing the top 10 grantees. Which one would you want to know more about, and why? Do you see any problems with the grantee or grantor names?
+
+A4:
+
+```{r}
+
+```
+
+Q5: Using the Maryland grants and loan data, write code to find all of the grants to YMCA organizations and produce a list of grantees along with the total amount they received. You'll see that some YMCAs appear under more than one name. Use `mutate()` and `case_when()` to create a new column with a single standardized name for each YMCA, then calculate the total for each standardized name. Which YMCA received the most state grant money? How different is that answer from what you got before you standardized the names?
+
+A5:
+
+```{r}
+```

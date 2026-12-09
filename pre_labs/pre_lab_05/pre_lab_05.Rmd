@@ -1,0 +1,175 @@
+---
+title: "pre_lab_05.Rmd"
+author: "derek willis"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Points to hit
+
+1.  Review of previous lab questions/problems.
+2.  Demonstration of PDF parsing with Tabula
+3.  Wide tables (one column per class) vs. long tables (one row per champion)
+
+### Task 1: Load libraries
+
+**Task** Run the following code in the gray-colored codeblock below -- not in the console -- to load the tidyverse library. To run the code, click the little green play button (left facing arrow) at the top right of the codeblock. In Rmarkdown data notebooks, we write code inside of codeblocks, and explanatory text in the white area outside of it.
+
+```{r}
+# turn off sci notation
+options(scipen=999)
+library(tidyverse)
+library(janitor)
+```
+
+## PDF Parsing with Tabula
+
+Tabula works best when tables in PDFs are clearly defined and have nicely-formatted information. Here's a pretty good example: the girls indoor track "honor roll" from the Maryland Public Secondary Schools Athletic Association (MPSSAA) winter record book, which lists every state team champion and runner-up since 1977. It's in this folder as `mpssaa_girls_indoor_track_honor_roll.pdf`.
+
+```{r, echo=FALSE}
+knitr::include_graphics(rep("images/mpssaa_track1.png"))
+```
+
+### Task 2: Download and Install Tabula
+
+**Task**: [Download and install Tabula](https://tabula.technology/). Tabula works much the same way as Open Refine does -- it works in the browser by spinning up a small webserver in your computer. Start it as you would any other desktop application, then go to <http://127.0.0.1:8080/> in your browser.
+
+When Tabula opens, you click browse to find the PDF on your computer somewhere, and then click import. After it imports, click autodetect tables. You'll see red boxes appear around what Tabula believes are the tables -- one on each of the four pages. You'll see it does a pretty good job at this.
+
+Now you can hit the green "Preview & Export Extracted Data" button on the top right. You should see the table laid out in rows and columns: Year, Class, Team Champion, Coach, 2nd Place, Coach and Site.
+
+You can now export that extracted table to a CSV file using the "Export" button. Move the CSV file into your pre_lab_05 folder (there's already a copy called `tabula-mpssaa_girls_indoor_track_honor_roll.csv` there, which you can replace with yours). And then we can read it into R:
+
+### Task 3: Load data
+
+**Task** Load the track data by running the following codeblock. Then filter out the extra header rows. Why are there extra header rows, and why is `year` a character column? What problems remain in the data? **Answer**
+
+```{r}
+track <- read_csv("tabula-mpssaa_girls_indoor_track_honor_roll.csv") |> clean_names()
+
+track <- track |>
+  filter(year != "Year")
+
+track
+```
+
+Pretty good - we're nearly good to go.
+
+## When it looks good, but needs a little fixing
+
+Here's a slightly more involved PDF, also from the MPSSAA winter record book: the honor roll of girls basketball state champions since 1996. It's in this folder as `mpssaa_girls_basketball_champions_1996_2025.pdf`. It has four tables side by side, one for each classification from 4A (the biggest schools) to 1A (the smallest):
+
+```{r, echo=FALSE}
+knitr::include_graphics(rep("images/mpssaa_bb1.png"))
+```
+
+### Task 4: Get it into Tabula
+
+**Task** Import the PDF into Tabula.
+
+Looks like a spreadsheet, right? Look closer: each champion's name and the title game score share a cell, the coach is on the next line with no year, and two seasons were cancelled by the COVID-19 pandemic.
+
+### Task 5: Draw a Box
+
+**Task** Using your cursor, draw a box across the table so it looks like the image below. Start with the 1996 row and leave out the "CLASS 4A" headers, which aren't lined up with the data.
+
+```{r, echo=FALSE}
+knitr::include_graphics(rep("images/mpssaa_bb2.png"))
+```
+
+### Task 6: Export the CSV file
+
+**Task** Preview the data using the "Stream" method, then export the CSV file to your pre_lab_05 folder and read it into R by running the following codeblock. What problems do you see with the data? **Answer**
+
+```{r}
+bb_champions <- read_csv("tabula-mpssaa_girls_basketball_champions_1996_2025.csv") |> clean_names()
+
+bb_champions
+```
+
+## Cleaning up the data in R
+
+The good news is that we have data we don't have to retype. The bad news is, we have a few things to fix, starting with the fact that the headers shouldn't be headers.
+
+### Task 7: Load the data without headers
+
+**Task** Load the data without headers by running the codeblock below. What problems remain? **Answer**
+
+```{r}
+bb_champions <- read_csv("tabula-mpssaa_girls_basketball_champions_1996_2025.csv", col_names = FALSE) |> clean_names()
+
+bb_champions
+```
+
+### Task 8: Change the headers to real names
+
+**Task** Run the codeblock below. What else do we need to do? **Answer**
+
+```{r}
+bb_champions <- read_csv("tabula-mpssaa_girls_basketball_champions_1996_2025.csv", col_names = FALSE) |>
+  clean_names() |>
+  rename(year = x1, class_4a = x2, class_3a = x3, class_2a = x4, class_1a = x5)
+
+bb_champions
+```
+
+### Task 9: Keep only the champion rows
+
+**Task** Run the codeblock below, which keeps only rows where the 4A column contains a score (digits, a hyphen, digits). How many rows are left, and why that number? What rows did we remove? If you wanted to keep the coaches, how might you do it? **Answer**
+
+```{r}
+bb_champions <- bb_champions |>
+  filter(str_detect(class_4a, "\\d+-\\d+"))
+
+bb_champions
+```
+
+### Task 10: Split the four classes and recombine
+
+We have four sets of champions here, one for each class. Let's split them apart and then recombine them vertically, using `select()` to grab (and rename) the columns we want, `mutate()` to add the class, and `bind_rows()` to stack them.
+
+**Task** Run the codeblock below. Look carefully at the results and identify any problems or issues. **Answer**
+
+```{r}
+class_4a <- bb_champions |> select(year, champion = class_4a) |> mutate(class = "4A")
+class_3a <- bb_champions |> select(year, champion = class_3a) |> mutate(class = "3A")
+class_2a <- bb_champions |> select(year, champion = class_2a) |> mutate(class = "2A")
+class_1a <- bb_champions |> select(year, champion = class_1a) |> mutate(class = "1A")
+
+bb_champions_combined <- bind_rows(class_4a, class_3a, class_2a, class_1a) |>
+  mutate(year = as.numeric(year))
+
+# View the result
+bb_champions_combined
+```
+
+### Task 11: Separate the school from the score
+
+**Task** Run the codeblock below, which uses `str_extract()` to pull the score into its own column and `str_remove()` to take it out of the school name. What does the `( OT)?` part of the pattern do? Look carefully at the results and identify any remaining problems or issues. **Answer**
+
+```{r}
+bb_champions_combined <- bb_champions_combined |>
+  mutate(
+    score = str_extract(champion, "\\d+-\\d+( OT)?"),
+    school = str_remove(champion, "\\d+-\\d+( OT)?") |> str_trim()
+  )
+
+# View the result
+bb_champions_combined
+```
+
+### Task 12: Remove the periods in school and count titles
+
+**Task** Run the codeblock below. Why do we need the two backslashes in `"\\."`? Which school has won the most titles since 1996? Do you see any schools that appear twice under slightly different names? **Answer**
+
+```{r}
+bb_champions_combined <- bb_champions_combined |>
+  mutate(school = str_remove_all(school, "\\."))
+
+bb_champions_combined |>
+  count(school, sort = TRUE)
+```

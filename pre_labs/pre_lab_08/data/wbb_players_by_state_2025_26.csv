@@ -1,0 +1,55 @@
+state_code,state_name,state_abbr,players,d1_players,d2_players,d3_players,players_in_state
+1,Alabama,AL,172,64,53,45,85
+2,Alaska,AK,25,9,12,4,9
+4,Arizona,AZ,134,47,47,40,6
+5,Arkansas,AR,167,59,73,35,81
+6,California,CA,837,269,315,253,439
+8,Colorado,CO,224,56,102,66,59
+9,Connecticut,CT,261,40,44,177,74
+10,Delaware,DE,59,9,20,30,13
+11,District of Columbia,DC,18,11,3,4,0
+12,Florida,FL,390,163,134,91,81
+13,Georgia,GA,480,178,178,120,210
+15,Hawaii,HI,40,6,13,21,1
+16,Idaho,ID,61,32,17,12,11
+17,Illinois,IL,691,201,122,367,290
+18,Indiana,IN,336,104,62,170,136
+19,Iowa,IA,196,50,48,98,94
+20,Kansas,KS,104,43,51,10,25
+21,Kentucky,KY,190,74,38,78,87
+22,Louisiana,LA,110,60,18,31,39
+23,Maine,ME,114,11,9,94,79
+24,Maryland,MD,367,126,87,154,103
+25,Massachusetts,MA,513,70,47,396,271
+26,Michigan,MI,389,85,129,175,241
+27,Minnesota,MN,536,112,159,265,289
+28,Mississippi,MS,112,44,32,36,57
+29,Missouri,MO,209,84,71,54,87
+30,Montana,MT,44,19,17,8,16
+31,Nebraska,NE,75,34,25,16,28
+32,Nevada,NV,48,24,16,8,2
+33,New Hampshire,NH,108,11,13,84,39
+34,New Jersey,NJ,617,147,96,374,225
+35,New Mexico,NM,41,13,23,5,10
+36,New York,NY,1095,194,178,722,719
+37,North Carolina,NC,504,123,193,188,290
+38,North Dakota,ND,55,11,32,12,31
+39,Ohio,OH,687,156,203,328,395
+40,Oklahoma,OK,221,71,128,22,104
+41,Oregon,OR,130,46,28,56,44
+42,Pennsylvania,PA,1012,137,268,607,726
+44,Rhode Island,RI,53,14,8,31,6
+45,South Carolina,SC,186,44,124,18,91
+46,South Dakota,SD,63,24,32,7,30
+47,Tennessee,TN,277,102,113,62,117
+48,Texas,TX,939,362,251,324,452
+49,Utah,UT,68,36,20,12,33
+50,Vermont,VT,70,6,5,59,28
+51,Virginia,VA,435,130,103,202,189
+53,Washington,WA,272,94,88,90,83
+54,West Virginia,WV,97,8,63,26,62
+55,Wisconsin,WI,486,90,102,294,247
+56,Wyoming,WY,26,4,16,6,1
+66,Guam,GU,1,0,0,1,0
+72,Puerto Rico,PR,17,7,4,6,0
+78,U.S. Virgin Islands,VI,1,1,0,0,0

@@ -1,0 +1,257 @@
+# Data Cleaning Part II: Janitor
+
+The necessary bane of every data journalist's existence is data cleaning.
+
+Every developer, every data system, every agency, they all have opinions about how data gets collected. Some decisions make sense from the outside. Some decisions are based entirely on internal politics: who is creating the data, how they are creating it, why they are creating it. Is it automated? Is it manual? Are data normalized? Are there free form fields where users can just type into or does the system restrict them to choices?
+
+Your journalistic questions -- what you want the data to tell you -- are almost never part of that equation.
+
+So cleaning data is the process of fixing issues in your data so you can answer the questions you want to answer. Data cleaning is a critical step that you can't skip. A standard metric is that 80 percent of the time working with data will be spent cleaning and verifying data, and 20 percent the more exciting parts like analysis and visualization.
+
+The tidyverse has a lot of built-in tools for data cleaning. We're also going to make use of a new library, called `janitor` that has a bunch of great functions for cleaning data. Let's load those now.
+
+```{r}
+#| output: false
+library(tidyverse)
+library(janitor)
+```
+
+For this chapter, we're going to work with data you've seen before -- the 2025-26 women's college basketball rosters -- but in a very different form. In the earlier chapters, we used a version of this data that had already been cleaned by the students who built it. This time we'll start with what the data looked like *before* that cleaning: the information as it appeared on more than 1,000 team websites, each of which had its own way of writing things down.
+
+```{r}
+rosters <- read_csv("data/wbb_rosters_2025_26_raw.csv")
+```
+
+There are a number of issues with this data set that might get in the way of asking questions and receiving accurate answers. They are:
+
+-   The column names have spaces, periods and even a `#` in them. This isn't a deal-breaker, but it does require that you do some things differently when writing code, and ideally you don't want those characters in your column names.
+-   Inconsistent capitalization in the hometown and high school columns. This issue will ruin your ability to count and add things using those columns.
+-   Heights are written many different ways: "5'10\"", "5-10", "5' 10''", "5'-10\"" and more. And they're text, so we can't calculate an average or find the tallest player.
+-   The class or year column is a mess: the same class can be "Fr.", "Freshman", "FR", "Fy.", "First Year", "R-Fr." and more, and some teams use graduation years like "'28" instead.
+
+Let's get cleaning. Our goal will be to build up one block of code that does all the necessary cleaning in order to answer this question: which Division I team has the tallest roster, on average, and how many freshmen does it have?
+
+## Cleaning headers
+
+One of the first places we can start with cleaning data is cleaning the column names (or headers).
+
+Every system has their own way of recording headers, and every developer has their own thoughts of what a good idea is within it. R is most happy when headers are lower case, without special characters.
+
+If column headers start with a number, or have a space in between two words, you have to set them off with backticks when using them in a function. Generally speaking, we want one word (or words separated by an underscore), all lowercase, that don't start with numbers.
+
+The `janitor` library makes fixing headers trivially simple with the function `clean_names()`
+
+```{r}
+#| warning: false
+# cleaning function
+cleaned_rosters <- rosters |>
+  clean_names()
+
+# display the cleaned dataset
+cleaned_rosters
+```
+
+This function changed `NCAA ID` to `ncaa_id`, `Home State` to `home_state` and `#` to `number`, and generally got rid of capital letters and punctuation and replaced spaces with underscores. But some names, like `pos`, `ht` and `yr`, are still abbreviations that might not be obvious to someone reading our code. If we wanted to rename a column, we can use a tidyverse function `rename()` to do that. Let's change those three. NOTE: when using `rename()`, the *new* name comes first.
+
+```{r}
+# cleaning function
+cleaned_rosters <- rosters |>
+  clean_names() |> 
+  rename(position = pos, height = ht, year = yr)
+
+# display the cleaned dataset
+cleaned_rosters
+```
+
+## Changing capitalization
+
+Right now the `hometown` and `high_school` columns have inconsistent capitalization: a few teams list their players' high schools in all capital letters, while most don't. We can fix that using a mutate statement and a function that changes the case of text called `str_to_upper()`. We'll use the same columns, overwriting what's in there since all we're doing is changing case.
+
+```{r}
+# cleaning function
+cleaned_rosters <- rosters |>
+  clean_names() |> 
+  rename(position = pos, height = ht, year = yr) |> 
+  mutate(hometown = str_to_upper(hometown), high_school = str_to_upper(high_school))
+
+# display the cleaned dataset
+cleaned_rosters
+```
+
+What this does is make it so that using `group_by` will result in fewer rows due to inconsistent capitalization. It won't fix misspellings, but working off a single case style definitely helps.
+
+## Duplicates
+
+One of the most difficult problems to fix in data is duplicate records in the data. They can creep in with bad joins, bad data entry practices, mistakes -- all kinds of reasons. A duplicated record isn't always there because of an error, but you need to know if it's there before making that determination.
+
+So the question is, do we have any records repeated?
+
+Here we'll use a function called `get_dupes` from the janitor library to check for fully repeated records in our cleaned data set.
+
+```{r}
+cleaned_rosters |>
+  get_dupes()
+```
+
+And the answer is no -- no two rows are identical. That's good news, but it's not the end of the story. `get_dupes()` can also check whether certain columns are repeated. What if we look for players who share a name?
+
+```{r}
+cleaned_rosters |>
+  get_dupes(name)
+```
+
+There are players with the same name on different teams. Are they duplicates? Almost certainly not -- they're different people who happen to share a name, at different schools, with different hometowns. But this is why you never assume that two records with the same name are the same person, or that they are different people. That's a question for reporting, and it's a problem we'll come back to when we combine rosters from different seasons.
+
+If we did find true duplicates, we could fix this by adding the function `distinct()` to our cleaning script. This will keep only one copy of each unique record in our table. It doesn't hurt to include it, so let's add it:
+
+```{r}
+# cleaning function
+cleaned_rosters <- rosters |>
+  clean_names() |> 
+  rename(position = pos, height = ht, year = yr) |> 
+  mutate(hometown = str_to_upper(hometown), high_school = str_to_upper(high_school)) |> 
+  distinct()
+
+# display the cleaned dataset
+cleaned_rosters
+```
+
+## Cleaning strings
+
+The rest of the problems with this data set all have to do with inconsistent format of values in a few of the columns. To fix these problems, we're going to make use of mutate() in concert with "string functions" -- special functions that allow us to clean up columns stored as character strings. The tidyverse package `stringr` has lots of useful string functions, more than we'll learn in this chapter.
+
+Let's start with the height column. Let's see how many different ways teams write heights:
+
+```{r}
+cleaned_rosters |>
+  group_by(height) |>
+  summarise(count = n()) |>
+  arrange(height)
+```
+
+That's a lot of variation for something as simple as height. But notice what all of those versions have in common: they all have a number of feet, followed by some punctuation, followed by a number of inches. If we threw away everything that isn't a number, "5'10\"" and "5-10" and "5' 10''" would all become "510". The first digit is feet and the rest is inches.
+
+We can do exactly that with a function called `str_remove_all()`, which removes every part of a string that matches a pattern. The pattern `"[^0-9]"` means "any character that isn't a digit from 0 to 9" (the `^` inside square brackets means "not"). Then we'll use another string function, `str_sub()`, which extracts part of a string based on the position of its characters, to split our digits into feet and inches:
+
+```{r}
+# cleaning function
+cleaned_rosters <- rosters |>
+  clean_names() |> 
+  rename(position = pos, height = ht, year = yr) |> 
+  mutate(hometown = str_to_upper(hometown), high_school = str_to_upper(high_school)) |> 
+  distinct() |>
+  mutate(height_digits = str_remove_all(height, "[^0-9]")) |>
+  mutate(
+    feet = as.numeric(str_sub(height_digits, start=1L, end=1L)),
+    inches = as.numeric(str_sub(height_digits, start=2L))
+  ) |>
+  mutate(total_inches = feet * 12 + inches)
+
+# display the cleaned dataset
+cleaned_rosters |> select(name, height, height_digits, feet, inches, total_inches)
+```
+
+Let's break down those lines of code. The first `mutate` creates a new column called `height_digits` with just the numbers. The second says: take the first character of `height_digits` (from position 1L to position 1L) and make it a number called `feet`, then take everything from the second character to the end and make it a number called `inches`. `as.numeric()` turns text like "10" into the number 10, so we can do math with it. Finally, we multiply the feet by 12 and add the inches to get each player's height in inches.
+
+This works because nobody in women's college basketball is 10 feet tall -- the feet part is always one digit. It's a good example of how knowing your subject helps you clean data. Let's check our work by looking at the shortest and tallest players:
+
+```{r}
+cleaned_rosters |>
+  arrange(desc(total_inches)) |>
+  select(team, name, height, total_inches)
+```
+
+```{r}
+cleaned_rosters |>
+  arrange(total_inches) |>
+  select(team, name, height, total_inches)
+```
+
+Players from 4-foot-11 to 6-foot-10 seem reasonable. Some players have `NA` for height because their team's website didn't list one.
+
+Now for the year column. Let's see what we're dealing with:
+
+```{r}
+cleaned_rosters |>
+  group_by(year) |>
+  summarise(count = n()) |>
+  arrange(desc(count))
+```
+
+There are dozens of variations. To standardize them, we're going to use `case_when()`, a function that lets us say if a value meets a certain condition, then change it to something else. First, let's handle the teams that list graduation years instead of classes. In the 2025-26 season, a player in the class of 2029 is a freshman, the class of 2028 are sophomores and so on. For those, we know the exact values, so we can match them exactly with `==`:
+
+```{r}
+# cleaning function
+cleaned_rosters <- rosters |>
+  clean_names() |> 
+  rename(position = pos, height = ht, year = yr) |> 
+  mutate(hometown = str_to_upper(hometown), high_school = str_to_upper(high_school)) |> 
+  distinct() |>
+  mutate(height_digits = str_remove_all(height, "[^0-9]")) |>
+  mutate(
+    feet = as.numeric(str_sub(height_digits, start=1L, end=1L)),
+    inches = as.numeric(str_sub(height_digits, start=2L))
+  ) |>
+  mutate(total_inches = feet * 12 + inches) |>
+  mutate(class = case_when(
+    year == "'29" ~ "Freshman",
+    year == "'28" ~ "Sophomore",
+    year == "'27" ~ "Junior",
+    year == "'26" ~ "Senior",
+    .default = NA
+  ))
+
+# display the rows we changed
+cleaned_rosters |> filter(!is.na(class)) |> group_by(year, class) |> summarise(count = n())
+```
+
+What the code above says, in English, is this: Look at all the values in the year column. If the value is "'29", then (that's what the "\~" means, then) put "Freshman" in the new class column. Same for the other years. If it's anything other than that (that's what `.default` means, otherwise), then put NA in the class column.
+
+That handled 36 players. For the other 15,000 or so, writing out every exact value would take forever. Instead, we can solve the problem with something more generalizable, using the function str_detect(), which allows us to search parts of words. First we'll make an uppercase version of the year so we don't have to worry about capitalization. Then we'll look for patterns: any year with "FR" or "FY" or "FIRST" in it is a freshman -- that catches "Fr.", "FR", "Freshman", "R-Fr.", "Redshirt Freshman", "Fy.", "First Year" and more. The `|` means "or", just like in a filter.
+
+```{r}
+# cleaning function
+cleaned_rosters <- rosters |>
+  clean_names() |> 
+  rename(position = pos, height = ht, year = yr) |> 
+  mutate(hometown = str_to_upper(hometown), high_school = str_to_upper(high_school)) |> 
+  distinct() |>
+  mutate(height_digits = str_remove_all(height, "[^0-9]")) |>
+  mutate(
+    feet = as.numeric(str_sub(height_digits, start=1L, end=1L)),
+    inches = as.numeric(str_sub(height_digits, start=2L))
+  ) |>
+  mutate(total_inches = feet * 12 + inches) |>
+  mutate(year_upper = str_to_upper(year)) |>
+  mutate(class = case_when(
+    year == "'29" ~ "Freshman",
+    year == "'28" ~ "Sophomore",
+    year == "'27" ~ "Junior",
+    year == "'26" ~ "Senior",
+    str_detect(year_upper, "GR|5TH|FIFTH|6TH|GS") ~ "Graduate",
+    str_detect(year_upper, "FR|FY|F\\.Y|FIRST|1ST|RF|^F$") ~ "Freshman",
+    str_detect(year_upper, "SO") ~ "Sophomore",
+    str_detect(year_upper, "JR|JUNIOR") ~ "Junior",
+    str_detect(year_upper, "SR|SENIOR") ~ "Senior",
+    .default = NA
+  ))
+
+# display the cleaned dataset
+cleaned_rosters |> group_by(class) |> summarise(count = n())
+```
+
+A few things to notice about this. First, order matters: `case_when` checks each line in turn and stops at the first match, so a value that matches more than one pattern gets the category from the first line it matches. We check for graduate students first so that a value like "Gr./Sr." would count as a graduate student, not a senior. Second, some patterns need special characters: `"^F$"` means a value that is *exactly* "F" (the `^` means "starts with" and the `$` means "ends with"), and `"F\\.Y"` matches "F.Y" -- the period has a special meaning in patterns, so we have to put two backslashes in front of it to say we mean an actual period. Third, we've made a decision here: we're treating "Redshirt Freshman" as a freshman, which ignores the redshirt. Depending on your story, you might want a separate column for that.
+
+And finally, there's one player whose class is still NA. Let's find out why:
+
+```{r}
+cleaned_rosters |>
+  filter(is.na(class)) |>
+  select(team, name, year)
+```
+
+"Sixth Year" didn't match any of our patterns. Should a sixth-year player be a "Graduate"? Probably -- add "SIXTH" to the graduate line and run it again. Always check what your `case_when` didn't catch.
+
+We've gotten the height and class data as clean as we need, and now we can answer our question: which Division I team has the tallest roster, on average, and how many freshmen does it have? A good rule of thumb is that you should only spend time cleaning fields that are critical to the specific analysis you want to do -- we didn't touch the position, hometown or previous school columns, because our question doesn't need them.
+
+How did we do? The students who built this dataset did their own, more thorough cleaning, and the version of the data we used in earlier chapters has their `total_inches` and `year_clean` columns. Our much simpler code matches their heights for all but one player, and actually recovers heights for a few dozen players where their cleaning didn't -- some team websites put the word "Height" in front of the number, which our approach just throws away. Comparing your cleaning to another version of the data, when you have one, is a great way to check your work.

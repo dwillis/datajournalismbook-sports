@@ -1,0 +1,364 @@
+team,conference,win_pct,three_point_rate,turnovers_per_game,assists_per_game,power_conference
+Abilene Christian,WAC,0.686,42.3,15.1,14.2,Other
+Air Force,Mountain West,0.457,33.1,12.9,11.3,Other
+Akron,MAC,0.226,41.4,18.8,12.3,Other
+Alabama,SEC,0.686,39.3,14.9,13.7,Power
+Alabama A&M,SWAC,0.667,26.8,19.2,10.7,Other
+Alabama State,SWAC,0.531,26.1,23.6,10.6,Other
+Albany (NY),America East,0.467,34.6,15.1,13.3,Other
+Alcorn State,SWAC,0.548,34,18.6,13.7,Other
+American,Patriot,0.233,40.8,15,11.7,Other
+Appalachian State,Sun Belt,0.367,34.2,16,14.1,Other
+Arizona,Big 12,0.4,24.2,16.4,14.7,Power
+Arizona State,Big 12,0.686,26.2,16.6,14.7,Power
+Arkansas,SEC,0.375,37.1,16.6,12,Power
+Arkansas State,Sun Belt,0.73,50.1,17.3,14.7,Other
+Arkansas–Pine Bluff,SWAC,0.484,28,19.1,11.8,Other
+Army,Patriot,0.765,38.2,12.9,15,Other
+Auburn,SEC,0.469,29.3,16.2,9.4,Power
+Austin Peay,ASUN,0.576,37.4,15.9,13.1,Other
+Ball State,MAC,0.788,35.3,17.1,19.6,Other
+Baylor,Big 12,0.735,38.5,16.7,14.8,Power
+Bellarmine,ASUN,0.063,36.4,20.2,8.3,Other
+Belmont,MVC,0.625,40.4,12.9,13.4,Other
+Bethune-Cookman,SWAC,0.212,26.2,20.4,9.6,Other
+Binghamton,America East,0.606,30.3,15.6,11.1,Other
+Boise State,Mountain West,0.735,30.3,15.1,15.9,Other
+Boston College,ACC,0.161,38,14.3,12.5,Power
+Boston University,Patriot,0.355,33.7,14.9,14.1,Other
+Bowling Green,MAC,0.548,40.9,16.8,14.2,Other
+Bradley,MVC,0.606,38.1,13.4,13.8,Other
+Brigham Young,Big 12,0.684,41.6,16.9,14.3,Power
+Brown,Ivy League,0.593,38.2,15.9,12.3,Other
+Bryant,America East,0.6,30.7,14.8,15,Other
+Bucknell,Patriot,0.367,37.4,14.5,11.5,Other
+Buffalo,MAC,0.1,28.3,20.7,11.7,Other
+Butler,Big East,0.387,37.5,18,14.4,Other
+Cal Poly,Big West,0.133,28,20.1,10.6,Other
+Cal State Bakersfield,Big West,0.233,33.1,15.9,9.4,Other
+Cal State Fullerton,Big West,0.563,22.2,17.3,14.1,Other
+Cal State Northridge,Big West,0.333,43,20.3,12.6,Other
+California,ACC,0.583,39.3,15.8,15.8,Power
+California Baptist,WAC,0.676,43.4,14.8,15.3,Other
+Campbell,CAA,0.625,33.2,16.3,11.2,Other
+Canisius,MAAC,0.172,30.3,23.6,11.2,Other
+Central Arkansas,ASUN,0.656,43.4,13.5,13.1,Other
+Central Connecticut State,NEC,0.069,23.5,16.9,9.4,Other
+Central Michigan,MAC,0.6,25.1,18.5,13.2,Other
+Charleston Southern,Big South,0.267,46.9,16.9,11.3,Other
+Charlotte,AAC,0.438,31,17,11.8,Other
+Chattanooga,SoCon,0.645,35.7,15,11.4,Other
+Chicago State,NEC,0.281,27.4,17.9,11.4,Other
+Cincinnati,Big 12,0.355,26,16.8,12.6,Power
+Clemson,ACC,0.636,41,13.1,13,Power
+Cleveland State,Horizon,0.722,33.6,17.1,13.7,Other
+Coastal Carolina,Sun Belt,0.438,41,17.9,12.5,Other
+Colgate,Patriot,0.226,32.7,16.2,10.7,Other
+College of Charleston,CAA,0.818,34,12.4,13.2,Other
+Colorado,Big 12,0.647,25.2,16.4,13.6,Power
+Colorado State,Mountain West,0.771,36,10.5,11.8,Other
+Columbia,Ivy League,0.758,34.4,16.7,16.4,Other
+Connecticut,Big East,0.974,36.1,12.6,23.2,Other
+Coppin State,MEAC,0.303,32.5,22.3,10.5,Other
+Cornell,Ivy League,0.333,34,15.5,13.8,Other
+Creighton,Big East,0.516,44,13.8,15.1,Other
+Dartmouth,Ivy League,0.37,40.5,15.9,12.7,Other
+Davidson,Atlantic 10,0.636,39,15.5,12.9,Other
+Dayton,Atlantic 10,0.548,32.2,18.4,11.4,Other
+Delaware,C-USA,0.406,32.1,18.1,10,Other
+Delaware State,MEAC,0.233,25.6,19.8,10.7,Other
+Denver,Summit League,0.367,39.3,16.1,11.9,Other
+DePaul,Big East,0.25,31.9,16.2,16.3,Other
+Detroit Mercy,Horizon,0.226,29.9,16,10.8,Other
+Drake,MVC,0.375,36.1,16.4,17.9,Other
+Drexel,CAA,0.656,27.1,12,15.5,Other
+Duke,ACC,0.75,30.2,14.8,17.3,Power
+Duquesne,Atlantic 10,0.387,35.7,19.2,11.1,Other
+East Carolina,AAC,0.688,29.8,15.1,14.1,Other
+East Tennessee State,SoCon,0.581,34.7,13.5,9.5,Other
+East Texas A&M,Southland,0.433,34.1,15,14.7,Other
+Eastern Illinois,OVC,0.129,36.4,17.3,10.9,Other
+Eastern Kentucky,ASUN,0.735,40.8,13.5,15.2,Other
+Eastern Michigan,MAC,0.448,34.8,16.8,13.4,Other
+Eastern Washington,Big Sky,0.455,35.3,15.8,12.2,Other
+Elon,CAA,0.5,30.6,17.3,13.1,Other
+Evansville,MVC,0.286,36.5,15.7,14.9,Other
+Fairfield,MAAC,0.848,51.4,13.3,17.2,Other
+FDU,NEC,0.857,44.4,13.2,13.7,Other
+Florida,SEC,0.545,31.4,16.9,13.3,Power
+Florida A&M,SWAC,0.29,22.6,18,9.5,Other
+Florida Atlantic,AAC,0.438,37.6,17.9,12.1,Other
+Florida Gulf Coast,ASUN,0.5,39.2,16.8,12.5,Other
+Florida International,C-USA,0.636,30.1,19.8,11.7,Other
+Florida State,ACC,0.323,38.3,15.2,11.9,Power
+Fordham,Atlantic 10,0.333,30.6,18,11.4,Other
+Fresno State,Mountain West,0.455,26.3,16.5,10.6,Other
+Furman,SoCon,0.581,29,17.9,13.1,Other
+Gardner-Webb,Big South,0.387,41.6,18.1,10.8,Other
+George Mason,Atlantic 10,0.697,30.8,12.8,11.9,Other
+George Washington,Atlantic 10,0.5,32.2,15.7,11.4,Other
+Georgetown,Big East,0.452,34.3,17.1,11.7,Other
+Georgia,SEC,0.688,33.7,14,13.8,Power
+Georgia Southern,Sun Belt,0.742,36.4,14.1,12.9,Other
+Georgia State,Sun Belt,0.323,38.2,14.2,11.5,Other
+Georgia Tech,ACC,0.424,29.9,16.9,15,Power
+Gonzaga,WCC,0.706,30.6,17.3,16.9,Other
+Grambling,SWAC,0.406,28.1,18.6,12.8,Other
+Grand Canyon,Mountain West,0.406,37,17.7,13,Other
+Green Bay,Horizon,0.735,32.1,13,17.3,Other
+Hampton,CAA,0.323,35.3,14.1,12.4,Other
+Harvard,Ivy League,0.625,33.6,15.8,13.2,Other
+Hawaii,Big West,0.667,36.7,16.9,12.2,Other
+High Point,Big South,0.818,39.5,14.6,14.9,Other
+Hofstra,CAA,0.333,30.9,15.9,11,Other
+Holy Cross,Patriot,0.697,33.2,14.6,14.7,Other
+Houston,Big 12,0.233,27.2,18.7,10.4,Power
+Houston Christian,Southland,0.276,38.4,18.8,12,Other
+Howard,MEAC,0.765,24.6,15,11.6,Other
+Idaho,Big Sky,0.829,32.8,15.3,13.7,Other
+Idaho State,Big Sky,0.633,24.8,16.1,13.4,Other
+Illinois,Big Ten,0.647,28.1,12.4,15.4,Power
+Illinois State,MVC,0.632,31.9,14.1,16.1,Other
+Illinois–Chicago,MVC,0.438,22.5,12.9,12.9,Other
+Incarnate Word,Southland,0.433,41.7,17,11.6,Other
+Indiana,Big Ten,0.563,35.9,15.5,12.6,Power
+Indiana State,MVC,0.313,29.9,15.6,13,Other
+Iona,MAAC,0.625,32.9,13.9,12.7,Other
+Iowa,Big Ten,0.794,31.5,15.1,20.7,Power
+Iowa State,Big 12,0.688,37.3,12.6,20,Power
+IU Indy,Horizon,0.452,34.4,16.7,10.8,Other
+Jackson State,SWAC,0.387,33.3,18.7,11.8,Other
+Jacksonville,ASUN,0.727,26.6,15.9,11.8,Other
+Jacksonville State,C-USA,0.5,43.4,14.4,10.4,Other
+James Madison,Sun Belt,0.743,32,15.1,15.2,Other
+Kansas,Big 12,0.611,30.9,16.2,14.5,Power
+Kansas City,Summit League,0.233,25,14.9,12.8,Other
+Kansas State,Big 12,0.514,37.3,14.7,15,Power
+Kennesaw State,C-USA,0.433,22.8,20.1,12.3,Other
+Kent State,MAC,0.484,30.7,18.5,13.3,Other
+Kentucky,SEC,0.694,40.5,13.2,16.9,Power
+La Salle,Atlantic 10,0.576,28.4,16,13.9,Other
+Lafayette,Patriot,0.367,38.7,13.8,11.4,Other
+Lamar,Southland,0.645,27.7,17.6,11.5,Other
+Le Moyne,NEC,0.364,38.6,17.9,10.6,Other
+Lehigh,Patriot,0.531,49.1,15.7,14.9,Other
+Liberty,C-USA,0.581,34.5,16.8,13.5,Other
+Lindenwood,OVC,0.758,39.1,13.1,16,Other
+Lipscomb,ASUN,0.333,43.9,18.5,10.3,Other
+Little Rock,OVC,0.484,27.4,15.2,10.2,Other
+Long Beach State,Big West,0.167,36,18.2,12,Other
+Long Island University,NEC,0.656,36.1,16.2,13.5,Other
+Longwood,Big South,0.677,31.5,17.2,14.6,Other
+Louisiana,Sun Belt,0.161,21.6,18.7,9.2,Other
+Louisiana State,SEC,0.829,21.6,14.6,18.1,Power
+Louisiana Tech,C-USA,0.788,35.6,16,15.8,Other
+Louisiana–Monroe,Sun Belt,0.515,27.8,17.3,13.2,Other
+Louisville,ACC,0.784,33.6,13.4,16.9,Power
+Loyola (IL),Atlantic 10,0.471,32.5,15.8,11.7,Other
+Loyola (MD),Patriot,0.4,27.9,17,12.2,Other
+Loyola Marymount,WCC,0.677,27.5,13.2,14.1,Other
+Maine,America East,0.594,34.9,11.4,13.2,Other
+Manhattan,MAAC,0.355,24.1,18.2,14.5,Other
+Marist,MAAC,0.355,36.1,16.4,11.3,Other
+Marquette,Big East,0.6,35,16.5,17.2,Other
+Marshall,Sun Belt,0.757,44.3,15.1,13.7,Other
+Maryland,Big Ten,0.727,31.7,15.3,16.1,Power
+UMBC,America East,0.531,27.1,15.2,9.9,Other
+Maryland–Eastern Shore,MEAC,0.571,22.8,20.2,10.5,Other
+Massachusetts,MAC,0.767,29.1,14.6,16,Other
+Massachusetts–Lowell,America East,0.276,44,16.9,9.6,Other
+McNeese,Southland,0.829,24.6,10.7,14.2,Other
+Memphis,AAC,0.323,24.6,16.8,12.6,Other
+Mercer,SoCon,0.567,29.2,15.1,11.5,Other
+Mercyhurst,NEC,0.469,49.2,14.8,12.6,Other
+Merrimack,MAAC,0.594,36.5,17.1,14.4,Other
+Miami (FL),ACC,0.545,31.4,14.2,13.6,Power
+Miami (OH),MAC,0.8,42.7,15.6,15.9,Other
+Michigan,Big Ten,0.8,29.7,14.5,17,Power
+Michigan State,Big Ten,0.719,31.9,13.1,17.6,Power
+Middle Tennessee,C-USA,0.515,40.7,16.9,10.4,Other
+Milwaukee,Horizon,0.25,38.1,16.2,12.2,Other
+Minnesota,Big Ten,0.727,29.1,11.2,16.3,Power
+Mississippi,SEC,0.667,28,14.1,14.2,Power
+Mississippi State,SEC,0.581,29.3,15.5,14.1,Power
+Mississippi Valley State,SWAC,0.258,31.2,21.8,9.8,Other
+Missouri,SEC,0.5,42.8,16.1,12.9,Power
+Missouri State,C-USA,0.639,25.4,17.8,12.2,Other
+Monmouth,CAA,0.636,33.8,16.4,11.8,Other
+Montana,Big Sky,0.29,51.3,14.4,11.1,Other
+Montana State,Big Sky,0.771,38.2,15.4,15,Other
+Morehead State,OVC,0.545,46.8,16.4,14.2,Other
+Morgan State,MEAC,0.161,27.4,18.5,10.4,Other
+Mount St. Mary's,MAAC,0.5,33.3,17.7,12.1,Other
+Murray State,MVC,0.886,39.9,13.1,14.5,Other
+Navy,Patriot,0.71,38.1,13.3,14.9,Other
+NC State,ACC,0.656,28.6,12.8,14.2,Power
+Nebraska,Big Ten,0.594,36.1,13.8,18.2,Power
+Nevada,Mountain West,0.323,24.5,16,10.7,Other
+Nevada–Las Vegas,Mountain West,0.656,35.2,13.1,13.4,Other
+New Hampshire,America East,0.333,32,15.4,9.8,Other
+New Haven,NEC,0.241,31.1,17.4,13.1,Other
+New Mexico,Mountain West,0.688,39.8,14.8,12,Other
+New Mexico State,C-USA,0.3,24,21.1,11.7,Other
+New Orleans,Southland,0.1,30.7,19.3,11.6,Other
+Niagara,MAAC,0.034,27.6,23.3,8.8,Other
+Nicholls State,Southland,0.484,27.4,15.2,11.5,Other
+NJIT,America East,0.594,35.7,15.5,12.4,Other
+Norfolk State,MEAC,0.545,32.8,17.1,12,Other
+North Alabama,ASUN,0.548,33.4,15.9,14.3,Other
+North Carolina,ACC,0.778,37.2,14.4,15.5,Power
+North Carolina A&T,CAA,0.4,31.7,20.1,13,Other
+North Carolina Central,MEAC,0.31,26.9,22,11.4,Other
+North Dakota,Summit League,0.226,47.7,19.4,11.1,Other
+North Dakota State,Summit League,0.853,29.6,11.7,13.3,Other
+North Florida,ASUN,0.3,39.1,18.7,12.8,Other
+North Texas,AAC,0.576,25.9,16.7,12,Other
+Northeastern,CAA,0.241,26.7,17.4,10.9,Other
+Northern Arizona,Big Sky,0.313,32.4,16.8,13,Other
+Northern Colorado,Big Sky,0.676,35.1,17.9,12.9,Other
+Northern Illinois,MAC,0.233,31.4,17.4,11.5,Other
+Northern Iowa,MVC,0.563,36.2,14.1,13.3,Other
+Northern Kentucky,Horizon,0.469,40,15.4,11.5,Other
+Northwestern,Big Ten,0.276,30.4,15.8,17.5,Power
+Northwestern State,Southland,0.563,38.7,17.8,12.6,Other
+Notre Dame,ACC,0.694,28.3,13.2,14,Power
+Oakland,Horizon,0.323,37.3,16.3,12.4,Other
+Ohio,MAC,0.563,49.1,17.5,13.6,Other
+Ohio State,Big Ten,0.771,34.8,13.8,17.8,Power
+Oklahoma,SEC,0.765,31.4,16.4,19.6,Power
+Oklahoma State,Big 12,0.706,40.9,13.8,17.3,Power
+Old Dominion,Sun Belt,0.563,27.9,17.9,12.4,Other
+Omaha,Summit League,0.182,43.2,19.4,10.4,Other
+Oral Roberts,Summit League,0.5,26.8,15.2,11.8,Other
+Oregon,Big Ten,0.639,32,14.9,16.6,Power
+Oregon State,WCC,0.657,31.3,14.4,13,Other
+Pacific,WCC,0.367,38.8,17.1,14.1,Other
+Penn State,Big Ten,0.379,32.9,18.3,16.4,Power
+Pennsylvania,Ivy League,0.63,39,14.5,14.8,Other
+Pepperdine,WCC,0.618,36.9,16.4,15.7,Other
+Pittsburgh,ACC,0.258,27.8,16,12.4,Power
+Portland,WCC,0.571,35.5,17.4,16.8,Other
+Portland State,Big Sky,0.194,28.7,17.1,11.6,Other
+Prairie View A&M,SWAC,0.067,35.9,20.3,8.6,Other
+Presbyterian,Big South,0.1,26,21.3,7.9,Other
+Princeton,Ivy League,0.867,32.7,12.9,14.3,Other
+Providence,Big East,0.455,29.1,16.5,11.5,Other
+Purdue,Big Ten,0.433,36.4,15.6,15.2,Power
+Purdue Fort Wayne,Horizon,0.6,38.1,14.3,12.4,Other
+Queens (NC),ASUN,0.333,36.6,17.1,10.6,Other
+Quinnipiac,MAAC,0.794,36.6,12.1,15.9,Other
+Radford,Big South,0.639,37.1,15.3,13.6,Other
+Rhode Island,Atlantic 10,0.848,31.6,11.5,12.8,Other
+Rice,AAC,0.829,35.2,13.4,14,Other
+Richmond,Atlantic 10,0.765,49.4,14.1,15.9,Other
+Rider,MAAC,0.241,40.6,17.1,13.2,Other
+Robert Morris,Horizon,0.6,29.7,15.9,12.6,Other
+Rutgers,Big Ten,0.31,33.6,16.7,11.6,Power
+Sacramento State,Big Sky,0.455,37.5,18.4,12.5,Other
+Sacred Heart,MAAC,0.419,28.9,18.7,11.5,Other
+Saint Francis (PA),NEC,0.1,34.3,17.5,12.2,Other
+Saint Joseph's,Atlantic 10,0.645,37.3,14.4,16.5,Other
+Saint Louis,Atlantic 10,0.364,30.7,17.8,12.2,Other
+Saint Mary's,WCC,0.469,25.7,17.3,14.5,Other
+Saint Peter's,MAAC,0.233,37.7,16,10.5,Other
+Sam Houston,C-USA,0.581,22.3,17.7,13.6,Other
+Samford,SoCon,0.457,48,15.5,11.6,Other
+San Diego,WCC,0.333,29.8,17.3,10,Other
+San Diego State,Mountain West,0.818,40.6,12.6,13.7,Other
+San Francisco,WCC,0.559,33.9,18.6,15.9,Other
+San Jose State,Mountain West,0.125,44.7,18.3,11,Other
+Santa Clara,WCC,0.706,43.1,11.4,15.9,Other
+Seattle,WCC,0.167,34.4,17.6,10.8,Other
+Seton Hall,Big East,0.594,37.9,15.4,13.2,Other
+Siena,MAAC,0.433,34.1,18.5,13.5,Other
+South Alabama,Sun Belt,0.472,35.9,19.5,13.5,Other
+South Carolina,SEC,0.9,24.7,12.8,18,Power
+South Carolina State,MEAC,0.167,31.8,20.9,10.1,Other
+South Carolina Upstate,Big South,0.375,33.2,22.3,11.8,Other
+South Dakota,Summit League,0.722,29.5,12.6,12.6,Other
+South Dakota State,Summit League,0.794,34.5,13.6,15.9,Other
+South Florida,AAC,0.625,24,15.4,15.8,Other
+Southeast Missouri State,OVC,0.438,33,16.3,12.7,Other
+Southeastern Louisiana,Southland,0.172,35.1,15.2,10.6,Other
+Southern,SWAC,0.588,26.1,17,12.4,Other
+Southern California,Big Ten,0.563,39.1,14.6,16.2,Power
+Southern Illinois,MVC,0.333,20.8,14.9,12.6,Other
+SIU Edwardsville,OVC,0.5,38.6,15.2,12.1,Other
+Southern Indiana,OVC,0.656,29.3,14.6,12.8,Other
+Southern Methodist,ACC,0.3,32.2,17.6,10.3,Power
+Southern Mississippi,Sun Belt,0.484,35.5,13.6,11.2,Other
+Southern Utah,WAC,0.594,32.9,15.4,15.2,Other
+St. Bonaventure,Atlantic 10,0.515,29.7,15.2,11.5,Other
+St. John's (NY),Big East,0.647,36.1,17.5,13.9,Other
+St. Thomas,Summit League,0.5,37.4,15.9,13.7,Other
+Stanford,ACC,0.6,30.7,14.4,12.5,Power
+Stephen F. Austin,Southland,0.714,41.3,17.7,16.8,Other
+Stetson,ASUN,0.625,42,14.3,14,Other
+Stonehill,NEC,0.4,31.3,17.6,13.7,Other
+Stony Brook,CAA,0.545,34.6,17.5,12,Other
+Syracuse,ACC,0.727,26.1,15.7,14.4,Power
+Tarleton State,WAC,0.452,31.1,17.6,11.5,Other
+Temple,AAC,0.469,32.1,17.1,13.2,Other
+Tennessee,SEC,0.533,45.3,15.6,13.6,Power
+Tennessee State,OVC,0.172,28.7,20.2,10.2,Other
+Tennessee Tech,OVC,0.517,35.4,15.3,11.4,Other
+Tennessee–Martin,OVC,0.433,32.6,15.6,11.5,Other
+Texas,SEC,0.897,18.9,12.1,18.1,Power
+Texas A&M,SEC,0.519,31.6,17.1,13,Power
+TAMUCC,Southland,0.207,37.8,20.7,12.4,Other
+Texas Christian,Big 12,0.842,40.4,13.7,16.6,Power
+Texas Southern,SWAC,0.323,34.6,19.7,10.5,Other
+Texas State,Sun Belt,0.367,23.1,20,11.2,Other
+Texas Tech,Big 12,0.765,39.6,16.1,14.2,Power
+Texas–Rio Grande Valley,Southland,0.6,31.5,16.1,14.8,Other
+Toledo,MAC,0.531,33.3,17.8,13,Other
+Towson,CAA,0.548,36.7,14.4,12.9,Other
+Troy,Sun Belt,0.758,31.3,16.9,15.8,Other
+Tulane,AAC,0.355,32.9,17.7,13.9,Other
+Tulsa,AAC,0.613,37.9,19.1,12.9,Other
+UAB,AAC,0.367,39.2,16,14.5,Other
+UC Davis,Big West,0.676,47.7,15.1,14.7,Other
+UC Irvine,Big West,0.788,42.8,12.5,13,Other
+UC Riverside,Big West,0.344,40.8,15.6,13.1,Other
+UC San Diego,Big West,0.727,32.6,12.8,14.1,Other
+UC Santa Barbara,Big West,0.667,47.1,13.9,13,Other
+UCF,Big 12,0.367,22.8,17.6,11.5,Power
+UCLA,Big Ten,0.974,30.7,12.9,21.9,Power
+UNC Asheville,Big South,0.4,32.3,21,12.6,Other
+UNC Greensboro,SoCon,0.467,38.7,14.4,13.3,Other
+UNC Wilmington,CAA,0.226,33.8,19.6,10.5,Other
+UT Arlington,WAC,0.364,21,20.2,12.2,Other
+Utah,Big 12,0.594,45.1,17.5,16.2,Power
+Utah State,Mountain West,0.2,38.4,15.7,10.7,Other
+Utah Tech,WAC,0.31,46.6,17,13.2,Other
+Utah Valley,WAC,0.516,30.8,17.6,13.8,Other
+UTEP,C-USA,0.433,30.6,16.9,11.5,Other
+UTSA,AAC,0.529,26.4,18.4,13.4,Other
+Valparaiso,MVC,0,39,18.8,10.5,Other
+Vanderbilt,SEC,0.853,39.9,13.6,18.9,Power
+Vermont,America East,0.771,32.5,10.7,11.7,Other
+Villanova,Big East,0.758,40.1,13.5,17.7,Other
+Virginia,ACC,0.647,32.1,14,17,Power
+Virginia Commonwealth,Atlantic 10,0.258,34,18,11.9,Other
+Virginia Tech,ACC,0.697,27.6,13.3,15.5,Power
+Wagner,NEC,0.433,24.1,18.3,11,Other
+Wake Forest,ACC,0.438,35.4,16.7,16.8,Power
+Washington,Big Ten,0.667,35.9,14.8,14.3,Power
+Washington State,WCC,0.265,34.6,16,14.8,Other
+Weber State,Big Sky,0.333,40.3,17.8,13.7,Other
+West Georgia,ASUN,0.581,43.8,17.2,11.3,Other
+West Virginia,Big 12,0.8,31.9,15.1,14.9,Power
+Western Carolina,SoCon,0.103,34,19.8,10.6,Other
+Western Illinois,OVC,0.813,25.7,11.7,12.4,Other
+Western Kentucky,C-USA,0.276,37.3,17.1,11.7,Other
+Western Michigan,MAC,0.31,43.5,17.7,11.8,Other
+Wichita State,AAC,0.258,29.8,17.8,11.9,Other
+William & Mary,CAA,0.548,31.1,15.5,14.1,Other
+Winthrop,Big South,0.469,27.2,17.8,10.9,Other
+Wisconsin,Big Ten,0.471,40.2,16.6,15.1,Power
+Wofford,SoCon,0.552,34.9,12.9,10.9,Other
+Wright State,Horizon,0.313,38.3,14.2,12.2,Other
+Wyoming,Mountain West,0.333,39.7,15.3,14,Other
+Xavier,Big East,0.367,35.9,17,13.4,Other
+Yale,Ivy League,0.259,20.5,18,12.7,Other
+Youngstown State,Horizon,0.714,37.7,14.2,15.5,Other

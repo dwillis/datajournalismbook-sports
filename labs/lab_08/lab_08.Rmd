@@ -1,0 +1,106 @@
+---
+title: "lab_08"
+author: "Derek Willis"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Load libraries and establish settings
+
+**Task** Create a codeblock and load appropriate packages and settings for this lab. We'll be making some charts, working with dates and retrieving Census data.
+
+```{r}
+# Turn off scientific notation
+options(scipen=999)
+
+# load libraries
+```
+
+## Load and modify data
+
+**Task** Create a codeblock and load the following data from the data folder:
+
+-   wbb_rosters_2025_26.csv (rosters for 2025-26 women's college basketball teams, from the Sports Roster Data project)
+-   md_wagering_2022_2026.csv (every monthly sports wagering report from the Maryland Lottery and Gaming Control Agency, from the launch of legal betting in November 2022 through October 2026, combined into one file)
+-   wbb_players_by_county_2025_26.csv (the number of 2025-26 women's college basketball players from each U.S. county, based on their hometowns)
+
+You will need to use `clean_names()` on the wagering data, whose column names came straight from the agency's spreadsheets. You also will need to turn its `month` column, which is text like "November 2022", into a real date. Look at the lubridate functions we've used before: `ymd()` works on text with a year, month and day in that order. Is there one for text with just a month and a year?
+
+```{r}
+```
+
+## Questions
+
+**Q1.** Which conferences rely most on international players? Using the roster data, filter to Division I teams and create a dataframe that calculates, for each conference, the number of players, the number of players whose `country_clean` is not "USA" and the percentage of the conference's players who are international. Filter it to show the top 10 conferences by that percentage. Make a bar chart from that dataframe. Your bar chart must have:
+
+-   A clear title that states the main idea/finding
+-   Good labels for the x & y axis and a caption for the source, which is the Sports Roster Data project.
+-   Readable bars - the values shouldn't be overlapping
+
+Compare the results here to those from the pre_lab_08 bar chart of states that produce the most Division I players. Are the conferences at the top of this chart the ones you'd expect to see? Where are the biggest conferences, like the SEC and Big Ten? What might explain the pattern? Describe that below.
+
+**A1.**
+
+```{r}
+```
+
+**Q2.** Let's visualize sports betting in Maryland over time using a line chart. Generate a dataframe with the total handle -- the amount bet -- for each month, and then create a line chart to show how it has changed since betting became legal. Your line chart must have:
+
+-   A clear title that states the main idea/finding
+-   Good labels for the x & y axis and a caption for the source, which is the Maryland Lottery and Gaming Control Agency.
+-   Readable labels
+
+Describe the pattern of results; are there particular months that stand out? What might explain the pattern you see? Now look closely at your dataframe: is any month missing? How does your line chart handle that, and how would a reader know?
+
+**A2.**
+
+```{r}
+```
+
+**Q3.** A scatterplot is a type of chart that helps us see relationships between two variables. One variable goes on the x axis, the other on the y axis. For each row/observation in our data, a scatterplot puts a circle (or a "point") where the two variables intersect on a grid.
+
+Statisticians use scatterplots to show graphically whether one variable is correlated -- related, in a statistical sense -- with another variable. A classic example is the [relationship between ice cream sales and temperature](https://www.mathsisfun.com/data/scatter-xy-plots.html). The scatterplot below -- press play to load the image -- shows that relationship, that an increase in temperature is associated with an increase in ice cream sales. When it's 12C, sales are 200 dollars, and when it's hotter, 25C, sales are 600 dollars.
+
+```{r}
+knitr::include_graphics("https://www.mathsisfun.com/data/images/scatter-ice-cream1.svg")
+```
+
+We're going to use a scatterplot a little differently, to get a visual sense of two key variables:
+
+Our question is: does the median household income in a Maryland county have any relationship to how many college basketball players it produces for its size?
+
+To answer this question, do the following:
+
+1.  Filter the county player data to Maryland counties only.
+2.  Get data from the Census Bureau showing median household income and total population for Maryland counties using tidycensus. Using `output = "wide"` will put both variables in the same row.
+3.  Join those two dataframes on their FIPS/GEOID columns, starting with the Census dataframe. Remember from the Census chapter that the player data doesn't include counties with no players, and that the two columns may not be the same type. Then calculate the number of players per 10,000 people.
+4.  Make a scatterplot showing median income and players per 10,000 people.
+5.  Give it an appropriate title, source, and x and y axis titles.
+6.  Add a label for each point that shows the county name using geom_text() - see some examples of its use at <https://ggplot2.tidyverse.org/reference/geom_text.html#ref-examples>. Try to make the names as easy to read as possible by avoiding overlap.
+7.  In the answer space below, describe what you see and answer the questions posed above. In a general sense, what do you think this means? Feel free to consider the actual raw values: how would you report out the main point(s) of this chart? Look closely at Baltimore City and Baltimore County, too: is there anything about how this data was made that could affect where they appear?
+
+**A3.**
+
+```{r}
+```
+
+**Q4.** A histogram is similar to a bar chart, but instead of showing counts for categories, it shows the **distribution** of a continuous variable. It does this by dividing the data into "bins" — equal-sized ranges — and showing how many observations fall into each bin. This is useful for seeing the shape of your data: is it clustered around one value? Is it spread out? Does it have a long tail?
+
+In ggplot, you make a histogram with `geom_histogram()`. Unlike `geom_bar()`, you only need to set the x aesthetic — ggplot counts the observations in each bin for you. You can control the bin width with the `binwidth` argument inside `geom_histogram()`.
+
+Using the roster data, create a histogram showing the distribution of player heights in inches (`total_inches`). Your histogram must have:
+
+-   A clear title that states the main idea/finding
+-   Good labels for the x & y axis and a caption for the source, which is the Sports Roster Data project.
+-   A reasonable bin width. Try at least two different values for `binwidth` and settle on one that tells the clearest story. The binwidth should not be outside the range of actual values for height, and should be on the lower end of that range.
+
+In the answer space below, describe the shape of the distribution. Where do most players cluster? Are there outliers? Some players don't have a height listed: how did ggplot handle them, and how would you know? Bonus: try making the histogram for Division I players only, and then for Division III. What changes?
+
+**A4.**
+
+```{r}
+```

@@ -1,0 +1,3 @@
+- Rebuild student zips with `_prep/build_bundles.sh` from the book root, optionally passing specific lab folders.
+- Bundle zips hold folder contents at root, excluding macOS junk, old zips and instructor-only files.
+- Treat each lab or pre_lab's `<folder>.zip` as generated; regenerate it with the build script rather than editing it.

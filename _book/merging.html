@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Combining and joining – Data Journalism with R and the Tidyverse</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./census.html" rel="next">
+<link href="./pdfs.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0d3ac16015dd0859924b68075192f47b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./merging.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Combining and joining</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Data Journalism with R and the Tidyverse</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Data Journalism with R and the Tidyverse</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-story.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Learn a new way to read</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-math.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Newsroom math</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-data-def.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Defining “Data”</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ethics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ethics in data journalism</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publicrecords.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Public records</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Using GitHub</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./r-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">R Basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./replication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data journalism in the age of replication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aggregates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Aggregates</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Filters and selections</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workingwithdates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Working with dates</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mutating.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Mutating data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-cleaning-part-i.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Cleaning Part I: Data smells</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-cleaning-part-ii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Data Cleaning Part II: Janitor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./open-refine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Data Cleaning Part III: Open Refine</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pdfs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Cleaning Data Part IV: PDFs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./merging.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Combining and joining</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./census.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Intro to APIs: The Census</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./visualizing-for-reporting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing your data for reporting</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./visualizing-for-publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Visualizing your data for publication</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rvest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./textanalysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./basicstats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ai_and_llms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./writingwithdata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#combining-data-stacking" id="toc-combining-data-stacking" class="nav-link active" data-scroll-target="#combining-data-stacking"><span class="header-section-number">18.1</span> Combining data (stacking)</a></li>
+  <li><a href="#reshaping-data-with-pivot-functions" id="toc-reshaping-data-with-pivot-functions" class="nav-link" data-scroll-target="#reshaping-data-with-pivot-functions"><span class="header-section-number">18.2</span> Reshaping data with pivot functions</a>
+  <ul class="collapse">
+  <li><a href="#converting-from-long-to-wide-format" id="toc-converting-from-long-to-wide-format" class="nav-link" data-scroll-target="#converting-from-long-to-wide-format"><span class="header-section-number">18.2.1</span> Converting from long to wide format</a></li>
+  <li><a href="#converting-from-wide-to-long-format" id="toc-converting-from-wide-to-long-format" class="nav-link" data-scroll-target="#converting-from-wide-to-long-format"><span class="header-section-number">18.2.2</span> Converting from wide to long format</a></li>
+  </ul></li>
+  <li><a href="#joining-data" id="toc-joining-data" class="nav-link" data-scroll-target="#joining-data"><span class="header-section-number">18.3</span> Joining data</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-relationship-between-datasets" id="toc-understanding-the-relationship-between-datasets" class="nav-link" data-scroll-target="#understanding-the-relationship-between-datasets"><span class="header-section-number">18.3.1</span> Understanding the relationship between datasets</a></li>
+  <li><a href="#types-of-joins" id="toc-types-of-joins" class="nav-link" data-scroll-target="#types-of-joins"><span class="header-section-number">18.3.2</span> Types of joins</a></li>
+  <li><a href="#understanding-one-to-many-joins" id="toc-understanding-one-to-many-joins" class="nav-link" data-scroll-target="#understanding-one-to-many-joins"><span class="header-section-number">18.3.3</span> Understanding one-to-many joins</a></li>
+  <li><a href="#anti-joins-for-finding-missing-data" id="toc-anti-joins-for-finding-missing-data" class="nav-link" data-scroll-target="#anti-joins-for-finding-missing-data"><span class="header-section-number">18.3.4</span> Anti-joins for finding missing data</a></li>
+  <li><a href="#handling-data-type-mismatches" id="toc-handling-data-type-mismatches" class="nav-link" data-scroll-target="#handling-data-type-mismatches"><span class="header-section-number">18.3.5</span> Handling data type mismatches</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Combining and joining</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Often, as data journalists, we’re looking at data across time or at data stored in multiple tables. And to do that, we need to merge, reshape, and join data together.</p>
+<p>We might have data in multiple files that needs to be combined. We might have data in a “wide” format that needs to be converted to “long” format for analysis. And we might have datasets that need to be joined together on common elements.</p>
+<p>Let’s explore these techniques using two kinds of sports money: the monthly reports that Maryland’s sports betting companies file with the state, and federal campaign contributions from people who work for professional sports teams and leagues.</p>
+<section id="combining-data-stacking" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="combining-data-stacking"><span class="header-section-number">18.1</span> Combining data (stacking)</h2>
+<p>Since sports betting became legal in Maryland in late 2022, the state’s Lottery and Gaming Control Agency has published a spreadsheet every month showing how much each licensee took in. A licensee is a company with permission to take bets: a casino sportsbook, an off-track betting parlor, a mobile app. For each one, the report shows the “handle” (the total amount bet), the prizes paid out to winning bettors, promotional bets like “free” wagers, the taxable win and the amount each licensee contributed to the state in taxes.</p>
+<p>Let’s say that we have the reports for five months – June through October 2026 – in five different files. They have the same record layout. We can combine them into a single dataframe.</p>
+<p>Let’s do what we need to import them properly. I’ve merged it all into one step for each of the datasets.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>wagering_2026_06 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_wagering_2026_06.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>wagering_2026_07 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_wagering_2026_07.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>wagering_2026_08 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_wagering_2026_08.csv"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>wagering_2026_09 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_wagering_2026_09.csv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>wagering_2026_10 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_wagering_2026_10.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>All of these datasets have the same number of columns, all with the same names, so if we want to merge them together to compare them over time, we need to stack them together. The verb here, in R, is <code>bind_rows</code>. You tell the function what you want to combine and it does it, assuming that you’ve got column names in common containing identically formatted data.</p>
+<p>Since we have five dataframes, we’re going to need to pass them as a list, meaning they’ll be enclosed inside the <code>list</code> function.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>wagering_combined <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">list</span>(wagering_2026_06, wagering_2026_07, wagering_2026_08, wagering_2026_09, wagering_2026_10))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>wagering_combined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 150 x 11
+   month      channel licensee            handle prizes_paid hold_pct promo_play
+   &lt;date&gt;     &lt;chr&gt;   &lt;chr&gt;                &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;
+ 1 2026-06-01 retail  Bingo World         2.65e5     228036.   0.140           0
+ 2 2026-06-01 retail  Canton Gaming / Ca~ 0             903.  NA               0
+ 3 2026-06-01 retail  Canton Gaming/Pike~ 0               0   NA               0
+ 4 2026-06-01 retail  Canton Gaming / To~ 0               0   NA               0
+ 5 2026-06-01 retail  Greenmount OTB      1.38e5     128284.   0.0720          0
+ 6 2026-06-01 retail  Hollywood Casino    5.80e5     540862.   0.0682          0
+ 7 2026-06-01 retail  Horseshoe Casino    5.80e5     480488.   0.171           0
+ 8 2026-06-01 retail  Live! Casino        2.55e6    2630848.  -0.0303       6620
+ 9 2026-06-01 retail  Long Shot's / Betf~ 0               0   NA               0
+10 2026-06-01 retail  Long Shot's / Caes~ 1.58e5     154185    0.0260          0
+# i 140 more rows
+# i 4 more variables: other_deductions &lt;dbl&gt;, taxable_win &lt;dbl&gt;,
+#   contribution &lt;dbl&gt;, expired_prizes &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>And boom, like that, we have about 150 rows of data together instead of five dataframes: one row for each licensee in each month. Now we can ask more interesting questions, like how betting changes as football season arrives.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>wagering_combined <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(month) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_handle =</span> <span class="fu">sum</span>(handle),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_contribution =</span> <span class="fu">sum</span>(contribution)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 x 3
+  month      total_handle total_contribution
+  &lt;date&gt;            &lt;dbl&gt;              &lt;dbl&gt;
+1 2026-06-01   523337113.           7623083.
+2 2026-07-01   496407335.           8452763.
+3 2026-08-01   465906572.           7018667.
+4 2026-09-01   652200900.           9096266.
+5 2026-10-01   710097349.          13780116.</code></pre>
+</div>
+</div>
+<p>Marylanders bet less than $500 million in August and more than $700 million in October. That’s football.</p>
+<p>There are plenty of uses for <code>bind_rows</code>: any regularly updated data that comes in the same format like crime reports, award recipients, game logs or campaign contributions across multiple election cycles.</p>
+</section>
+<section id="reshaping-data-with-pivot-functions" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="reshaping-data-with-pivot-functions"><span class="header-section-number">18.2</span> Reshaping data with pivot functions</h2>
+<p>Now that we have all our wagering data in one place, let’s explore how to reshape it. Sometimes data is easier to analyze or visualize in different formats. R provides two key functions for this: <code>pivot_wider</code> and <code>pivot_longer</code>.</p>
+<p>Before we can reshape the data, we need to summarize it. Each licensee appears once per month already, but let’s make sure by calculating the total handle for each licensee in each month, and keep the channel (retail or mobile) too.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>handle_by_month <span class="ot">&lt;-</span> wagering_combined <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(licensee, channel, month) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_handle =</span> <span class="fu">sum</span>(handle),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">'drop'</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(handle_by_month)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 150
+Columns: 4
+$ licensee     &lt;chr&gt; "Bally's", "Bally's", "Bally's", "Bally's", "Bally's", "B~
+$ channel      &lt;chr&gt; "mobile", "mobile", "mobile", "mobile", "mobile", "mobile~
+$ month        &lt;date&gt; 2026-06-01, 2026-07-01, 2026-08-01, 2026-09-01, 2026-10-~
+$ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1, 40~</code></pre>
+</div>
+</div>
+<section id="converting-from-long-to-wide-format" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="converting-from-long-to-wide-format"><span class="header-section-number">18.2.1</span> Converting from long to wide format</h3>
+<p>Right now our data is in “long” format - each row represents one licensee’s bets in one month. But what if we want to see all of a licensee’s months in a single row? That’s where <code>pivot_wider</code> comes in.</p>
+<p>Before we pivot, we need to make sure we only have the columns we want to reshape: <code>licensee</code> and <code>channel</code> (which identify each row), <code>month</code> (which will become the new column names), and <code>total_handle</code> (which will fill them in). This ensures we get exactly one row per licensee in the wide format.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>handle_wide <span class="ot">&lt;-</span> handle_by_month <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> month,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> total_handle,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_fill =</span> <span class="dv">0</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>handle_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 30 x 7
+   licensee          channel `2026-06-01` `2026-07-01` `2026-08-01` `2026-09-01`
+   &lt;chr&gt;             &lt;chr&gt;          &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;
+ 1 Bally's           mobile      1816293.     1809535.     1924614.     2377496.
+ 2 BetMGM            mobile     40277846.    42613246.    33153415.    44947374.
+ 3 Bingo World       retail       265097.      219793.      283453.      384936.
+ 4 Bingo World (M)   mobile      5889727.     7341416.     7251745.     7805863.
+ 5 Caesars           mobile     16454245.    14872872.    14929514.    20658494.
+ 6 Canton Gaming / ~ retail            0            0            0            0 
+ 7 Canton Gaming / ~ retail            0            0            0            0 
+ 8 Canton Gaming/Pi~ retail            0            0            0            0 
+ 9 Crab Sports       mobile       172444.       58820.           0            0 
+10 Draft Kings       mobile    162272494.   149976493.   141931509.   193184188.
+# i 20 more rows
+# i 1 more variable: `2026-10-01` &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>Notice how each month is now its own column. This format makes it easy to compare a licensee’s betting across months at a glance. For example, we could find licensees that took at least some bets in all five months. The column names are dates that start with numbers, so we need to wrap them in backticks:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>handle_wide <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="st">`</span><span class="at">2026-06-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-07-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-08-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-09-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-10-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">2026-10-01</span><span class="st">`</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 22 x 7
+   licensee          channel `2026-06-01` `2026-07-01` `2026-08-01` `2026-09-01`
+   &lt;chr&gt;             &lt;chr&gt;          &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;
+ 1 Live! Casino (M)  mobile    200009701.   187910084.   181396877.   265897176.
+ 2 Draft Kings       mobile    162272494.   149976493.   141931509.   193184188.
+ 3 Maryland Stadium~ mobile     41969158.    38452173.    37997081.    50628036.
+ 4 BetMGM            mobile     40277846.    42613246.    33153415.    44947374.
+ 5 Riverboat on the~ mobile     35905838.    36024539.    31939456.    44772692.
+ 6 Caesars           mobile     16454245.    14872872.    14929514.    20658494.
+ 7 Hollywood Casino~ mobile      8754918.     7965046.     6727173.     8977350.
+ 8 Bingo World (M)   mobile      5889727.     7341416.     7251745.     7805863.
+ 9 MGM National Har~ retail      2444443.     2701870.     2589776      4357438.
+10 Bally's           mobile      1816293.     1809535.     1924614.     2377496.
+# i 12 more rows
+# i 1 more variable: `2026-10-01` &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>Look at the licensees that <em>didn’t</em> make this list: several report zero dollars in every month. They hold a license but aren’t taking bets, at least not under that name. That’s worth a phone call.</p>
+<p>One more thing about the top of this list. “Live! Casino (M)” – the mobile license that belongs to the Live! casino in Anne Arundel County – took more bets than any other licensee. That’s because Maryland lets each casino partner with a mobile app, and the app operating under Live!’s license is FanDuel. The names in government data are legal names, not the brands people know.</p>
+</section>
+<section id="converting-from-wide-to-long-format" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="converting-from-wide-to-long-format"><span class="header-section-number">18.2.2</span> Converting from wide to long format</h3>
+<p>Sometimes you need to convert data from wide back to long format. This is common when preparing data for visualization with ggplot2, which generally prefers long format data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>handle_long <span class="ot">&lt;-</span> handle_wide <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">2026-06-01</span><span class="st">`</span>, <span class="st">`</span><span class="at">2026-07-01</span><span class="st">`</span>, <span class="st">`</span><span class="at">2026-08-01</span><span class="st">`</span>, <span class="st">`</span><span class="at">2026-09-01</span><span class="st">`</span>, <span class="st">`</span><span class="at">2026-10-01</span><span class="st">`</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"month"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"total_handle"</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(handle_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 150
+Columns: 4
+$ licensee     &lt;chr&gt; "Bally's", "Bally's", "Bally's", "Bally's", "Bally's", "B~
+$ channel      &lt;chr&gt; "mobile", "mobile", "mobile", "mobile", "mobile", "mobile~
+$ month        &lt;chr&gt; "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "~
+$ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1, 40~</code></pre>
+</div>
+</div>
+<p>Notice that <code>pivot_longer</code> takes:</p>
+<ul>
+<li><code>cols</code>: which columns to pivot (the months)</li>
+<li><code>names_to</code>: what to call the new column that will hold the old column names</li>
+<li><code>values_to</code>: what to call the new column that will hold the values</li>
+</ul>
+<p>This long format is now ready for analysis or visualization by month. One difference from where we started: <code>month</code> is now a character column, because it came from column names. You’d want to turn it back into a date with <code>ymd()</code> from lubridate before charting it.</p>
+</section>
+</section>
+<section id="joining-data" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="joining-data"><span class="header-section-number">18.3</span> Joining data</h2>
+<p>More complicated is when you have two separate tables that are connected by a common element or elements. But there’s a verb for that, too: <code>join</code>.</p>
+<p>When someone gives more than $200 to a federal candidate or committee, the campaign has to report the donor’s name, address, employer and occupation to the Federal Election Commission. Let’s read in contributions from 2015 through 2026 by people who said they worked for a professional sports team or league – the NFL, NBA, WNBA, MLB, NHL, MLS and NWSL.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pro_sports_contribs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/pro_sports_contribs.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(pro_sports_contribs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 19,770
+Columns: 12
+$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016~
+$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,~
+$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",~
+$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"~
+$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"~
+$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA~
+$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA~
+$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201~
+$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,~
+$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", ~
+$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"~
+$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, ~</code></pre>
+</div>
+</div>
+<p>Each row is one contribution. The <code>employer</code> column is whatever the donor wrote down, and you know by now what that means: the Baltimore Ravens might be “BALTIMORE RAVENS”, “BALTIMORE RAVENS FOOTBALL TEAM” or just “RAVENS”. To group these by team, we need a second table that connects each employer spelling to a team. We also have a third table with information about the committees that received the money, identified by <code>cmte_id</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pro_teams <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/pro_teams.csv"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>fec_committees <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/fec_committees.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(pro_teams)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 489
+Columns: 6
+$ employer   &lt;chr&gt; "ARIZONA  DIAMONDBACKS", "ARIZONA DIAMONDBACKS", "ARIZONA D~
+$ team       &lt;chr&gt; "Arizona Diamondbacks", "Arizona Diamondbacks", "Arizona Di~
+$ league     &lt;chr&gt; "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "ML~
+$ womens     &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL~
+$ team_city  &lt;chr&gt; "Phoenix", "Phoenix", "Phoenix", "Phoenix", "Phoenix", "Pho~
+$ team_state &lt;chr&gt; "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ",~</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(fec_committees)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,507
+Columns: 10
+$ cmte_id          &lt;chr&gt; "C00000935", "C00001313", "C00003418", "C00005561", "~
+$ cmte_name        &lt;chr&gt; "DCCC", "REPUBLICAN PARTY OF MINNESOTA - FEDERAL", "R~
+$ cmte_type        &lt;chr&gt; "Y", "Y", "Y", "Y", "Y", "Y", "Q", "Y", "Y", "Y", "Y"~
+$ cmte_designation &lt;chr&gt; "U", "U", "U", "U", "U", "U", "B", "U", "U", "U", "U"~
+$ cmte_party       &lt;chr&gt; "DEM", "REP", "REP", "DEM", "REP", "REP", "NNE", "DEM~
+$ cand_id          &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "S4AK00214", ~
+$ cand_name        &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "SULLIVAN, DA~
+$ cand_party       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "REP", NA, NA~
+$ cand_office      &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "S", NA, NA, ~
+$ cand_state       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "AK", NA, NA,~</code></pre>
+</div>
+</div>
+<section id="understanding-the-relationship-between-datasets" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="understanding-the-relationship-between-datasets"><span class="header-section-number">18.3.1</span> Understanding the relationship between datasets</h3>
+<p>Before joining data, it’s crucial to understand how the tables relate to each other.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How many different employer spellings are in the contributions?</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>pro_sports_contribs <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">employers =</span> <span class="fu">n_distinct</span>(employer))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 x 1
+  employers
+      &lt;int&gt;
+1       489</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How many rows and how many teams are in the lookup table?</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pro_teams <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">rows =</span> <span class="fu">n</span>(), <span class="at">employers =</span> <span class="fu">n_distinct</span>(employer), <span class="at">teams =</span> <span class="fu">n_distinct</span>(team))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 x 3
+   rows employers teams
+  &lt;int&gt;     &lt;int&gt; &lt;int&gt;
+1   489       489   163</code></pre>
+</div>
+</div>
+<p>The lookup table has one row for each employer spelling, and nearly 500 spellings for 163 teams and leagues. So each employer spelling belongs to exactly one team, but a team can have many spellings. Let’s see the Ravens:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>pro_teams <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(team <span class="sc">==</span> <span class="st">"Baltimore Ravens"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 x 6
+  employer                       team         league womens team_city team_state
+  &lt;chr&gt;                          &lt;chr&gt;        &lt;chr&gt;  &lt;lgl&gt;  &lt;chr&gt;     &lt;chr&gt;     
+1 BALTIMORE RAVENS               Baltimore R~ NFL    FALSE  Baltimore MD        
+2 BALTIMORE RAVENS FOOTBALL TEAM Baltimore R~ NFL    FALSE  Baltimore MD        
+3 RAVENS                         Baltimore R~ NFL    FALSE  Baltimore MD        </code></pre>
+</div>
+</div>
+<p>Each contribution has one employer, and each employer has many contributions. This is called a one-to-many relationship, and it’s one of the most common things you’ll see when joining data.</p>
+</section>
+<section id="types-of-joins" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="types-of-joins"><span class="header-section-number">18.3.2</span> Types of joins</h3>
+<p>There are different kinds of joins. It’s better if you think of two tables sitting next to each other. A <code>left_join</code> takes all the records from the left table and only the records that match in the right one. A <code>right_join</code> does the same thing. An <code>inner_join</code> takes only the records where they are equal. There’s one other join – a <code>full_join</code> which returns all rows of both, regardless of if there’s a match – but I’ve never once had a use for a full join.</p>
+<p>An <code>inner_join</code> keeps only the records that exist in BOTH datasets. Let’s attach a team and league to every contribution.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>contribs_with_teams <span class="ot">&lt;-</span> pro_sports_contribs <span class="sc">|&gt;</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(pro_teams, <span class="fu">join_by</span>(employer))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(contribs_with_teams)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 19770</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(contribs_with_teams)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 19,770
+Columns: 17
+$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016~
+$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,~
+$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",~
+$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"~
+$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"~
+$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA~
+$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA~
+$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201~
+$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,~
+$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", ~
+$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"~
+$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, ~
+$ team              &lt;chr&gt; "Philadelphia Eagles", "National Hockey League", "Ka~
+$ league            &lt;chr&gt; "NFL", "NHL", "MLB", "NFL", "MLB", "MLB", "MLB", "ML~
+$ womens            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL~
+$ team_city         &lt;chr&gt; "Philadelphia", "New York", "Kansas City", "Seattle"~
+$ team_state        &lt;chr&gt; "PA", "NY", "MO", "WA", "MO", "MO", "AZ", "MO", "MO"~</code></pre>
+</div>
+</div>
+<p>Notice that we’re using <code>join_by()</code> to specify the column to join on. Both datasets have a column called <code>employer</code>, and it has to match <em>exactly</em> – “BALTIMORE RAVENS” and “BALTIMORE RAVENS LP” are different values as far as R is concerned. That’s why the lookup table has a row for every spelling.</p>
+<p>A <code>left_join</code> keeps ALL records from the left (first) dataset and only matching records from the right (second) dataset. This is the most commonly used join type. Let’s add the committee information:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>contribs_full <span class="ot">&lt;-</span> contribs_with_teams <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(fec_committees, <span class="fu">join_by</span>(cmte_id))</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(contribs_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 19770</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(contribs_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 19,770
+Columns: 26
+$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016~
+$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,~
+$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",~
+$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"~
+$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"~
+$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA~
+$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA~
+$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201~
+$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,~
+$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", ~
+$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"~
+$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, ~
+$ team              &lt;chr&gt; "Philadelphia Eagles", "National Hockey League", "Ka~
+$ league            &lt;chr&gt; "NFL", "NHL", "MLB", "NFL", "MLB", "MLB", "MLB", "ML~
+$ womens            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL~
+$ team_city         &lt;chr&gt; "Philadelphia", "New York", "Kansas City", "Seattle"~
+$ team_state        &lt;chr&gt; "PA", "NY", "MO", "WA", "MO", "MO", "AZ", "MO", "MO"~
+$ cmte_name         &lt;chr&gt; "PHILADELPHIA 2016 HOST COMMITTEE", "RIGHT TO RISE P~
+$ cmte_type         &lt;chr&gt; "X", "Q", "Y", "S", "Y", "Y", "Q", "Y", "Y", "Y", "Q~
+$ cmte_designation  &lt;chr&gt; "U", "U", "U", "P", "U", "U", "B", "U", "U", "U", "B~
+$ cmte_party        &lt;chr&gt; "DEM", NA, "DEM", "DEM", "DEM", "DEM", NA, "DEM", "D~
+$ cand_id           &lt;chr&gt; NA, NA, NA, "S2WA00189", NA, NA, NA, NA, NA, NA, NA,~
+$ cand_name         &lt;chr&gt; NA, NA, NA, "MURRAY, PATTY", NA, NA, NA, NA, NA, NA,~
+$ cand_party        &lt;chr&gt; NA, NA, NA, "DEM", NA, NA, NA, NA, NA, NA, NA, NA, N~
+$ cand_office       &lt;chr&gt; NA, NA, NA, "S", NA, NA, NA, NA, NA, NA, NA, NA, NA,~
+$ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA, NA~</code></pre>
+</div>
+</div>
+<p>In both cases, the number of rows didn’t change: every contribution matched an employer in the lookup table and a committee in the committee table. That’s because these tables were built to go together. With data from different sources, you will almost never be that lucky, which is why you should always check the number of rows before and after a join. If a <code>left_join</code> adds rows, there are duplicates in the right-hand table. If an <code>inner_join</code> drops rows, some records didn’t match.</p>
+</section>
+<section id="understanding-one-to-many-joins" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="understanding-one-to-many-joins"><span class="header-section-number">18.3.3</span> Understanding one-to-many joins</h3>
+<p>Now we can use the joined data to answer questions we couldn’t answer before. Which leagues’ employees gave the most, and to which party?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>contribs_full <span class="sc">|&gt;</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(league) <span class="sc">|&gt;</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">total =</span> <span class="fu">sum</span>(amount),</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">donors =</span> <span class="fu">n_distinct</span>(contributor_name),</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">contributions =</span> <span class="fu">n</span>()</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 7 x 4
+  league    total donors contributions
+  &lt;chr&gt;     &lt;dbl&gt;  &lt;int&gt;         &lt;int&gt;
+1 NFL    32509624   2651          7933
+2 MLB     9791703    996          7769
+3 NBA     3719189    484          2782
+4 NHL     1687708    198           678
+5 MLS      184183    104           461
+6 WNBA     123257     27            78
+7 NWSL      27613     23            69</code></pre>
+</div>
+</div>
+<p>NFL employees gave far more than anyone else. But that’s dollars; look at the number of donors, too. Let’s look at the people giving the most within the NFL:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>contribs_full <span class="sc">|&gt;</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(league <span class="sc">==</span> <span class="st">"NFL"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(contributor_name, team) <span class="sc">|&gt;</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(amount), <span class="at">.groups =</span> <span class="st">'drop'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2,833 x 3
+   contributor_name          team                   total
+   &lt;chr&gt;                     &lt;chr&gt;                  &lt;dbl&gt;
+ 1 MCNAIR, ROBERT C. SR.     Houston Texans       5620400
+ 2 MCNAIR, ROBERT C.         Houston Texans       2533800
+ 3 BLANK, ARTHUR             Atlanta Falcons      2001000
+ 4 GLAZER, EDWARD S. MR.     Tampa Bay Buccaneers 1925006
+ 5 MCNAIR, ROBERT C. MR. SR. Houston Texans       1018500
+ 6 MCNAIR, ROBERT            Houston Texans        998300
+ 7 JOHNSON, ROBERT WOOD IV   New York Jets         856300
+ 8 BIDWILL, MICHAEL          Arizona Cardinals     553917
+ 9 MCNAIR, ROBERT C MR.      Houston Texans        543400
+10 MCNAIR, ROBERT C. MR.     Houston Texans        510800
+# i 2,823 more rows</code></pre>
+</div>
+</div>
+<p>Four of the top six entries are the same person – the late Houston Texans owner Bob McNair – written four different ways. A handful of owners account for much of the money, which is a good reminder to count people as well as dollars.</p>
+<p>And now the party split, using the committee information we joined in. Party is blank for many political action committees, so we’ll filter for the two major parties:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>contribs_full <span class="sc">|&gt;</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(cmte_party <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"DEM"</span>, <span class="st">"REP"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(league, cmte_party) <span class="sc">|&gt;</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(amount), <span class="at">.groups =</span> <span class="st">'drop'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(league, cmte_party)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 13 x 3
+   league cmte_party   total
+   &lt;chr&gt;  &lt;chr&gt;        &lt;dbl&gt;
+ 1 MLB    DEM        1226996
+ 2 MLB    REP        1261213
+ 3 MLS    DEM         110601
+ 4 MLS    REP           8775
+ 5 NBA    DEM        1658551
+ 6 NBA    REP         443328
+ 7 NFL    DEM         885894
+ 8 NFL    REP        4533570
+ 9 NHL    DEM         367674
+10 NHL    REP         370580
+11 NWSL   DEM          22705
+12 WNBA   DEM          18247
+13 WNBA   REP          46800</code></pre>
+</div>
+</div>
+</section>
+<section id="anti-joins-for-finding-missing-data" class="level3" data-number="18.3.4">
+<h3 data-number="18.3.4" class="anchored" data-anchor-id="anti-joins-for-finding-missing-data"><span class="header-section-number">18.3.4</span> Anti-joins for finding missing data</h3>
+<p>An <code>anti_join</code> keeps records from the left dataset that DON’T have matches in the right dataset. This is useful for finding missing data. We have a list of every team in all seven leagues; let’s find the teams whose employees don’t appear in our contributions at all:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>pro_teams_list <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/pro_teams_list.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>teams_without_donors <span class="ot">&lt;-</span> pro_teams_list <span class="sc">|&gt;</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(contribs_with_teams, <span class="fu">join_by</span>(team))</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>teams_without_donors <span class="sc">|&gt;</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(league)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 x 2
+  league     n
+  &lt;chr&gt;  &lt;int&gt;
+1 MLS        8
+2 NHL        6
+3 NWSL       8
+4 WNBA       7</code></pre>
+</div>
+</div>
+<p>Every NFL, NBA and MLB team shows up in the contributions. Half of the women’s teams don’t:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>teams_without_donors <span class="sc">|&gt;</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(womens <span class="sc">==</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 x 5
+   team                   league womens city          state
+   &lt;chr&gt;                  &lt;chr&gt;  &lt;lgl&gt;  &lt;chr&gt;         &lt;chr&gt;
+ 1 Bay FC                 NWSL   TRUE   San Jose      CA   
+ 2 Boston Legacy FC       NWSL   TRUE   Boston        MA   
+ 3 Denver Summit FC       NWSL   TRUE   Denver        CO   
+ 4 Houston Dash           NWSL   TRUE   Houston       TX   
+ 5 North Carolina Courage NWSL   TRUE   Cary          NC   
+ 6 Portland Thorns FC     NWSL   TRUE   Portland      OR   
+ 7 Racing Louisville FC   NWSL   TRUE   Louisville    KY   
+ 8 San Diego Wave FC      NWSL   TRUE   San Diego     CA   
+ 9 Connecticut Sun        WNBA   TRUE   Uncasville    CT   
+10 Dallas Wings           WNBA   TRUE   Arlington     TX   
+11 Golden State Valkyries WNBA   TRUE   San Francisco CA   
+12 Las Vegas Aces         WNBA   TRUE   Las Vegas     NV   
+13 New York Liberty       WNBA   TRUE   Brooklyn      NY   
+14 Portland Fire          WNBA   TRUE   Portland      OR   
+15 Toronto Tempo          WNBA   TRUE   Toronto       ON   </code></pre>
+</div>
+</div>
+<p>Before you write “nobody who works for the Las Vegas Aces gives to politicians,” think about what this data can and can’t tell you. Some of these teams are new. Contributions of $200 or less don’t have to be itemized, so smaller gifts aren’t here. And donors who work for a team might list the parent company or the team owner’s other business as their employer. An anti-join tells you where to look, not what you’ll find.</p>
+</section>
+<section id="handling-data-type-mismatches" class="level3" data-number="18.3.5">
+<h3 data-number="18.3.5" class="anchored" data-anchor-id="handling-data-type-mismatches"><span class="header-section-number">18.3.5</span> Handling data type mismatches</h3>
+<p>Sometimes joins look like they should work but don’t. Often this is due to the two columns you’re joining on having different data types: joining a <code>&lt;chr&gt;</code> column to a <code>&lt;dbl&gt;</code> column, for example. Let’s walk through an example of that using some demographic data by zip code.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>maryland_zcta <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/maryland_zcta.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 468 Columns: 40
+-- Column specification --------------------------------------------------------
+Delimiter: ","
+chr  (5): FIRST_CLAS, FIRST_MTFC, FIRST_FUNC, REPORT_2_P, REPORT_9_P
+dbl (35): OBJECTID_1, ZCTA5CE10, FIRST_STAT, FIRST_GEOI, ZCTA5N, STATE, AREA...
+
+i Use `spec()` to retrieve the full column specification for this data.
+i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(maryland_zcta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 468
+Columns: 40
+$ OBJECTID_1 &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, ~
+$ ZCTA5CE10  &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206~
+$ FIRST_STAT &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
+$ FIRST_GEOI &lt;dbl&gt; 2420601, 2420602, 2420603, 2420606, 2420607, 2420608, 24206~
+$ FIRST_CLAS &lt;chr&gt; "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5",~
+$ FIRST_MTFC &lt;chr&gt; "G6350", "G6350", "G6350", "G6350", "G6350", "G6350", "G635~
+$ FIRST_FUNC &lt;chr&gt; "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S",~
+$ ZCTA5N     &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206~
+$ STATE      &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
+$ AREALAND   &lt;dbl&gt; 115635266, 35830723, 44239637, 7501011, 54357590, 45583064,~
+$ AREAWATR   &lt;dbl&gt; 387684, 352762, 219356, 1248760, 448221, 5330329, 6602735, ~
+$ POP100     &lt;dbl&gt; 24156, 24955, 28967, 431, 9802, 919, 1120, 1078, 261, 11860~
+$ HU100      &lt;dbl&gt; 8722, 9736, 10317, 230, 3504, 426, 554, 413, 142, 4424, 204~
+$ NHW        &lt;dbl&gt; 9785, 8466, 9625, 377, 2165, 438, 1009, 798, 245, 4044, 352~
+$ NHB        &lt;dbl&gt; 11146, 13054, 15025, 45, 6321, 453, 82, 215, 12, 6786, 32, ~
+$ NHAI       &lt;dbl&gt; 155, 116, 98, 1, 33, 5, 2, 5, 0, 106, 2, 32, 3, 4, 38, 8, 1~
+$ NHA        &lt;dbl&gt; 880, 731, 1446, 4, 560, 2, 1, 10, 0, 186, 3, 165, 5, 1, 402~
+$ NHNH       &lt;dbl&gt; 11, 15, 24, 0, 3, 0, 1, 0, 0, 4, 1, 2, 0, 0, 4, 1, 0, 3, 1,~
+$ NHO        &lt;dbl&gt; 48, 58, 65, 0, 6, 0, 0, 0, 0, 8, 0, 1, 0, 3, 5, 8, 0, 5, 10~
+$ NHT        &lt;dbl&gt; 849, 999, 1091, 0, 234, 9, 15, 33, 1, 321, 13, 213, 14, 4, ~
+$ HISP       &lt;dbl&gt; 1282, 1516, 1593, 4, 480, 12, 10, 17, 3, 405, 2, 244, 9, 7,~
+$ PNHW       &lt;dbl&gt; 40.5, 33.9, 33.2, 87.5, 22.1, 47.7, 90.1, 74.0, 93.9, 34.1,~
+$ PNHB       &lt;dbl&gt; 46.1, 52.3, 51.9, 10.4, 64.5, 49.3, 7.3, 19.9, 4.6, 57.2, 7~
+$ PNHAI      &lt;dbl&gt; 0.6, 0.5, 0.3, 0.2, 0.3, 0.5, 0.2, 0.5, 0.0, 0.9, 0.5, 0.5,~
+$ PNHA       &lt;dbl&gt; 3.6, 2.9, 5.0, 0.9, 5.7, 0.2, 0.1, 0.9, 0.0, 1.6, 0.7, 2.8,~
+$ PNHNH      &lt;dbl&gt; 0.0, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.2, 0.0,~
+$ PNHO       &lt;dbl&gt; 0.2, 0.2, 0.2, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0,~
+$ PNHT       &lt;dbl&gt; 3.5, 4.0, 3.8, 0.0, 2.4, 1.0, 1.3, 3.1, 0.4, 2.7, 3.2, 3.6,~
+$ PHISP      &lt;dbl&gt; 5.3, 6.1, 5.5, 0.9, 4.9, 1.3, 0.9, 1.6, 1.1, 3.4, 0.5, 4.2,~
+$ POP65_     &lt;dbl&gt; 1922, 1964, 1400, 108, 847, 173, 271, 129, 54, 1372, 73, 55~
+$ PCTPOP65_  &lt;dbl&gt; 8.0, 7.9, 4.8, 25.1, 8.6, 18.8, 24.2, 12.0, 20.7, 11.6, 18.~
+$ MEDAGE     &lt;dbl&gt; 37.3, 32.6, 34.5, 49.1, 40.9, 46.6, 47.6, 44.3, 47.3, 40.8,~
+$ VACNS      &lt;dbl&gt; 376, 769, 531, 15, 172, 39, 32, 22, 14, 249, 18, 158, 8, 18~
+$ PVACNS     &lt;dbl&gt; 4.3, 7.9, 5.1, 6.5, 4.9, 9.2, 5.8, 5.3, 9.9, 5.6, 8.8, 7.2,~
+$ PHOWN      &lt;dbl&gt; 71.1, 59.7, 73.8, 49.7, 83.1, 60.4, 44.8, 63.8, 38.3, 73.9,~
+$ PWOMORT    &lt;dbl&gt; 11.2, 9.0, 4.7, 39.3, 10.3, 28.2, 38.7, 21.8, 43.9, 17.4, 2~
+$ PRENT      &lt;dbl&gt; 19.9, 34.4, 22.6, 18.1, 7.4, 15.9, 27.0, 18.3, 31.7, 10.5, ~
+$ PLT18SP    &lt;dbl&gt; 30.4, 43.6, 29.9, 31.2, 22.1, 14.1, 28.9, 24.5, 43.9, 26.7,~
+$ REPORT_2_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/Census2010/PDF/00_SF1DP_2Pro~
+$ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9PROFI~</code></pre>
+</div>
+</div>
+<p>You can see that ZCTA5N, the column representing the Zip Code Tabulation Area, is a numeric column. But should it be? Do we ever want to know the average zip code in Maryland? Zip codes and ZCTAs look like numbers but really are character columns. In our contributions data, <code>contributor_zip</code> is a character column – it has to be, because zip codes in New England start with a zero, and a number would drop it. Let’s try joining Maryland contributions to the zip code data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>contribs_full <span class="sc">|&gt;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(contributor_state <span class="sc">==</span> <span class="st">"MD"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(maryland_zcta, <span class="fu">join_by</span>(contributor_zip <span class="sc">==</span> ZCTA5N))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `inner_join()`:
+! Can't join `x$contributor_zip` with `y$ZCTA5N` due to incompatible
+  types.
+i `x$contributor_zip` is a &lt;character&gt;.
+i `y$ZCTA5N` is a &lt;double&gt;.</code></pre>
+</div>
+</div>
+<p>R refuses, and tells us why: one column is character and the other is numeric. (Notice the <code>join_by(contributor_zip == ZCTA5N)</code> syntax, which is how you join two columns with different names.) Let’s change ZCTA5N to character so that we can be sure to join them correctly. We’ll use <code>mutate</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>maryland_zcta <span class="ot">&lt;-</span> maryland_zcta <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">across</span>(ZCTA5N, as.character))</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(maryland_zcta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 468
+Columns: 40
+$ OBJECTID_1 &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, ~
+$ ZCTA5CE10  &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206~
+$ FIRST_STAT &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
+$ FIRST_GEOI &lt;dbl&gt; 2420601, 2420602, 2420603, 2420606, 2420607, 2420608, 24206~
+$ FIRST_CLAS &lt;chr&gt; "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5",~
+$ FIRST_MTFC &lt;chr&gt; "G6350", "G6350", "G6350", "G6350", "G6350", "G6350", "G635~
+$ FIRST_FUNC &lt;chr&gt; "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S",~
+$ ZCTA5N     &lt;chr&gt; "20601", "20602", "20603", "20606", "20607", "20608", "2060~
+$ STATE      &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
+$ AREALAND   &lt;dbl&gt; 115635266, 35830723, 44239637, 7501011, 54357590, 45583064,~
+$ AREAWATR   &lt;dbl&gt; 387684, 352762, 219356, 1248760, 448221, 5330329, 6602735, ~
+$ POP100     &lt;dbl&gt; 24156, 24955, 28967, 431, 9802, 919, 1120, 1078, 261, 11860~
+$ HU100      &lt;dbl&gt; 8722, 9736, 10317, 230, 3504, 426, 554, 413, 142, 4424, 204~
+$ NHW        &lt;dbl&gt; 9785, 8466, 9625, 377, 2165, 438, 1009, 798, 245, 4044, 352~
+$ NHB        &lt;dbl&gt; 11146, 13054, 15025, 45, 6321, 453, 82, 215, 12, 6786, 32, ~
+$ NHAI       &lt;dbl&gt; 155, 116, 98, 1, 33, 5, 2, 5, 0, 106, 2, 32, 3, 4, 38, 8, 1~
+$ NHA        &lt;dbl&gt; 880, 731, 1446, 4, 560, 2, 1, 10, 0, 186, 3, 165, 5, 1, 402~
+$ NHNH       &lt;dbl&gt; 11, 15, 24, 0, 3, 0, 1, 0, 0, 4, 1, 2, 0, 0, 4, 1, 0, 3, 1,~
+$ NHO        &lt;dbl&gt; 48, 58, 65, 0, 6, 0, 0, 0, 0, 8, 0, 1, 0, 3, 5, 8, 0, 5, 10~
+$ NHT        &lt;dbl&gt; 849, 999, 1091, 0, 234, 9, 15, 33, 1, 321, 13, 213, 14, 4, ~
+$ HISP       &lt;dbl&gt; 1282, 1516, 1593, 4, 480, 12, 10, 17, 3, 405, 2, 244, 9, 7,~
+$ PNHW       &lt;dbl&gt; 40.5, 33.9, 33.2, 87.5, 22.1, 47.7, 90.1, 74.0, 93.9, 34.1,~
+$ PNHB       &lt;dbl&gt; 46.1, 52.3, 51.9, 10.4, 64.5, 49.3, 7.3, 19.9, 4.6, 57.2, 7~
+$ PNHAI      &lt;dbl&gt; 0.6, 0.5, 0.3, 0.2, 0.3, 0.5, 0.2, 0.5, 0.0, 0.9, 0.5, 0.5,~
+$ PNHA       &lt;dbl&gt; 3.6, 2.9, 5.0, 0.9, 5.7, 0.2, 0.1, 0.9, 0.0, 1.6, 0.7, 2.8,~
+$ PNHNH      &lt;dbl&gt; 0.0, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.2, 0.0,~
+$ PNHO       &lt;dbl&gt; 0.2, 0.2, 0.2, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0,~
+$ PNHT       &lt;dbl&gt; 3.5, 4.0, 3.8, 0.0, 2.4, 1.0, 1.3, 3.1, 0.4, 2.7, 3.2, 3.6,~
+$ PHISP      &lt;dbl&gt; 5.3, 6.1, 5.5, 0.9, 4.9, 1.3, 0.9, 1.6, 1.1, 3.4, 0.5, 4.2,~
+$ POP65_     &lt;dbl&gt; 1922, 1964, 1400, 108, 847, 173, 271, 129, 54, 1372, 73, 55~
+$ PCTPOP65_  &lt;dbl&gt; 8.0, 7.9, 4.8, 25.1, 8.6, 18.8, 24.2, 12.0, 20.7, 11.6, 18.~
+$ MEDAGE     &lt;dbl&gt; 37.3, 32.6, 34.5, 49.1, 40.9, 46.6, 47.6, 44.3, 47.3, 40.8,~
+$ VACNS      &lt;dbl&gt; 376, 769, 531, 15, 172, 39, 32, 22, 14, 249, 18, 158, 8, 18~
+$ PVACNS     &lt;dbl&gt; 4.3, 7.9, 5.1, 6.5, 4.9, 9.2, 5.8, 5.3, 9.9, 5.6, 8.8, 7.2,~
+$ PHOWN      &lt;dbl&gt; 71.1, 59.7, 73.8, 49.7, 83.1, 60.4, 44.8, 63.8, 38.3, 73.9,~
+$ PWOMORT    &lt;dbl&gt; 11.2, 9.0, 4.7, 39.3, 10.3, 28.2, 38.7, 21.8, 43.9, 17.4, 2~
+$ PRENT      &lt;dbl&gt; 19.9, 34.4, 22.6, 18.1, 7.4, 15.9, 27.0, 18.3, 31.7, 10.5, ~
+$ PLT18SP    &lt;dbl&gt; 30.4, 43.6, 29.9, 31.2, 22.1, 14.1, 28.9, 24.5, 43.9, 26.7,~
+$ REPORT_2_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/Census2010/PDF/00_SF1DP_2Pro~
+$ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9PROFI~</code></pre>
+</div>
+</div>
+<p>What’s happening here is that we’re telling R to take all of the values in the ZCTA5N column and make them “as.character”. If we wanted to change a column to numeric, we’d do “as.numeric”. When you join two dataframes, the join columns <em>must</em> be the same datatype. Now the join works:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>contribs_full <span class="sc">|&gt;</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(contributor_state <span class="sc">==</span> <span class="st">"MD"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(maryland_zcta, <span class="fu">join_by</span>(contributor_zip <span class="sc">==</span> ZCTA5N)) <span class="sc">|&gt;</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(contributor_zip) <span class="sc">|&gt;</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">contributions =</span> <span class="fu">n</span>(), <span class="at">total =</span> <span class="fu">sum</span>(amount), <span class="at">population =</span> <span class="fu">first</span>(POP100)) <span class="sc">|&gt;</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 40 x 4
+   contributor_zip contributions  total population
+   &lt;chr&gt;                   &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;
+ 1 20854                       9 120500      49611
+ 2 20814                      54  33700      27642
+ 3 20817                      32  31967      36240
+ 4 21093                      19  31120      36465
+ 5 21117                      18  22601      53778
+ 6 20895                       9  22500      19054
+ 7 21201                       4  21800      16972
+ 8 21230                      63  20511      33568
+ 9 20815                      17  17100      29082
+10 20852                       7  10287      40365
+# i 30 more rows</code></pre>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./pdfs.html" class="pagination-link" aria-label="Cleaning Data Part IV: PDFs">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Cleaning Data Part IV: PDFs</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./census.html" class="pagination-link" aria-label="Intro to APIs: The Census">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Intro to APIs: The Census</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

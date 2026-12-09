@@ -1,0 +1,360 @@
+team,stats_name,conference
+Air Force,Air Force,Mountain West
+Texas A&M,Texas A&M,SEC
+Alabama,Alabama,SEC
+Arizona,Arizona,Big 12
+Army,Army,Patriot
+Auburn,Auburn,SEC
+Wisconsin,Wisconsin,Big Ten
+Baylor,Baylor,Big 12
+Bellarmine,Bellarmine,ASUN
+Boston College,Boston College,ACC
+Oregon State,Oregon State,WCC
+Belmont,Belmont,MVC
+St. Bonaventure,St. Bonaventure,Atlantic 10
+California,California,ACC
+California Baptist,California Baptist,WAC
+Chicago State,Chicago State,NEC
+Clemson,Clemson,ACC
+Central Michigan,Central Michigan,MAC
+Creighton,Creighton,Big East
+Colorado,Colorado,Big 12
+Coppin State,Coppin State,MEAC
+Syracuse,Syracuse,ACC
+Iowa State,Iowa State,Big 12
+Dayton,Dayton,Atlantic 10
+Drake,Drake,MVC
+Duke,Duke,ACC
+Duquesne,Duquesne,Atlantic 10
+South Carolina,South Carolina,SEC
+Green Bay,Green Bay,Horizon
+Georgetown,Georgetown,Big East
+South Dakota State,South Dakota State,Summit League
+George Washington,George Washington,Atlantic 10
+Mississippi State,Mississippi State,SEC
+Virginia Tech,Virginia Tech,ACC
+Nebraska,Nebraska,Big Ten
+Illinois,Illinois,Big Ten
+Indiana,Indiana,Big Ten
+Iona,Iona,MAAC
+Iowa,Iowa,Big Ten
+Kentucky,Kentucky,SEC
+Kansas State,Kansas State,Big 12
+Hampton,Hampton,CAA
+Tennessee,Tennessee,SEC
+LaSalle,La Salle,Atlantic 10
+Manhattan,Manhattan,MAAC
+Marquette,Marquette,Big East
+Memphis,Memphis,AAC
+Mercer,Mercer,SoCon
+Missouri,Missouri,SEC
+Mount St. Mary's,Mount St. Mary's,MAAC
+Middle Tennessee,Middle Tennessee,C-USA
+Northern Arizona,Northern Arizona,Big Sky
+Notre Dame,Notre Dame,ACC
+Nevada,Nevada,Mountain West
+Villanova,Villanova,Big East
+Southeast Missouri State,Southeast Missouri State,OVC
+Oregon,Oregon,Big Ten
+Saint Peter's,Saint Peter's,MAAC
+Pennsylvania,Pennsylvania,Ivy League
+Pittsburgh,Pittsburgh,ACC
+Princeton,Princeton,Ivy League
+Providence,Providence,Big East
+Purdue,Purdue,Big Ten
+Arkansas,Arkansas,SEC
+Robert Morris,Robert Morris,Horizon
+Rutgers,Rutgers,Big Ten
+Seton Hall,Seton Hall,Big East
+Arizona State,Arizona State,Big 12
+Temple,Temple,AAC
+Texas,Texas,SEC
+Toledo,Toledo,MAC
+Troy,Troy,Sun Belt
+UCLA,UCLA,Big Ten
+Michigan,Michigan,Big Ten
+Louisville,Louisville,ACC
+San Francisco,San Francisco,WCC
+South Florida,South Florida,AAC
+Utah,Utah,Big 12
+Idaho,Idaho,Big Sky
+Virginia Commonwealth,Virginia Commonwealth,Atlantic 10
+Wake Forest,Wake Forest,ACC
+Western Illinois,Western Illinois,OVC
+Washington State,Washington State,WCC
+Wyoming,Wyoming,Mountain West
+Xavier,Xavier,Big East
+Abilene Christian,Abilene Christian,WAC
+Alcorn State,Alcorn State,SWAC
+Appalachian State,Appalachian State,Sun Belt
+Austin Peay,Austin Peay,ASUN
+San Diego State,San Diego State,Mountain West
+Ball State,Ball State,MAC
+Alabama State,Alabama State,SWAC
+Bethune-Cookman,Bethune-Cookman,SWAC
+Long Beach State,Long Beach State,Big West
+Bowling Green,Bowling Green,MAC
+Binghamton,Binghamton,America East
+Maine,Maine,America East
+Bradley,Bradley,MVC
+Boise State,Boise State,Mountain West
+Bryant,Bryant,America East
+Bucknell,Bucknell,Patriot
+Butler,Butler,Big East
+Brigham Young,Brigham Young,Big 12
+Cal Poly,Cal Poly,Big West
+Western Carolina,Western Carolina,SoCon
+Charlotte,Charlotte,AAC
+Cleveland State,Cleveland State,Horizon
+Coastal Carolina,Coastal Carolina,Sun Belt
+College of Charleston,College of Charleston,CAA
+Colgate,Colgate,Patriot
+Cornell,Cornell,Ivy League
+Cal State Bakersfield,Cal State Bakersfield,Big West
+Charleston Southern,Charleston Southern,Big South
+Columbia,Columbia,Ivy League
+Dartmouth,Dartmouth,Ivy League
+Davidson,Davidson,Atlantic 10
+Delaware,Delaware,C-USA
+DePaul,DePaul,Big East
+Detroit Mercy,Detroit Mercy,Horizon
+Drexel,Drexel,CAA
+Delaware State,Delaware State,MEAC
+Eastern Illinois,Eastern Illinois,OVC
+Eastern Kentucky,Eastern Kentucky,ASUN
+Eastern Michigan,Eastern Michigan,MAC
+Maryland-Eastern Shore,Maryland-Eastern Shore,MEAC
+East Tennessee State,East Tennessee State,SoCon
+Eastern Washington,Eastern Washington,Big Sky
+Florida Atlantic,Florida Atlantic,AAC
+Florida Gulf Coast,Florida Gulf Coast,ASUN
+Fordham,Fordham,Atlantic 10
+Fresno State,Fresno State,Mountain West
+Florida St,Florida State,ACC
+Cal State Fullerton,Cal State Fullerton,Big West
+Furman,Furman,SoCon
+Saint Mary's (CA),Saint Mary's (CA),WCC
+Grand Canyon,Grand Canyon,Mountain West
+Cincinnati,Cincinnati,Big 12
+Campbell,Campbell,CAA
+Northern Illinois,Northern Illinois,MAC
+Minnesota,Minnesota,Big Ten
+Wichita State,Wichita State,AAC
+Tulane,Tulane,AAC
+Canisius,Canisius,MAAC
+Georgia Southern,Georgia Southern,Sun Belt
+Georgia State,Georgia State,Sun Belt
+Georgia Tech,Georgia Tech,ACC
+Harvard,Harvard,Ivy League
+Hawaii,Hawaii,Big West
+Houston Christian,Houston Christian,Southland
+Holy Cross,Holy Cross,Patriot
+Marshall,Marshall,Sun Belt
+Hofstra,Hofstra,CAA
+Howard,Howard,MEAC
+High Point,High Point,Big South
+Indiana State,Indiana State,MVC
+Southern,Southern,SWAC
+Jacksonville,Jacksonville,ASUN
+Kent State,Kent State,MAC
+Kennesaw State,Kennesaw State,C-USA
+Kansas,Kansas,Big 12
+Texas Tech,Texas Tech,Big 12
+Lafayette,Lafayette,Patriot
+Lamar,Lamar,Southland
+Lehigh,Lehigh,Patriot
+Liberty,Liberty,C-USA
+Southeastern Louisiana,Southeastern Louisiana,Southland
+Lipscomb,Lipscomb,ASUN
+Longwood,Longwood,Big South
+Marist,Marist,MAAC
+George Mason,George Mason,Atlantic 10
+Purdue-Fort Wayne,Purdue Fort Wayne,Horizon
+McNeese State,McNeese State,Southland
+North Texas,North Texas,AAC
+Merrimack,Merrimack,MAAC
+Milwaukee,Milwaukee,Horizon
+Montana,Montana,Big Sky
+Michigan State,Michigan State,Big Ten
+Montana State,Montana State,Big Sky
+Morehead State,Morehead State,OVC
+Monmouth,Monmouth,CAA
+Navy,Navy,Patriot
+North Carolina Central,North Carolina Central,MEAC
+North Dakota State,North Dakota State,Summit League
+Niagara,Niagara,MAAC
+Nicholls State,Nicholls State,Southland
+Northern Kentucky,Northern Kentucky,Horizon
+New Mexico State,New Mexico State,C-USA
+Norfolk State,Norfolk State,MEAC
+Northwestern State,Northwestern State,Southland
+Northwestern,Northwestern,Big Ten
+Old Dominion,Old Dominion,Sun Belt
+Ohio State,Ohio State,Big Ten
+Mississippi,Mississippi,SEC
+Omaha,Omaha,Summit League
+Oral Roberts,Oral Roberts,Summit League
+North Florida,North Florida,ASUN
+Oklahoma State,Oklahoma State,Big 12
+Oklahoma,Oklahoma,SEC
+Penn State,Penn State,Big Ten
+Portland,Portland,WCC
+New Orleans,New Orleans,Southland
+Portland State,Portland State,Big Sky
+Quinnipiac,Quinnipiac,MAAC
+Murray State,Murray State,MVC
+Radford,Radford,Big South
+Louisiana,Louisiana,Sun Belt
+Illinois State,Illinois State,MVC
+Rhode Island,Rhode Island,Atlantic 10
+Rice,Rice,AAC
+Rider,Rider,MAAC
+Sacred Heart,Sacred Heart,MAAC
+Sacramento State,Sacramento State,Big Sky
+Saint Louis,Saint Louis,Atlantic 10
+Samford,Samford,SoCon
+San Jose State,San Jose State,Mountain West
+Santa Clara,Santa Clara,WCC
+South Dakota,South Dakota,Summit League
+Stephen F. Austin,Stephen F. Austin,Southland
+Saint Francis (PA),Saint Francis (PA),NEC
+Southern Methodist,Southern Methodist,ACC
+Richmond,Richmond,Atlantic 10
+Fairfield,Fairfield,MAAC
+Stanford,Stanford,ACC
+Stetson,Stetson,ASUN
+Stony Brook,Stony Brook,CAA
+Seattle,Seattle,WCC
+Towson,Towson,CAA
+Tennessee Tech,Tennessee Tech,OVC
+Texas State,Texas State,Sun Belt
+UAB,UAB,AAC
+Arkansas-Pine Bluff,Arkansas-Pine Bluff,SWAC
+Central Arkansas,Central Arkansas,ASUN
+UC Davis,UC Davis,Big West
+UC Irvine,UC Irvine,Big West
+UC Riverside,UC Riverside,Big West
+UC Santa Barbara,UC Santa Barbara,Big West
+Evansville,Evansville,MVC
+Georgia,Georgia,SEC
+Houston,Houston,Big 12
+Illinois-Chicago,Illinois-Chicago,MVC
+Incarnate Word,Incarnate Word,Southland
+Louisiana Monroe,Louisiana-Monroe,Sun Belt
+Massachusetts,Massachusetts,MAC
+Maryland,Maryland,Big Ten
+Northern Colorado,Northern Colorado,Big Sky
+UNC Asheville,UNC Asheville,Big South
+UNC Greensboro,UNC Greensboro,SoCon
+North Carolina,North Carolina,ACC
+New Hampshire,New Hampshire,America East
+Northern Iowa,Northern Iowa,MVC
+New Mexico,New Mexico,Mountain West
+San Diego,San Diego,WCC
+Vermont,Vermont,America East
+Utah Valley,Utah Valley,WAC
+Washington,Washington,Big Ten
+Valparaiso,Valparaiso,MVC
+Vanderbilt,Vanderbilt,SEC
+Weber State,Weber State,Big Sky
+Winthrop,Winthrop,Big South
+William & Mary,William & Mary,CAA
+Western Michigan,Western Michigan,MAC
+Wofford,Wofford,SoCon
+West Virginia,West Virginia,Big 12
+Gonzaga,Gonzaga,WCC
+Akron,Akron,MAC
+Elon,Elon,CAA
+Gardner-Webb,Gardner-Webb,Big South
+UC San Diego,UC San Diego,Big West
+Queens (NC),Queens (NC),ASUN
+Tarleton St.,Tarleton State,WAC
+Colorado St.,Colorado State,Mountain West
+Denver,Denver,Summit League
+East Carolina,East Carolina,AAC
+Florida A&M,Florida A&M,SWAC
+American,American,Patriot
+Florida,Florida,SEC
+Grambling,Grambling,SWAC
+Kansas City,Kansas City,Summit League
+Idaho St.,Idaho State,Big Sky
+Arkansas St.,Arkansas State,Sun Belt
+Utah Tech,Utah Tech,WAC
+Jackson St.,Jackson State,SWAC
+Jacksonville St.,Jacksonville State,C-USA
+James Madison,James Madison,Sun Belt
+Louisiana Tech,Louisiana Tech,C-USA
+Loyola Marymount,Loyola Marymount,WCC
+Mississippi Valley State,Mississippi Valley State,SWAC
+Morgan St.,Morgan State,MEAC
+North Alabama,North Alabama,ASUN
+NC State,NC State,ACC
+North Dakota,North Dakota,Summit League
+Northeastern,Northeastern,CAA
+Oakland,Oakland,Horizon
+Ohio,Ohio,MAC
+Pepperdine,Pepperdine,WCC
+Alabama A&M,Alabama A&M,SWAC
+Siena,Siena,MAAC
+South Alabama,South Alabama,Sun Belt
+South Carolina St.,South Carolina State,MEAC
+Southern Utah,Southern Utah,WAC
+Missouri St.,Missouri State,C-USA
+Stonehill,Stonehill,NEC
+Tennessee St.,Tennessee State,OVC
+Chattanooga,Chattanooga,SoCon
+Texas Southern,Texas Southern,SWAC
+Tulsa,Tulsa,AAC
+Utah St.,Utah State,Mountain West
+Virginia,Virginia,ACC
+Wagner,Wagner,NEC
+Brown,Brown,Ivy League
+Wright St.,Wright State,Horizon
+Yale,Yale,Ivy League
+Youngstown St.,Youngstown State,Horizon
+Buffalo,Buffalo,MAC
+Pacific,Pacific,WCC
+Albany,Albany (NY),America East
+Arkansas-Little Rock,Little Rock,OVC
+Boston,Boston University,Patriot
+CSUN,Cal State Northridge,Big West
+Central Connecticut,Central Connecticut State,NEC
+Central Florida,UCF,Big 12
+UConn,Connecticut,Big East
+Tex. A&M-Commerce,East Texas A&M,Southland
+Fairleigh Dickinson,FDU,NEC
+FIU,Florida International,C-USA
+Long Island,Long Island University,NEC
+LSU,Louisiana State,SEC
+UMass Lowell,Massachusetts-Lowell,America East
+Loyola-Maryland,Loyola (MD),Patriot
+Loyola-Chicago,Loyola (IL),Atlantic 10
+UMBC,Maryland-Baltimore County,America East
+Miami Ohio,Miami (OH),MAC
+Miami,Miami (FL),ACC
+UNCW,UNC Wilmington,CAA
+UNLV,Nevada-Las Vegas,Mountain West
+New Jersey Institute of Technology,NJIT,America East
+N.C. A&T,North Carolina A&T,CAA
+UT-Rio Grande Valley,Texas-Rio Grande Valley,Southland
+Prairie View A&M,Prairie View,SWAC
+St. John's,St. John's (NY),Big East
+Saint Joseph's (PA),Saint Joseph's,Atlantic 10
+St. Thomas (MN),St. Thomas,Summit League
+Sam Houston State,Sam Houston,C-USA
+Southern Cal,Southern California,Big Ten
+Southern Ill.,Southern Illinois,MVC
+SIUE,SIU Edwardsville,OVC
+Southern Ind.,Southern Indiana,OVC
+Southern Miss,Southern Mississippi,Sun Belt
+UT Martin,Tennessee-Martin,OVC
+Texas Christian,TCU,Big 12
+Texas-Arlington,UT Arlington,WAC
+Texas-El Paso,UTEP,C-USA
+UT-San Antonio,UTSA,AAC
+Western Ky.,Western Kentucky,C-USA
+Presbyterian College,Presbyterian,Big South
+IUPUI,IU Indy,Horizon
+USC Upstate,South Carolina Upstate,Big South
+A&M-Corpus Christi,Texas A&M-Corpus Christi,Southland
+Lindenwood (MO),Lindenwood,OVC

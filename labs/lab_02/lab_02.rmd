@@ -1,0 +1,58 @@
+---
+title: "lab_02"
+author: "Derek Willis"
+date: "2026-01-16"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Load libraries and establish settings
+
+```{r}
+# Turn off scientific notation
+options(scipen=999)
+
+library(tidyverse)
+library(lubridate)
+```
+
+## Load Data
+
+Let's keep working with the 2025-26 women's college basketball rosters data and the Maryland campaign sports expenditures data we used in the pre_lab. Write code to load those two CSV files from the data folder.
+
+```{r}
+```
+
+## Answer questions
+
+**Q1.** How many players in the rosters data have "Academy" in the name of their high school (the `high_school` column)? Which home states (`state_clean`) have the most players from academies, and how does that compare to the state totals for all players?
+
+**A1.**
+
+```{r}
+```
+
+**Q2.** Of the states and schools in your answer to Q1, which ones are the most interesting to you, and why? What's a good reporting question you have about them?
+
+**A2.**
+
+**Q3** The campaign expense data contains payments to golf courses and country clubs, usually for fundraising golf tournaments. Write code that finds only those payments (there are a couple of ways to do this, but remember that the payee names are not consistently capitalized). Then write code to find which campaign committee spent the most total dollars at golf courses and country clubs and how much did they spend? **A3.**
+
+```{r}
+```
+
+**Q4.** Using the same Maryland campaign sports expenses data, change the datatype of the `expenditure_date` column so that it is a date and not a chr, saving the result as the same dataframe. Then create a new column for the week based on `expenditure_date` using the `week()` function (representing the week of the year). Then write code that shows the total amount spent each week using that new column. Write a sentence describing the pattern of spending over time - when has there been more spending and when has there been less? This data covers both 2021 and 2022: what does that mean for your week column, and how might you fix it? **A4.**
+
+```{r}
+
+```
+
+**Q5.** Using the `wbb_rosters` data, create a column using `mutate()` and `case_when()` that tries to classify each player's high school by type, using words in the `high_school` column -- similar to what we did with sports expenditures in the pre_lab. For example, you might create categories like "Academy", "Prep school", "Catholic", "Other religious" and "High school", and use "Other" for those you're not able to classify. Remember that capitalization varies, so consider making an uppercase version of the column first. After creating your new column, write code that shows the top five types by number of players. You won't get all of them, but try to get as many as you can. Look at the schools that ended up in "Other": why is it so hard to classify them? What would you need to know to tell whether a high school is public or private, and where could you find that information?
+
+**A5**
+
+```{r}
+```

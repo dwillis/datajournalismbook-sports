@@ -1,0 +1,223 @@
+---
+title: "pre_lab_06.Rmd"
+author: "derek willis"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Points to hit
+
+1.  Review of fifth lab questions/problems.
+2.  Demonstration of combining, pivoting, and joining data
+3.  Always compare row counts before and after a join
+
+## Chapter 22
+
+### Task 1: Load libraries and settings
+
+**Task** Run the following code in the gray-colored codeblock below to load the tidyverse library and turn off scientific notation.
+
+```{r}
+# turn off sci notation
+options(scipen=999)
+library(tidyverse)
+library(lubridate)
+```
+
+Often, as data journalists, we're looking at data across time or at data stored in multiple tables. And to do that, we need to merge, reshape, and join data together.
+
+We might have data in multiple files that needs to be combined. We might have data in a "wide" format that needs to be converted to "long" format for analysis. And we might have datasets that need to be joined together on common elements.
+
+Let's explore these techniques using Maryland's monthly sports wagering reports and federal campaign contributions from people who work for professional sports teams and leagues.
+
+## Combining data (stacking)
+
+Every month, Maryland's Lottery and Gaming Control Agency publishes a report showing how much each sports wagering licensee -- casino sportsbooks, off-track betting parlors, mobile apps -- took in. The "handle" is the total amount bet; the "contribution" is the tax each licensee paid to the state. We have five months of reports, June through October 2026, in five files with the same layout.
+
+### Task 2: Load wagering data
+
+**Task** Load the five monthly wagering CSV files. Do they have the same column structure? **Answer**
+
+```{r}
+wagering_2026_06 <- read_csv("data/md_wagering_2026_06.csv")
+wagering_2026_07 <- read_csv("data/md_wagering_2026_07.csv")
+wagering_2026_08 <- read_csv("data/md_wagering_2026_08.csv")
+wagering_2026_09 <- read_csv("data/md_wagering_2026_09.csv")
+wagering_2026_10 <- read_csv("data/md_wagering_2026_10.csv")
+```
+
+### Task 3: Using bind_rows
+
+**Task** Combine the five files into a single data frame using the bind_rows() function, along with list(). Then run the second part, which totals the handle and state contribution by month. What happens to betting between August and October, and why? **Answer**
+
+```{r}
+wagering_combined <- bind_rows(list(wagering_2026_06, wagering_2026_07, wagering_2026_08, wagering_2026_09, wagering_2026_10))
+
+wagering_combined |>
+  group_by(month) |>
+  summarise(
+    total_handle = sum(handle),
+    total_contribution = sum(contribution)
+  )
+```
+
+## Reshaping data with pivot functions
+
+Now that we have all our wagering data in one place, let's explore how to reshape it.
+
+### Task 4: Calculate handle totals by licensee and month
+
+**Task** Run the following code to create a summary of the handle by licensee and month. How many rows does this produce compared to the original combined data? Why? **Answer**
+
+```{r}
+handle_by_month <- wagering_combined |>
+  group_by(licensee, channel, month) |>
+  summarize(
+    total_handle = sum(handle),
+    .groups = 'drop'
+  )
+
+glimpse(handle_by_month)
+```
+
+### Task 5: Pivot to wide format
+
+**Task** Run the following code to pivot the data to wide format. Examine the result. How many columns do you now have for handle amounts? Which licensee took the most bets in October? **Answer**
+
+```{r}
+handle_wide <- handle_by_month |>
+  pivot_wider(
+    names_from = month,
+    values_from = total_handle,
+    values_fill = 0
+  )
+
+handle_wide
+```
+
+### Task 6: Understanding wide format
+
+**Task** Using the handle_wide data, find the licensees that took bets (handle greater than 0) in all five months. How would you do this? Write and run code to find them. Remember that column names starting with numbers need backticks. Which licensees didn't make the list, and what questions would you ask about them? **Answer**
+
+```{r}
+
+```
+
+### Task 7: Pivot back to long format
+
+**Task** Run the following code to convert the wide data back to long format. Compare the result to handle_by_month. Are they the same? Look carefully at the data type of the month column. **Answer**
+
+```{r}
+handle_long <- handle_wide |>
+  pivot_longer(
+    cols = c(`2026-06-01`, `2026-07-01`, `2026-08-01`, `2026-09-01`, `2026-10-01`),
+    names_to = "month",
+    values_to = "total_handle"
+  )
+
+glimpse(handle_long)
+```
+
+## Joining data
+
+More complicated is when you have two separate tables that are connected by a common element or elements. But there's a verb for that, too: `join`.
+
+Our contributions data comes from the Federal Election Commission: donations of more than $200 to federal candidates and committees, 2015 to 2026, by people who said they worked for a team or league in the NFL, NBA, WNBA, MLB, NHL, MLS or NWSL. The `employer` column is whatever the donor wrote down. A lookup table, `pro_teams`, connects every employer spelling to a team, and `fec_committees` has information about the committees that received the money.
+
+### Task 8: Loading the contribution data
+
+**Task** Load the three files and examine their structure. What column do `pro_sports_contribs` and `pro_teams` have in common? What column do `pro_sports_contribs` and `fec_committees` have in common? **Answer**
+
+```{r}
+pro_sports_contribs <- read_csv("data/pro_sports_contribs.csv")
+pro_teams <- read_csv("data/pro_teams.csv")
+fec_committees <- read_csv("data/fec_committees.csv")
+
+glimpse(pro_sports_contribs)
+glimpse(pro_teams)
+glimpse(fec_committees)
+```
+
+### Task 9: Understanding the relationship between datasets
+
+**Task** Run the following code to compare the datasets. How many different employer spellings are there, and how many teams? What does that tell you about how employers and teams relate? Look at the Ravens: how many spellings do they have? **Answer**
+
+```{r}
+pro_sports_contribs |>
+  summarize(employers = n_distinct(employer))
+
+pro_teams |>
+  summarize(rows = n(), employers = n_distinct(employer), teams = n_distinct(team))
+
+pro_teams |>
+  filter(team == "Baltimore Ravens")
+```
+
+### Task 10: Inner join
+
+**Task** Run the following code to perform an inner join between the contributions and the team lookup. How many rows does the result have? How does that compare to the number of contributions? Why? **Answer**
+
+```{r}
+contribs_with_teams <- pro_sports_contribs |>
+  inner_join(pro_teams, join_by(employer))
+
+nrow(pro_sports_contribs)
+nrow(contribs_with_teams)
+```
+
+### Task 11: Left join
+
+**Task** Run the following code to perform a left join adding committee information. How does the row count compare? If a left join ever *adds* rows, what would that tell you about the right-hand table? **Answer**
+
+```{r}
+contribs_full <- contribs_with_teams |>
+  left_join(fec_committees, join_by(cmte_id))
+
+nrow(contribs_full)
+glimpse(contribs_full)
+```
+
+### Task 12: Understanding one-to-many joins
+
+**Task** Run the following code, which totals contributions by donor and team for the NFL. Who gave the most? Look closely at the names: how many of the top entries are really the same person? Why does that matter? **Answer**
+
+```{r}
+contribs_full |>
+  filter(league == "NFL") |>
+  group_by(contributor_name, team) |>
+  summarize(total = sum(amount), .groups = 'drop') |>
+  arrange(desc(total))
+```
+
+### Task 13: Anti join
+
+**Task** Run the following code to find teams in the full list of teams that don't appear in the contributions at all. Which leagues are they in? What are some reasons a team might not show up, other than its employees not giving to politicians? **Answer**
+
+```{r}
+pro_teams_list <- read_csv("data/pro_teams_list.csv")
+
+teams_without_donors <- pro_teams_list |>
+  anti_join(contribs_with_teams, join_by(team))
+
+teams_without_donors |>
+  count(league)
+
+teams_without_donors |>
+  filter(womens == TRUE)
+```
+
+### Task 14: Analyzing giving by league and party
+
+**Task** Using the joined data, calculate the total amount given by each league's employees to Democratic and Republican committees (`cmte_party`). Which league leans most toward each party? How does women's league giving compare, in dollars and in donors? **Answer**
+
+```{r}
+
+```
+
+### Task 15: Combining what we've learned
+
+**Task** Using both the wagering data and the contribution data, think about what other questions you could answer. Write down at least two questions you could explore, and what other data you might need to join in to answer them. **Answer**

@@ -1,0 +1,149 @@
+---
+title: "pre_lab_04.Rmd"
+author: "Derek Willis"
+date: "2026-12-07"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Instructor demonstration points to hit
+
+1.  Ensure students install refinr package and load it.
+2.  Show students how to download and install Open Refine and confirm install before they leave class.
+3.  Stress that clustering proposes changes; a person decides. "Lake Forest HS" and "Forest Lake HS" are different schools.
+
+## Chapter 22
+
+### Task 1: Install refinr package
+
+**Task** Run the following code in the gray-colored codeblock below to install refinr.
+
+```{r}
+install.packages('refinr')
+```
+
+### Task 2: Load libraries and settings
+
+**Task** Run the following code in the gray-colored codeblock below to load the tidyverse, janitor, and refinr and turn off scientific notation.
+
+```{r}
+# turn off sci notation
+options(scipen=999)
+library(tidyverse)
+library(janitor)
+library(refinr)
+```
+
+### Task 3: Load data
+
+**Task** Run the following code to load the raw 2025-26 women's college basketball rosters -- the version that reflects what each team's website said -- and clean up the column names.
+
+```{r}
+# Load data
+rosters <- read_csv("data/wbb_rosters_2025_26_raw.csv") |>
+  clean_names()
+
+# Display it
+rosters
+
+```
+
+### Task 4: Group and count to identify problems in the high_school column
+
+**Task** Run the following code to group and count players by high school, and filter to examine only high schools that start with W. Name a problem that you see that is preventing proper grouping. **Answer**
+
+```{r}
+# Now let's try and group and count the number of players by high school. To make it a bit more manageable, let's use another string function from `stringr` and filter for high schools that start with the uppercase "W" or lowercase "w" using the function `str_detect()` with a regular expression.
+
+# The filter function in the codeblock below says: look in the high_school column, and pluck out any value that starts with (the "^" symbol means "starts with") a lowercase "w" OR (the vertical "|", called a pipe, means OR) an uppercase "W".
+
+rosters |>
+  group_by(high_school) |>
+  summarise(
+    count=n()
+  ) |>
+  filter(str_detect(high_school, '^w|^W')) |>
+  arrange(high_school)
+```
+
+### Task 5: Use refinr to clean the high_school_clean field.
+
+**Task** Run the following code to make a copy of the high_school field called high_school_clean, then use the `key_collision_merge` function from refinr to attempt to standardize similar values. Store it as a new object called cleaned_rosters. Then run the second part, which shows every cleaned value that now covers more than one original spelling. Looking at the first 30 rows, name two changes refinr made that look right, and one that you think is wrong or that you can't be sure about. How could you check? **Answer**
+
+```{r}
+cleaned_rosters <- rosters |>
+  mutate(high_school_clean=key_collision_merge(high_school)) |>
+  select(high_school, high_school_clean, everything())
+
+cleaned_rosters |>
+  filter(!is.na(high_school)) |>
+  group_by(high_school_clean) |>
+  summarise(
+    spellings = n_distinct(high_school),
+    players = n(),
+    originals = paste(unique(high_school), collapse = " | ")
+  ) |>
+  filter(spellings > 1) |>
+  arrange(desc(players))
+
+```
+
+### Task 6: Filter cleaned_rosters to examine high schools that start with W
+
+**Task** Run the following code to group by high_school and high_school_clean, then filter for high schools that start with W. Name three changes the refinr function made. Is there an obvious duplicate that it did not catch? **Answer**
+
+```{r}
+cleaned_rosters |>
+  group_by(high_school, high_school_clean) |>
+  summarise(
+    count=n()
+  ) |>
+  filter(str_detect(high_school, '^w|^W')) |>
+  arrange(high_school)
+```
+
+### Task 7: Use a different refinr method to clean the high_school_clean field.
+
+**Task** Run the following code to use the n_gram_merge() function to clean the data, then group by high_school and high_school_clean to examine high schools that start with W. Look at the differences. What did n_gram_merge catch that key_collision_merge did not? Did it make any changes you disagree with? **Answer**
+
+```{r}
+cleaned_rosters <- rosters |>
+  mutate(high_school_clean=n_gram_merge(high_school)) |>
+  select(high_school, high_school_clean, everything())
+
+cleaned_rosters
+
+
+cleaned_rosters |>
+  group_by(high_school, high_school_clean) |>
+  summarise(
+    count=n()
+  ) |>
+  filter(str_detect(high_school, '^w|^W')) |>
+  arrange(high_school)
+
+```
+
+### Task 8: Check refinr against a human-made lookup table
+
+**Task** Run the following code to load a lookup table that the people who built this data made, mapping each original high school spelling to a standardized name. Then compare it to the key collision results: the output shows values where refinr and the lookup table disagree. Pick one row and explain who you think is right, and why. **Answer**
+
+```{r}
+hs_mapping <- read_csv("data/wbb_high_school_mapping.csv") |>
+  distinct(high_school_original, .keep_all = TRUE)
+
+rosters |>
+  mutate(high_school_clean = key_collision_merge(high_school)) |>
+  filter(high_school != high_school_clean) |>
+  distinct(high_school, high_school_clean) |>
+  left_join(hs_mapping |> select(high_school = high_school_original, standard_original = high_school_standardized), by = "high_school") |>
+  left_join(hs_mapping |> select(high_school_clean = high_school_original, standard_clean = high_school_standardized), by = "high_school_clean") |>
+  filter(standard_original != standard_clean)
+```
+
+### Task 9: Follow the directions in the textbook to use Open Refine
+
+**Task** Follow the directions in the textbook to upload `wbb_rosters_2025_26_raw.csv` to Open Refine (<https://thescoop.org/data_journalism_book/open-refine.html#manually-cleaning-data-with-open-refine>). Make a copy of the High School column called high_school_clean, and follow the instructions to clean as many high schools as the Open Refine clustering tool can identify. Use a text facet on Home State to check clusters like "St. Mary's" before you merge them. In class, I will come around to look at the Open Refine project you created to do this. When you are finished, export from OpenRefine the cleaned CSV file and put it in the data folder in this pre_lab.

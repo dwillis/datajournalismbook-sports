@@ -1,0 +1,252 @@
+---
+title: "pre_lab_01.Rmd"
+author: "Derek Willis"
+date: "2025-01-15"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(scipen=999)
+```
+
+## About this notebook
+
+This notebook contains code and explanatory text that your should review and run as you read through chapters 8 and 10 of the course textbook, "Data Journalism with R and the Tidyverse". Answer questions and edit the document as directed.
+
+Running this notebook will help you understand key data analysis methods and concepts that you will put into practice during this week's lab. When you come across a new command or verb in R, you should add it to your class reference notebook file along with what it's used for.
+
+When you are finished running the code in this notebook, you will push changes to your course GitHub repo, and upload the link to ELMS as instructed.
+
+You also should update your class reference notebook with code examples and what they mean. When you come across a new concept or R verb, put it in your reference notebook along with a sentence about what it does. For example:
+
+```{r}
+library(tidyverse)
+```
+
+The library function loads an R library such as the tidyverse, providing access to the verbs and functions that library contains. You have to load a library before you can use its functions.
+
+## Instructor in class demonstration outline
+
+-   Load this notebook, and provide overview of R, RStudio (text editor, console, environment window, file explorer), Rmarkdown data notebooks, the reference notebook.
+-   Work through the code below, chapter by chapter.
+    -   Chapter 8: explain the console and the concept of variables. Explain packages, the Tidyverse, how to install them.
+    -   Chapter 10: explain loading libraries, the concept of functions, loading data, the importance of having questions to guide data analysis, and aggregation and summarization.
+
+## Chapter 8
+
+### Task 1: The console
+
+**Task** In the console (look below), type 2+2 and hit enter. What does it return? Type your answer below. **Answer:**
+
+### Task 2: Variables
+
+**Task** Put the following code -- which stores the numeral 2 as a variable called number -- in the console and hit enter.
+
+```{r}
+number <- 2
+```
+
+Then type this code to multiply the variable called number by itself.
+
+```{r}
+number * number
+```
+
+What does it return? Type your answer below:
+
+**Answer:**
+
+### Task 3: Install packages
+
+**Task** In the console, run the following code to install the Tidyverse:
+
+```{r}
+install.packages('tidyverse')
+```
+
+**Task** Add that
+
+Then run the following code to install the rmarkdown library
+
+```{r}
+install.packages('rmarkdown')
+```
+
+### Task 4: Load libraries
+
+**Task** Run the following code in the gray-colored codeblock below -- not in the console -- to load the tidyverse library. To run the code, click the little green play button (left facing arrow) at the top right of the codeblock. In Rmarkdown data notebooks, we write code inside of codeblocks, and explanatory text in the white area outside of it.
+
+```{r}
+# This is a comment inside of a codeblock. Comments doesn't run when we run the codeblock.
+# Adding this command is a good way to start your class reference notebook.
+library(tidyverse)
+```
+
+## Chapter 10
+
+### Task 5: Load data
+
+**Task** Load the 2025-26 women's college basketball rosters data by running the following codeblock. The data is contained in a CSV file, which is like a spreadsheet.
+
+```{r}
+wbb_rosters <- read_csv("wbb_rosters_2025_26.csv")
+```
+
+Once it loads, look at the environment window at right in RStudio for wbb_rosters. It's next to a small blue circle with a white arrow in it. To the right of that, look at how many "obs" the dataset has ("obs" is short for observation, which is another way of saying rows or records). Look at how many variables it has (another way of saying columns or fields). Write the number of observations and variables below.
+
+**Answer**
+
+### Task 6: Glimpse data
+
+**Task** Run the following codeblock to use glimpse() to get a sense of the data, some of the values in each field/variable/column, and the data types of each field/variable/column.
+
+```{r}
+glimpse(wbb_rosters)
+```
+
+In the space below, write the datatype for the "name" column and the "total_inches" column (it's in light gray, offset by \< \>). Then look at the "year" and "year_clean" columns. Why do you think the data has both? **Answer**
+
+### Task 7: Examine data "head"
+
+**Task** Run the following codeblock to use head() to examine the first six rows of data. Explore the data by clicking the black arrow on the right side of the output table, allowing you to examine additional columns.
+
+```{r}
+head(wbb_rosters)
+```
+
+In the space below, write the name of the player from the first row of the "name" column and her hometown. **Answer**
+
+### Task 8: Explore data with interactive dataframe
+
+**Task** look at the environment window at right in RStudio for wbb_rosters. It's next to a small blue circle with a white arrow in it. Click on wbb_rosters -- not the blue circle. It will open the dataframe as an interactive table. Scroll down to see additional rows. Scroll left to see additional columns. Click on a column name to sort by that column.
+
+### Task 9: Group and count
+
+So what if we wanted to know how many players came from each state?
+
+To do that by hand, we'd have to take each of the 15,876 individual rows (or observations or records) and sort them into a pile. We'd put them in groups -- one for each state -- and then count them. To do this, we'll take our dataset and we'll introduce a new operator: `|>`. The best way to read that operator, in my opinion, is to interpret that as "and then do this." The keyboard shortcut for this is cmd-shift-m on the Mac and ctrl-shift-m on Windows. Don't like that character? R has an older one that does the same thing: `%>%`.
+
+**Task** Run the following codeblock:
+
+```{r}
+wbb_rosters |>
+  group_by(state_clean) |>
+  summarise(
+    count = n()
+  )
+```
+
+Describe what you think each line of this code is doing below, based on the result:
+
+**Answer**
+
+### Task 10: Adding arrange to sort the data
+
+When we run that, we get a list of states with a count next to them. But it's not in any order.
+
+So we'll add another "and then do this" symbol -- \|\> -- and use a new function called `arrange()`. Arrange does what you think it does -- it arranges data in order. By default, it's in ascending order -- smallest to largest. But if we want to know the state with the most players, we need to sort it in descending order. That looks like this:
+
+**Task** Run the following codeblock:
+
+```{r}
+wbb_rosters |>
+  group_by(state_clean) |>
+  summarise(
+    count = n()
+  ) |>
+  arrange(desc(count))
+```
+
+Compared to the previous codeblock, what has changed and how did that affect the result? The top row has `NA` instead of a state. What do you think that means, and how could you find out? **Answer**
+
+### Task 11: Grouping by multiple columns
+
+**Task** Run the following codeblock.
+
+```{r}
+wbb_rosters |>
+  group_by(state_clean, division) |>
+  summarise(
+    count = n()
+  ) |>
+  arrange(desc(count))
+```
+
+Compared to the previous codeblock, how did the output change and what in the code changed it?
+
+**Answer**
+
+### Task 12: Other summary functions
+
+In the last example, we grouped like records together and counted them, but there's so much more we can do to summarize each group.
+
+To do that, we'll load and use a different CSV file - this one of game logs from the 2024-25 Division I women's basketball season. Each row is one team's performance in one game, including the date, opponent, score, dozens of statistics and the team's conference. Let's load it and take a look at the first few rows:
+
+**Task** Run the following codeblock:
+
+```{r}
+wbb_logs <- read_csv("wbblogs25.csv")
+head(wbb_logs)
+```
+
+Now let's say we wanted to know the total number of points scored by teams in each conference. For that, we could use the `sum()` function to add up all of the values in the column `TeamScore`. We group by `Conference` and put the column we want to total -- `TeamScore` -- inside the sum() function `sum(TeamScore)` and give it a name -- `total_points` -- like this:
+
+### Task 13: different kinds of summarizations
+
+**Task** Run the following codeblock to group the wbb_logs dataframe by conference and add up the total points scored in each one. Then sort so the conference with the most total points is listed first.
+
+```{r}
+wbb_logs |>
+  group_by(Conference) |>
+  summarise(
+    total_points = sum(TeamScore)
+  ) |>
+  arrange(desc(total_points))
+```
+
+Compared to the previous codeblock, what has changed and how did that affect the result? What do the top conferences have in common? Does having the most total points mean a conference has the best offenses? **Answer**
+
+### Task 14: more aggregations
+
+We can also calculate the average points per game in each conference using the `mean()` function, and add the `median`, too, like this:
+
+**Task** Run the following codeblock to group the wbb_logs dataframe by conference. Then do the following summarizations for each group: count the number of games, add up the total points, calculate the mean and median points and then add lines to calculate the smallest and largest scores using the `min()` and `max()` functions. Then sort so the conference with the highest average is listed first.
+
+```{r}
+wbb_logs |>
+  group_by(Conference) |>
+  summarise(
+    games = n(),
+    total_points = sum(TeamScore),
+    mean_points = mean(TeamScore),
+    median_points = median(TeamScore),
+    # min here
+    # max here
+  ) |>
+  arrange(desc(mean_points))
+```
+
+It would be interesting to see the highest-scoring games of the season. To do that, we can just use `arrange()` on the whole dataset, and use `select()` -- which we'll learn more about next week -- to show just a few columns, like this:
+
+```{r}
+wbb_logs |>
+  arrange(desc(TeamScore)) |>
+  select(Date, Team, Opponent, TeamScore, OpponentScore)
+```
+
+146 points is a lot of points. Why do you think the Opponent column is blank for several of the top games?
+
+**Answer**
+
+### Task 15: Questions
+
+What else could we ask of this data? Give me three questions of either the `wbb_rosters` data or the `wbb_logs` data. No code, just questions
+
+**Answer**
+
+1.  
+
+2.  
+
+3.  

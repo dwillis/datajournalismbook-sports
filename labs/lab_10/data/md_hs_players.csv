@@ -1,0 +1,116 @@
+nces_id,school,sector,street,city,zip,county,county_fips,locale_label,players
+240003000001,Allegany High,public,900 Seton Dr,Cumberland,21502,Allegany County,24001,Town: Remote,1
+240003001636,Mountain Ridge High School,public,100 Dr. Nancy S. Grasmick,Frostburg,21532,Allegany County,24001,Town: Remote,1
+00578728,ARCHBISHOP SPALDING HIGH SCHOOL,private,8080 NEW CUT RD,SEVERN,21144,Anne Arundel County,24003,Suburb: Large,2
+240006000040,Arundel High,public,1001 Annapolis Rd,Gambrills,21054,Anne Arundel County,24003,Suburb: Large,1
+240006001402,Broadneck High,public,1265 Green Holly Dr,Annapolis,21409,Anne Arundel County,24003,Suburb: Large,6
+240006000058,Chesapeake High,public,4798 Mountain Rd,Pasadena,21122,Anne Arundel County,24003,Suburb: Large,2
+240006000075,Glen Burnie High,public,7550 Baltimore Annapolis Blvd,Glen Burnie,21060,Anne Arundel County,24003,Suburb: Large,1
+240006000099,Meade High,public,1100 Clark Road,Ft Meade,20755,Anne Arundel County,24003,Suburb: Large,1
+240006000109,Old Mill High,public,600 Patriot Ln,Millersville,21108,Anne Arundel County,24003,Suburb: Large,2
+240006000055,South River High,public,201 Central Ave  E,Edgewater,21037,Anne Arundel County,24003,Rural: Fringe,5
+240006000132,Southern High,public,4400 Solomons Island Rd,Harwood,20776,Anne Arundel County,24003,Rural: Fringe,1
+00579743,CONCORDIA PREPARATORY SCHOOL,private,1145 CONCORDIA DR,TOWSON,21286,Baltimore County,24005,Suburb: Large,3
+240012000373,Dulaney High,public,255 E Padonia Road,Timonium,21093,Baltimore County,24005,Suburb: Large,1
+240012000379,Eastern Technical High School,public,1100 Mace Ave,Baltimore,21221,Baltimore County,24005,Suburb: Large,1
+240012001432,Hereford High,public,17301 York Rd,Parkton,21120,Baltimore County,24005,Rural: Fringe,2
+240012000412,Kenwood High,public,501 Stemmers Run Rd,Baltimore,21221,Baltimore County,24005,Suburb: Large,2
+240012000420,Loch Raven High,public,1212 Cowpens Ave,Baltimore,21286,Baltimore County,24005,Suburb: Large,1
+00580125,MCDONOGH SCHOOL,private,8600 MCDONOGH RD,OWINGS MILLS,21117,Baltimore County,24005,Suburb: Large,3
+00578546,MOUNT DE SALES ACADEMY,private,700 ACADEMY RD,BALTIMORE,21228,Baltimore County,24005,Suburb: Large,1
+240012000432,Milford Mill Academy,public,3800 Washington Ave,Baltimore,21207,Baltimore County,24005,Suburb: Large,3
+00577702,NOTRE DAME PREPARATORY SCHOOL,private,815 HAMPTON LN,TOWSON,21286,Baltimore County,24005,Suburb: Large,1
+240012001547,New Town High,public,4931 New Town Blvd,Owings Mills,21117,Baltimore County,24005,Suburb: Large,1
+240012000446,Perry Hall High,public,4601 Ebenezer Rd,Baltimore,21236,Baltimore County,24005,Suburb: Large,2
+240012000449,Pikesville High,public,7621 Labyrinth Rd,Baltimore,21208,Baltimore County,24005,Suburb: Large,2
+240012000458,Randallstown High,public,4000 Offutt Rd,Randallstown,21133,Baltimore County,24005,Suburb: Large,1
+00579903,ST TIMOTHY'S SCHOOL,private,8400 GREENSPRING AVE,STEVENSON,21153,Baltimore County,24005,Rural: Fringe,2
+240012000477,Sparrows Point High,public,7400 North Point Rd,Sparrows Point,21219,Baltimore County,24005,Suburb: Large,2
+00580227,THE PARK SCHOOL OF BALTIMORE,private,2425 OLD CT RD,BALTIMORE,21208,Baltimore County,24005,Suburb: Large,1
+240012000487,Towson High,public,69 Cedar Ave,Towson,21286,Baltimore County,24005,City: Small,1
+240009000151,Baltimore Polytechnic Institute,public,1400 W Cold Spring Lane,Baltimore,21209,Baltimore city,24510,City: Large,10
+240009001530,Coppin Academy,public,2500 W North Avenue,Baltimore,21216,Baltimore city,24510,City: Large,1
+240009000203,Forest Park High,public,3701 Eldorado Avenue,Baltimore,21207,Baltimore city,24510,City: Large,1
+00578309,MERCY HIGH SCHOOL,private,1300 E NORTHERN PKWY,BALTIMORE,21239,Baltimore city,24510,City: Large,4
+A1701975,ST FRANCES ACADEMY,private,501 E CHASE ST,BALTIMORE,21202,Baltimore city,24510,City: Large,9
+240009000330,Western High,public,4600 Falls Road,Baltimore,21209,Baltimore city,24510,City: Large,4
+240015001342,Huntingtown High School,public,4125 N Solomons Island Rd,Huntingtown,20639,Calvert County,24009,Rural: Distant,1
+240015000516,Northern High,public,2950 Chaneyville Rd,Owings,20736,Calvert County,24009,Rural: Fringe,2
+240015000611,Patuxent High,public,12485 Southern Connector Boulevard,Lusby,20657,Calvert County,24009,Suburb: Small,1
+240021000533,Francis Scott Key High,public,3825 Bark Hill Road,Union Bridge,21791,Carroll County,24013,Rural: Distant,1
+240021001394,Liberty High,public,5855 Bartholow Road,Sykesville,21784,Carroll County,24013,Town: Fringe,2
+240021001672,Manchester Valley High,public,3300 Maple Grove Road,Manchester,21102,Carroll County,24013,Town: Fringe,2
+240021000552,Westminster High,public,1225 Washington Road,Westminster,21157,Carroll County,24013,Town: Fringe,1
+240021001185,Winters Mill High,public,560 Gorsuch Road,Westminster,21157,Carroll County,24013,Town: Fringe,1
+240024000558,Bohemia Manor High,public,2755 Augustine Herman Hwy,Chesapeake City,21915,Cecil County,24015,Rural: Fringe,1
+240024000575,North East High,public,300 Irishtown Rd,North East,21901,Cecil County,24015,Rural: Fringe,1
+240024090469,Rising Sun High,public,100 Tiger Dr,North East,21901,Cecil County,24015,Rural: Fringe,1
+00580996,TRI-STATE CHRISTIAN ACADEMY,private,146 APPLETON RD,ELKTON,21921,Cecil County,24015,Suburb: Large,1
+A9502145,SOUTHERN MARYLAND CHRISTIAN ACADEMY,private,9805 FAITH BAPTIST CHURCH RD,WHITE PLAINS,20695,Charles County,24017,Rural: Fringe,1
+240027001727,St. Charles High School,public,5305 Piney Church Rd,Waldorf,20602,Charles County,24017,Suburb: Midsize,3
+240027000144,Westlake High School,public,3300 Middletown Rd,Waldorf,20603,Charles County,24017,Suburb: Midsize,3
+240030000612,Cambridge-South Dorchester High School,public,2475 Cambridge Beltway,Cambridge,21613,Dorchester County,24019,Town: Distant,3
+240033000627,Brunswick High,public,101 Cummings Dr,Brunswick,21716,Frederick County,24021,Town: Fringe,1
+240033000629,Catoctin High,public,14745 Sabillasville Rd,Thurmont,21788,Frederick County,24021,Town: Fringe,1
+240033000632,Frederick High,public,650 Carroll Pky,Frederick,21701,Frederick County,24021,City: Small,1
+240033000638,Linganore High,public,12013 Old Annapolis Rd,Frederick,21701,Frederick County,24021,Rural: Fringe,1
+240033000641,Middletown High,public,200 Schoolhouse Dr,Middletown,21769,Frederick County,24021,Rural: Fringe,4
+240033001688,Oakdale High,public,5850 Eaglehead Drive,Ijamsville,21754,Frederick County,24021,Suburb: Midsize,3
+01651164,ST JOHN'S CATHOLIC PREP,private,3989 BUCKEYSTOWN PIKE,BUCKEYSTOWN,21717,Frederick County,24021,Rural: Fringe,2
+240033000616,Urbana High,public,3471 Campus Dr,Ijamsville,21754,Frederick County,24021,Rural: Fringe,3
+240033000655,Walkersville High,public,81 W Frederick Street,Walkersville,21793,Frederick County,24021,Suburb: Midsize,1
+240039000679,Aberdeen High,public,251 Paradise Rd,Aberdeen,21001,Harford County,24025,Suburb: Midsize,2
+240039001380,C. Milton Wright High,public,1301 N Fountain Green Rd,Bel Air,21015,Harford County,24025,Suburb: Midsize,1
+240039000690,Edgewood High,public,2415 Willoughby Beach Rd,Edgewood,21040,Harford County,24025,Suburb: Midsize,2
+240039000691,Fallston High,public,2301 Carrs Mill Rd,Fallston,21047,Harford County,24025,Suburb: Midsize,1
+240039000697,Havre de Grace High,public,445 Lewis Lane,Havre de Grace,21078,Harford County,24025,Suburb: Midsize,1
+00578863,JOHN CARROLL SCHOOL,private,703 E CHURCHVILLE RD,BEL AIR,21014,Harford County,24025,Suburb: Midsize,3
+240039001638,Patterson Mill High School,public,85 Patterson Mill Rd,Bel Air,21015,Harford County,24025,Suburb: Midsize,1
+240042000719,Atholton High,public,6520 Freetown Rd,Columbia,21044,Howard County,24027,City: Midsize,2
+240042000735,Hammond High,public,8800 Guilford Rd,Columbia,21046,Howard County,24027,City: Midsize,3
+240042000738,Howard High,public,8700 Old Annapolis Rd,Ellicott City,21043,Howard County,24027,City: Midsize,3
+240042000745,Oakland Mills High,public,9410 Kilimanjaro Rd,Columbia,21045,Howard County,24027,City: Midsize,2
+240042001200,Reservoir High,public,11550 Scaggsville Rd,Fulton,20759,Howard County,24027,Suburb: Large,1
+240042000816,River Hill High,public,12101 Clarksville Pike,Clarksville,21029,Howard County,24027,City: Midsize,3
+01604497,ACADEMY OF THE HOLY CROSS,private,4920 STRATHMORE AVE,KENSINGTON,20895,Montgomery County,24031,City: Small,3
+240048000773,Albert Einstein High,public,11135 Newport Mill Rd,Kensington,20895,Montgomery County,24031,Suburb: Large,1
+00579379,BULLIS SCHOOL,private,10601 FALLS RD,POTOMAC,20854,Montgomery County,24031,Suburb: Large,4
+240048000784,Bethesda-Chevy Chase High,public,4301 East-West Hwy,Bethesda,20814,Montgomery County,24031,City: Small,3
+01604409,CONNELLY SCHOOL OF THE HOLY CHILD,private,9029 BRADLEY BLVD,POTOMAC,20854,Montgomery County,24031,Suburb: Large,2
+240048001541,Clarksburg High,public,22500 Wims Rd,Clarksburg,20871,Montgomery County,24031,Suburb: Large,2
+240048000855,John F. Kennedy High,public,1901 Randolph Rd,Silver Spring,20902,Montgomery County,24031,Suburb: Large,1
+240048000877,Montgomery Blair High,public,51 University Blvd E,Silver Spring,20901,Montgomery County,24031,Suburb: Large,2
+01604475,OUR LADY OF GOOD COUNSEL HIGH SCHOOL,private,17301 OLD VIC BLVD,OLNEY,20832,Montgomery County,24031,Suburb: Large,3
+240048000890,Paint Branch High,public,14121 Old Columbia Pike,Burtonsville,20866,Montgomery County,24031,Suburb: Large,2
+240048001509,Quince Orchard High,public,15800 Quince Orchard Rd,Gaithersburg,20878,Montgomery County,24031,Suburb: Large,3
+240048000902,Richard Montgomery High,public,250 Richard Montgomery Dr,Rockville,20852,Montgomery County,24031,City: Small,3
+240048000912,Rockville High,public,2100 Baltimore Rd,Rockville,20851,Montgomery County,24031,City: Small,2
+01621413,ST ANDREW'S EPISCOPAL SCHOOL,private,8804 POSTOAK RD,POTOMAC,20854,Montgomery County,24031,Suburb: Large,2
+01605118,STONE RIDGE SCHOOL OF THE SACRED HEART,private,9101 ROCKVILLE PIKE,BETHESDA,20814,Montgomery County,24031,City: Small,1
+240048000918,Seneca Valley High,public,19401 Crystal Rock Dr,Germantown,20874,Montgomery County,24031,Suburb: Large,2
+240048000926,Springbrook High,public,201 Valley Brook Dr,Silver Spring,20904,Montgomery County,24031,Suburb: Large,1
+240048000941,Walt Whitman High,public,7100 Whittier Blvd,Bethesda,20817,Montgomery County,24031,City: Small,1
+240048000942,Walter Johnson High,public,6400 Rock Spring Dr,Bethesda,20814,Montgomery County,24031,City: Small,1
+01604395,BISHOP MCNAMARA HIGH SCHOOL,private,6800 MARLBORO PIKE,FORESTVILLE,20747,Prince George's County,24033,Suburb: Large,10
+240051000987,Bladensburg High,public,4200 57th Ave,Bladensburg,20710,Prince George's County,24033,Suburb: Large,1
+240051001002,Central High,public,200 Cabin Branch Rd,Capitol Heights,20743,Prince George's County,24033,Suburb: Large,1
+240051002951,Charles Herbert Flowers High,public,10001 Ardwick-Ardmore Rd,Springdale,20774,Prince George's County,24033,Suburb: Large,3
+240051001023,Duval High,public,9880 Good Luck Rd,Lanham,20706,Prince George's County,24033,Suburb: Large,1
+01604442,ELIZABETH SETON HIGH SCHOOL,private,5715 EMERSON ST,BLADENSBURG,20710,Prince George's County,24033,Suburb: Large,10
+240051001027,Eleanor Roosevelt High,public,7601 Hanover Pkwy,Greenbelt,20770,Prince George's County,24033,Suburb: Large,2
+240051001052,Gwynn Park High,public,13800 Brandywine Rd,Brandywine,20613,Prince George's County,24033,Suburb: Midsize,2
+240051001089,Largo High,public,505 Largo Rd,Upper Marlboro,20774,Prince George's County,24033,Suburb: Large,1
+240051001092,Laurel High,public,8000 Cherry Ln,Laurel,20707,Prince George's County,24033,Suburb: Large,1
+A2301318,MT ZION PREPARATORY ACADEMY,private,6511 PRINCESS GARDEN PKWY,LANHAM,20706,Prince George's County,24033,Suburb: Large,4
+240051001114,Northwestern High,public,7000 Adelphi Rd,Hyattsville,20782,Prince George's County,24033,Suburb: Large,1
+240051001123,Oxon Hill High,public,6701 Leyte Dr,Oxon Hill,20745,Prince George's County,24033,Suburb: Large,3
+240051001126,Parkdale High,public,6001 Good Luck Rd,Riverdale,20737,Prince George's County,24033,Suburb: Large,1
+240051001133,Potomac High,public,5211 Boydell Ave,Oxon Hill,20745,Prince George's County,24033,Suburb: Large,1
+K9302634,ST VINCENT PALLOTTI HIGH SCHOOL,private,113 SAINT MARYS PL,LAUREL,20707,Prince George's County,24033,Suburb: Large,5
+240051001164,Suitland High,public,5200 Silver Hill Rd,Suitland,20746,Prince George's County,24033,Suburb: Large,3
+240060001356,Leonardtown High,public,23995 Point Lookout Rd,Leonardtown,20650,St. Mary's County,24037,Rural: Fringe,1
+01604646,ST MARY'S RYKEN HIGH SCHOOL,private,22600 CAMP CALVERT RD,LEONARDTOWN,20650,St. Mary's County,24037,Rural: Fringe,4
+240066001275,North Hagerstown High,public,1200 Pennsylvania Ave,Hagerstown,21742,Washington County,24043,City: Small,1
+240066001295,Williamsport High,public,5 S Clifton Dr,Williamsport,21795,Washington County,24043,Suburb: Midsize,1
+240069001309,Parkside High,public,1015 Beaglin Park Dr,Salisbury,21804,Wicomico County,24045,City: Small,1
+240072001335,Stephen Decatur High,public,9913 Seahawk Rd,Berlin,21811,Worcester County,24047,Town: Distant,3

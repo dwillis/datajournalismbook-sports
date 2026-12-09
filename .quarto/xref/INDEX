@@ -1,0 +1,80 @@
+{
+  "aggregates.qmd": {
+    "aggregates.html": "5a205aad"
+  },
+  "index.qmd": {
+    "index.html": "a44be930"
+  },
+  "start-story.qmd": {
+    "start-story.html": "5612004b"
+  },
+  "start-math.qmd": {
+    "start-math.html": "a3de1069"
+  },
+  "start-data-def.qmd": {
+    "start-data-def.html": "6dce2eab"
+  },
+  "ethics.qmd": {
+    "ethics.html": "4f225fae"
+  },
+  "publicrecords.qmd": {
+    "publicrecords.html": "aab039f9"
+  },
+  "github.qmd": {
+    "github.html": "40780770"
+  },
+  "r-basics.qmd": {
+    "r-basics.html": "48aef195"
+  },
+  "replication.qmd": {
+    "replication.html": "521f44d4"
+  },
+  "filters.qmd": {
+    "filters.html": "38215e02"
+  },
+  "workingwithdates.qmd": {
+    "workingwithdates.html": "a25d1eda"
+  },
+  "mutating.qmd": {
+    "mutating.html": "2773f1df"
+  },
+  "data-cleaning-part-i.qmd": {
+    "data-cleaning-part-i.html": "33031b57"
+  },
+  "data-cleaning-part-ii.qmd": {
+    "data-cleaning-part-ii.html": "e5b0f798"
+  },
+  "open-refine.qmd": {
+    "open-refine.html": "bd32411a"
+  },
+  "pdfs.qmd": {
+    "pdfs.html": "0ca018f8"
+  },
+  "merging.qmd": {
+    "merging.html": "e9bf6da5"
+  },
+  "census.qmd": {
+    "census.html": "8a79100b"
+  },
+  "visualizing-for-reporting.qmd": {
+    "visualizing-for-reporting.html": "e0f5294a"
+  },
+  "visualizing-for-publication.qmd": {
+    "visualizing-for-publication.html": "c9f0c502"
+  },
+  "rvest.qmd": {
+    "rvest.html": "acf2a77a"
+  },
+  "textanalysis.qmd": {
+    "textanalysis.html": "62993ea3"
+  },
+  "basicstats.qmd": {
+    "basicstats.html": "1333ab02"
+  },
+  "ai_and_llms.qmd": {
+    "ai_and_llms.html": "41adbd2d"
+  },
+  "writingwithdata.qmd": {
+    "writingwithdata.html": "0c3a1371"
+  }
+}

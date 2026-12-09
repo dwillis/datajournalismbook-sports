@@ -1,0 +1,131 @@
+# Mutating data
+
+Often the data you have will prompt questions that it doesn't immediately answer. Team statistics, for example, might have the total number of points a team scored in a season, but teams play different numbers of games -- some make deep runs in conference and NCAA tournaments, others go home early. Comparing raw totals rewards teams for playing more, not for playing better. We need rates and percentages!
+
+To do that in R, we can use `dplyr` and `mutate` to calculate new metrics in a new field using existing fields of data. That's the essence of `mutate` - using the data you have to answer a new question.
+
+So first we'll import the tidyverse so we can read in our data and begin to work with it.
+
+```{r}
+#| output: false
+library(tidyverse)
+```
+
+Now we'll import a dataset of season statistics for every Division I women's basketball team in 2024-25. Each row is a team, with its wins and losses, total points scored and allowed, and totals for shooting, rebounding and other statistics. We'll use this to explore ways to create new information from existing data.
+
+```{r}
+team_stats <- read_csv('data/wbbstats25.csv')
+```
+
+Let's add a column called `points_per_game` to calculate how many points each team scored per game. The code to calculate a rate is pretty simple. Remember, with `summarize`, we used `n()` to count things. With `mutate`, we use very similar syntax to calculate a new value -- a new column of data -- using other values in our dataset.
+
+To calculate this rate, we need both the total points scored, which is in the `ForPoints` column, and the number of games, in the `Games` column. We'll use mutate to create the new column. The key here is to save the dataframe to itself so that our changes stick.
+
+```{r}
+team_stats <- team_stats |>
+  mutate(
+    points_per_game = ForPoints / Games
+  )
+```
+
+But what do you see right away? Do those numbers look like we expect them to? They have lots of decimal places, and nobody writes that a team averaged 86.90909 points a game. Let's make them easier to read by rounding to one decimal place:
+
+```{r}
+team_stats <- team_stats |>
+  mutate(
+    points_per_game = round(ForPoints / Games, 1)
+  )
+```
+
+Now, does this ordering do anything for us? No. Let's fix that with arrange.
+
+```{r}
+team_stats <- team_stats |>
+  mutate(
+    points_per_game = round(ForPoints / Games, 1)
+  ) |>
+  arrange(desc(points_per_game))
+```
+
+So now we have results ordered by `points_per_game` with the highest average first: Florida State, at 86.9 points a game. To see the lowest average first, we can reverse that `arrange` function - we don't need to recalculate the column:
+
+```{r}
+team_stats |>
+  arrange(points_per_game)
+```
+
+Massachusetts-Lowell scored the fewest points per game in Division I, 47.3 -- nearly 40 points a game fewer than Florida State. Using `mutate()` allows us to create a comparison that's fair to teams that played different numbers of games.
+
+## Adding multiple calculations
+
+We can also add multiple calculations at once. Let's calculate both the points per game and the percentage of each team's points that came from three-pointers. A made three-pointer is worth 3 points, so we multiply `ThreePointMade` by 3 before dividing by the team's total points:
+
+```{r}
+team_stats <- team_stats |>
+  mutate(
+    points_per_game = round(ForPoints / Games, 1),
+    pct_from_three = round((ThreePointMade * 3) / ForPoints * 100, 1)
+  ) |>
+  arrange(desc(pct_from_three))
+```
+
+Arkansas State got 43.5% of its points from three-pointers, the most in Division I. Notice that the teams at the top of this list aren't the same as the highest-scoring teams. Relying on the three-pointer is a style of play, not a guarantee of a high-powered offense -- and that's the kind of distinction a percentage can show that a total can't.
+
+## Another use of mutate
+
+Mutate is also useful for standardizing data - for example, making different spellings of, say, campaign spending recipients consistent.
+
+Let's load our Maryland campaign sports expenditures -- payments by political campaigns in 2021 and 2022 to golf courses, booster clubs, teams and other sports-related businesses -- and focus in particular on the `payee_name` column.
+
+```{r}
+sports_expenses <- read_csv("data/md_sports_expenditures.csv")
+sports_expenses
+```
+
+You'll notice that the payee names have a mix of styles: title case, upper case and lower case. One golf course appears as "Chesapeake Hills Golf Course", "CHESAPEAKE HILLS GOLF COURSE" and "Chesapeake Hills golf course". R will treat two names that are spelled the same but have different cases as distinct things, and that will mean that any aggregates we create based on payee_name won't be accurate.
+
+So how can we fix that? Mutate - it's not just for math! And a function called `str_to_upper` that will convert a character column into all uppercase.
+
+```{r}
+standardized_sports_expenses <- sports_expenses |>
+  mutate(
+    payee_upper = str_to_upper(payee_name)
+)
+```
+
+That creates a new column, `payee_upper`, with all uppercase letters. Now we can use that column to group and summarize our data.
+
+There are lots of potential uses for standardization - addresses, zip codes, anything that can be misspelled or abbreviated. Notice that `str_to_upper` doesn't solve everything: "CHESAPEAKE HILLS" and "CHESAPEAKE HILLS GOLF COURSE" are still different. We'll deal with problems like that in the data cleaning chapters.
+
+## A more powerful use
+
+Mutate is even more useful when combined with some additional functions. Let's keep rolling with our expenditure data. Take a look at our new `payee_upper` column: it contains the name of the recipient. It would be useful to have a separate `sport_type` column indicating what sort of sports payment it is. We can check to see if a word is contained in that column and then populate a new column with the value we want, using the functions `str_detect` and `case_when`. The `case_when` function handles multiple variations, such as if a payee contains "GOLF" or "BOOSTER", etc. Crucially, we can tell R to populate the new column with `NA` if it doesn't find a match.
+
+```{r}
+standardized_sports_expenses <- standardized_sports_expenses |>
+  mutate(
+    sport_type = case_when(
+        str_detect(payee_upper, "GOLF|COUNTRY CLUB|CHESAPEAKE HILLS") ~ "Golf",
+        str_detect(payee_upper, "BOOSTER") ~ "Booster club",
+        str_detect(payee_upper, "ORIOLE|RAVENS|IRONBIRDS|BLUE CRAB|CAMDEN YARDS|JOCKEY CLUB|SPORTSERVICE") ~ "Pro teams and venues",
+        str_detect(payee_upper, "BASEBALL|SOFTBALL|LITTLE LEAGUE|BASKETBALL|SOCCER|FOOTBALL|LACROSSE|WRESTLING|TRACK CLUB|REC COUNCIL|RECREATION COUNCIL|BOYS & GIRLS|BOYS AND GIRLS") ~ "Youth and school teams",
+        str_detect(payee_upper, "SPORTS|SPORTSWEAR|SPORTSWARE|ATHLETIC") ~ "Sports businesses",
+        .default = NA
+      )
+  )
+```
+
+There's a lot going on here, so let's unpack it. It starts out as a typical mutate statement, but `case_when` introduces some new things. Each line checks to see if the pattern is contained in the `payee_upper` column, followed by `~` and then a value for the new column for records that match that check. The `|` inside the quotation marks means "or", just like it does in a filter, so "GOLF|COUNTRY CLUB" matches either one. You can read it like this: "If we find 'GOLF' or 'COUNTRY CLUB' in the payee_upper column, then put 'Golf' in the sport_type column", and so on for other types, and if we don't match any word we're looking for, make sport_type `NA`. Order matters: R checks each line in turn and stops at the first one that matches.
+
+We can then use our new `sport_type` column in group_by statements to make summarizing easier.
+
+```{r}
+standardized_sports_expenses |>
+  group_by(sport_type) |>
+  summarize(total = sum(amount)) |>
+  arrange(desc(total))
+```
+
+Most of the money went to golf courses and country clubs -- golf tournaments are a popular way for candidates to raise money. But before you trust a category, look at what's in it. Searching for "GOLF" also matches "EL GOLFO RESTAURANT," and searching for "BOOSTER" catches a high school's music boosters. `case_when` does exactly what you tell it to, which isn't always what you meant.
+
+Mutate is there to make your data more useful and to make it easier for you to ask more and better questions of it.

@@ -1,0 +1,3145 @@
+fips,state,county,players,population
+1001,Alabama,Autauga County,3,59285
+1003,Alabama,Baldwin County,6,239945
+1005,Alabama,Barbour County,1,24757
+1007,Alabama,Bibb County,0,22152
+1009,Alabama,Blount County,3,59292
+1011,Alabama,Bullock County,0,10157
+1013,Alabama,Butler County,0,18807
+1015,Alabama,Calhoun County,6,116141
+1017,Alabama,Chambers County,4,34450
+1019,Alabama,Cherokee County,1,25224
+1021,Alabama,Chilton County,0,45500
+1023,Alabama,Choctaw County,0,12525
+1025,Alabama,Clarke County,1,22802
+1027,Alabama,Clay County,0,14188
+1029,Alabama,Cleburne County,1,15254
+1031,Alabama,Coffee County,0,54231
+1033,Alabama,Colbert County,4,57648
+1035,Alabama,Conecuh County,0,11411
+1037,Alabama,Coosa County,0,10323
+1039,Alabama,Covington County,1,37647
+1041,Alabama,Crenshaw County,1,13144
+1043,Alabama,Cullman County,3,89463
+1045,Alabama,Dale County,2,49516
+1047,Alabama,Dallas County,0,37536
+1049,Alabama,DeKalb County,0,71946
+1051,Alabama,Elmore County,3,88669
+1053,Alabama,Escambia County,1,36695
+1055,Alabama,Etowah County,0,103208
+1057,Alabama,Fayette County,1,16173
+1059,Alabama,Franklin County,0,31978
+1061,Alabama,Geneva County,0,26726
+1063,Alabama,Greene County,0,7589
+1065,Alabama,Hale County,3,14749
+1067,Alabama,Henry County,0,17450
+1069,Alabama,Houston County,1,107628
+1071,Alabama,Jackson County,1,52839
+1073,Alabama,Jefferson County,35,669744
+1075,Alabama,Lamar County,1,13809
+1077,Alabama,Lauderdale County,0,95037
+1079,Alabama,Lawrence County,0,33182
+1081,Alabama,Lee County,9,177663
+1083,Alabama,Limestone County,3,107577
+1085,Alabama,Lowndes County,3,10008
+1087,Alabama,Macon County,0,18951
+1089,Alabama,Madison County,18,397135
+1091,Alabama,Marengo County,1,19027
+1093,Alabama,Marion County,1,29190
+1095,Alabama,Marshall County,0,98712
+1097,Alabama,Mobile County,9,413162
+1099,Alabama,Monroe County,0,19580
+1101,Alabama,Montgomery County,16,227197
+1103,Alabama,Morgan County,2,123742
+1105,Alabama,Perry County,0,8231
+1107,Alabama,Pickens County,1,18843
+1109,Alabama,Pike County,3,32953
+1111,Alabama,Randolph County,2,22310
+1113,Alabama,Russell County,3,58858
+1115,Alabama,St. Clair County,3,92903
+1117,Alabama,Shelby County,5,226955
+1119,Alabama,Sumter County,2,12020
+1121,Alabama,Talladega County,0,81170
+1123,Alabama,Tallapoosa County,1,41070
+1125,Alabama,Tuscaloosa County,6,234036
+1127,Alabama,Walker County,1,64886
+1129,Alabama,Washington County,0,15270
+1131,Alabama,Wilcox County,0,10347
+1133,Alabama,Winston County,0,23637
+2013,Alaska,Aleutians East Borough,0,3423
+2016,Alaska,Aleutians West Census Area,0,5178
+2020,Alaska,Anchorage Municipality,10,289069
+2050,Alaska,Bethel Census Area,0,18487
+2060,Alaska,Bristol Bay Borough,0,878
+2063,Alaska,Chugach Census Area,0,6964
+2066,Alaska,Copper River Census Area,0,2626
+2068,Alaska,Denali Borough,0,2029
+2070,Alaska,Dillingham Census Area,0,4780
+2090,Alaska,Fairbanks North Star Borough,0,95555
+2100,Alaska,Haines Borough,0,2077
+2105,Alaska,Hoonah-Angoon Census Area,0,2313
+2110,Alaska,Juneau City and Borough,0,31969
+2122,Alaska,Kenai Peninsula Borough,0,59843
+2130,Alaska,Ketchikan Gateway Borough,0,13870
+2150,Alaska,Kodiak Island Borough,0,12878
+2158,Alaska,Kusilvak Census Area,0,8277
+2164,Alaska,Lake and Peninsula Borough,0,1007
+2170,Alaska,Matanuska-Susitna Borough,8,110677
+2180,Alaska,Nome Census Area,0,9925
+2185,Alaska,North Slope Borough,2,10891
+2188,Alaska,Northwest Arctic Borough,0,7611
+2195,Alaska,Petersburg Borough,0,3394
+2198,Alaska,Prince of Wales-Hyder Census Area,1,5730
+2220,Alaska,Sitka City and Borough,0,8393
+2230,Alaska,Skagway Municipality,0,1308
+2240,Alaska,Southeast Fairbanks Census Area,1,6936
+2275,Alaska,Wrangell City and Borough,0,2106
+2282,Alaska,Yakutat City and Borough,0,506
+2290,Alaska,Yukon-Koyukuk Census Area,2,5271
+4001,Arizona,Apache County,1,65680
+4003,Arizona,Cochise County,2,125458
+4005,Arizona,Coconino County,2,144643
+4007,Arizona,Gila County,0,53610
+4009,Arizona,Graham County,1,38860
+4011,Arizona,Greenlee County,0,9452
+4012,Arizona,La Paz County,0,16605
+4013,Arizona,Maricopa County,91,4491987
+4015,Arizona,Mohave County,1,217420
+4017,Arizona,Navajo County,0,107744
+4019,Arizona,Pima County,29,1049947
+4021,Arizona,Pinal County,3,449219
+4023,Arizona,Santa Cruz County,0,48209
+4025,Arizona,Yavapai County,1,241656
+4027,Arizona,Yuma County,3,207685
+5001,Arkansas,Arkansas County,0,16773
+5003,Arkansas,Ashley County,0,18722
+5005,Arkansas,Baxter County,3,42150
+5007,Arkansas,Benton County,9,294541
+5009,Arkansas,Boone County,4,37896
+5011,Arkansas,Bradley County,1,10354
+5013,Arkansas,Calhoun County,0,4717
+5015,Arkansas,Carroll County,0,28526
+5017,Arkansas,Chicot County,0,9997
+5019,Arkansas,Clark County,1,21378
+5021,Arkansas,Clay County,0,14399
+5023,Arkansas,Cleburne County,0,25048
+5025,Arkansas,Cleveland County,0,7491
+5027,Arkansas,Columbia County,1,22527
+5029,Arkansas,Conway County,3,20872
+5031,Arkansas,Craighead County,7,112097
+5033,Arkansas,Crawford County,2,60792
+5035,Arkansas,Crittenden County,8,47609
+5037,Arkansas,Cross County,1,16681
+5039,Arkansas,Dallas County,0,6351
+5041,Arkansas,Desha County,0,11041
+5043,Arkansas,Drew County,1,17143
+5045,Arkansas,Faulkner County,17,126001
+5047,Arkansas,Franklin County,1,17220
+5049,Arkansas,Fulton County,0,12239
+5051,Arkansas,Garland County,4,100062
+5053,Arkansas,Grant County,1,18111
+5055,Arkansas,Greene County,4,46182
+5057,Arkansas,Hempstead County,0,19778
+5059,Arkansas,Hot Spring County,0,33142
+5061,Arkansas,Howard County,1,12701
+5063,Arkansas,Independence County,3,38120
+5065,Arkansas,Izard County,2,13866
+5067,Arkansas,Jackson County,0,16775
+5069,Arkansas,Jefferson County,1,65780
+5071,Arkansas,Johnson County,1,25932
+5073,Arkansas,Lafayette County,0,6211
+5075,Arkansas,Lawrence County,0,16265
+5077,Arkansas,Lee County,1,8511
+5079,Arkansas,Lincoln County,1,12966
+5081,Arkansas,Little River County,0,11959
+5083,Arkansas,Logan County,1,21240
+5085,Arkansas,Lonoke County,3,74747
+5087,Arkansas,Madison County,2,17032
+5089,Arkansas,Marion County,0,17076
+5091,Arkansas,Miller County,3,42588
+5093,Arkansas,Mississippi County,0,39749
+5095,Arkansas,Monroe County,1,6681
+5097,Arkansas,Montgomery County,0,8571
+5099,Arkansas,Nevada County,0,8228
+5101,Arkansas,Newton County,1,7175
+5103,Arkansas,Ouachita County,0,22317
+5105,Arkansas,Perry County,0,10073
+5107,Arkansas,Phillips County,1,15910
+5109,Arkansas,Pike County,3,10182
+5111,Arkansas,Poinsett County,0,22740
+5113,Arkansas,Polk County,1,19348
+5115,Arkansas,Pope County,4,63830
+5117,Arkansas,Prairie County,0,8162
+5119,Arkansas,Pulaski County,30,398949
+5121,Arkansas,Randolph County,0,18733
+5123,Arkansas,St. Francis County,0,22740
+5125,Arkansas,Saline County,10,125724
+5127,Arkansas,Scott County,0,9839
+5129,Arkansas,Searcy County,0,7861
+5131,Arkansas,Sebastian County,7,128448
+5133,Arkansas,Sevier County,2,15797
+5135,Arkansas,Sharp County,1,17597
+5137,Arkansas,Stone County,2,12474
+5139,Arkansas,Union County,3,38368
+5141,Arkansas,Van Buren County,0,15936
+5143,Arkansas,Washington County,10,251863
+5145,Arkansas,White County,3,77395
+5147,Arkansas,Woodruff County,0,6157
+5149,Arkansas,Yell County,0,20195
+6001,California,Alameda County,49,1651949
+6003,California,Alpine County,0,1695
+6005,California,Amador County,0,41029
+6007,California,Butte County,2,209470
+6009,California,Calaveras County,1,45995
+6011,California,Colusa County,1,21895
+6013,California,Contra Costa County,46,1161458
+6015,California,Del Norte County,0,27293
+6017,California,El Dorado County,4,192299
+6019,California,Fresno County,34,1012152
+6021,California,Glenn County,1,28623
+6023,California,Humboldt County,5,135418
+6025,California,Imperial County,1,179319
+6027,California,Inyo County,0,18803
+6029,California,Kern County,12,910433
+6031,California,Kings County,4,152830
+6033,California,Lake County,0,68139
+6035,California,Lassen County,1,31177
+6037,California,Los Angeles County,192,9848406
+6039,California,Madera County,0,158790
+6041,California,Marin County,7,258765
+6043,California,Mariposa County,0,17060
+6045,California,Mendocino County,3,90709
+6047,California,Merced County,4,285597
+6049,California,Modoc County,0,8646
+6051,California,Mono County,0,13169
+6053,California,Monterey County,4,435834
+6055,California,Napa County,1,136070
+6057,California,Nevada County,1,102452
+6059,California,Orange County,60,3164063
+6061,California,Placer County,20,412435
+6063,California,Plumas County,0,19607
+6065,California,Riverside County,41,2449909
+6067,California,Sacramento County,44,1584047
+6069,California,San Benito County,0,66056
+6071,California,San Bernardino County,36,2187816
+6073,California,San Diego County,69,3282782
+6075,California,San Francisco County,0,836321
+6077,California,San Joaquin County,12,787416
+6079,California,San Luis Obispo County,8,281486
+6081,California,San Mateo County,25,745100
+6083,California,Santa Barbara County,8,443975
+6085,California,Santa Clara County,51,1903297
+6087,California,Santa Cruz County,7,266021
+6089,California,Shasta County,2,181554
+6091,California,Sierra County,0,2731
+6093,California,Siskiyou County,0,43834
+6095,California,Solano County,14,450824
+6097,California,Sonoma County,8,485642
+6099,California,Stanislaus County,3,552250
+6101,California,Sutter County,1,98971
+6103,California,Tehama County,0,65520
+6105,California,Trinity County,0,15886
+6107,California,Tulare County,5,475774
+6109,California,Tuolumne County,0,54873
+6111,California,Ventura County,17,838259
+6113,California,Yolo County,2,217782
+6115,California,Yuba County,0,83079
+8001,Colorado,Adams County,9,524408
+8003,Colorado,Alamosa County,0,16515
+8005,Colorado,Arapahoe County,48,655709
+8007,Colorado,Archuleta County,0,13730
+8009,Colorado,Baca County,0,3460
+8011,Colorado,Bent County,1,5524
+8013,Colorado,Boulder County,15,328317
+8014,Colorado,Broomfield County,5,75110
+8015,Colorado,Chaffee County,1,19876
+8017,Colorado,Cheyenne County,0,1732
+8019,Colorado,Clear Creek County,0,9358
+8021,Colorado,Conejos County,0,7536
+8023,Colorado,Costilla County,0,3571
+8025,Colorado,Crowley County,0,5734
+8027,Colorado,Custer County,0,5073
+8029,Colorado,Delta County,0,31353
+8031,Colorado,Denver County,24,713734
+8033,Colorado,Dolores County,0,2385
+8035,Colorado,Douglas County,21,368283
+8037,Colorado,Eagle County,1,55374
+8039,Colorado,Elbert County,0,27152
+8041,Colorado,El Paso County,28,736008
+8043,Colorado,Fremont County,0,49394
+8045,Colorado,Garfield County,2,62034
+8047,Colorado,Gilpin County,1,5877
+8049,Colorado,Grand County,0,15794
+8051,Colorado,Gunnison County,0,17158
+8053,Colorado,Hinsdale County,0,939
+8055,Colorado,Huerfano County,0,6946
+8057,Colorado,Jackson County,0,1422
+8059,Colorado,Jefferson County,14,579715
+8061,Colorado,Kiowa County,0,1356
+8063,Colorado,Kit Carson County,1,7015
+8065,Colorado,Lake County,0,7411
+8067,Colorado,La Plata County,1,56088
+8069,Colorado,Larimer County,10,363561
+8071,Colorado,Las Animas County,0,14392
+8073,Colorado,Lincoln County,0,5561
+8075,Colorado,Logan County,0,21067
+8077,Colorado,Mesa County,2,157316
+8079,Colorado,Mineral County,0,799
+8081,Colorado,Moffat County,1,13258
+8083,Colorado,Montezuma County,0,26204
+8085,Colorado,Montrose County,0,43272
+8087,Colorado,Morgan County,1,29186
+8089,Colorado,Otero County,1,18460
+8091,Colorado,Ouray County,0,5024
+8093,Colorado,Park County,1,17739
+8095,Colorado,Phillips County,1,4491
+8097,Colorado,Pitkin County,0,17119
+8099,Colorado,Prowers County,0,11931
+8101,Colorado,Pueblo County,3,168726
+8103,Colorado,Rio Blanco County,0,6518
+8105,Colorado,Rio Grande County,0,11394
+8107,Colorado,Routt County,0,24990
+8109,Colorado,Saguache County,0,6511
+8111,Colorado,San Juan County,0,690
+8113,Colorado,San Miguel County,0,8026
+8115,Colorado,Sedgwick County,1,2346
+8117,Colorado,Summit County,0,30857
+8119,Colorado,Teller County,1,24774
+8121,Colorado,Washington County,0,4839
+8123,Colorado,Weld County,28,340711
+8125,Colorado,Yuma County,2,9921
+9110,Connecticut,Capitol Planning Region,76,969029
+9120,Connecticut,Greater Bridgeport Planning Region,26,326296
+9130,Connecticut,Lower Connecticut River Valley Planning Region,10,174983
+9140,Connecticut,Naugatuck Valley Planning Region,28,452303
+9150,Connecticut,Northeastern Connecticut Planning Region,10,95829
+9160,Connecticut,Northwest Hills Planning Region,6,112848
+9170,Connecticut,South Central Connecticut Planning Region,43,566803
+9180,Connecticut,Southeastern Connecticut Planning Region,26,279025
+9190,Connecticut,Western Connecticut Planning Region,36,621232
+10001,Delaware,Kent County,6,185043
+10003,Delaware,New Castle County,40,573030
+10005,Delaware,Sussex County,13,247799
+11001,District of Columbia,District of Columbia,18,672079
+12001,Florida,Alachua County,4,281751
+12003,Florida,Baker County,0,28186
+12005,Florida,Bay County,1,181368
+12007,Florida,Bradford County,0,27888
+12009,Florida,Brevard County,21,620533
+12011,Florida,Broward County,37,1946127
+12013,Florida,Calhoun County,0,13593
+12015,Florida,Charlotte County,1,195083
+12017,Florida,Citrus County,0,158693
+12019,Florida,Clay County,6,223436
+12021,Florida,Collier County,6,387681
+12023,Florida,Columbia County,1,70755
+12027,Florida,DeSoto County,0,34719
+12029,Florida,Dixie County,0,16952
+12031,Florida,Duval County,24,1007189
+12033,Florida,Escambia County,4,323275
+12035,Florida,Flagler County,0,121710
+12037,Florida,Franklin County,0,12418
+12039,Florida,Gadsden County,1,43642
+12041,Florida,Gilchrist County,0,18494
+12043,Florida,Glades County,0,12324
+12045,Florida,Gulf County,0,14772
+12047,Florida,Hamilton County,0,13445
+12049,Florida,Hardee County,0,25508
+12051,Florida,Hendry County,0,40798
+12053,Florida,Hernando County,2,201512
+12055,Florida,Highlands County,1,103808
+12057,Florida,Hillsborough County,41,1489634
+12059,Florida,Holmes County,1,19626
+12061,Florida,Indian River County,2,163856
+12063,Florida,Jackson County,0,47652
+12065,Florida,Jefferson County,0,14713
+12067,Florida,Lafayette County,0,8035
+12069,Florida,Lake County,6,398696
+12071,Florida,Lee County,9,792692
+12073,Florida,Leon County,4,295335
+12075,Florida,Levy County,0,44276
+12077,Florida,Liberty County,0,7650
+12079,Florida,Madison County,0,18113
+12081,Florida,Manatee County,5,416020
+12083,Florida,Marion County,4,387697
+12085,Florida,Martin County,0,160464
+12086,Florida,Miami-Dade County,41,2685296
+12087,Florida,Monroe County,0,81840
+12089,Florida,Nassau County,2,94653
+12091,Florida,Okaloosa County,8,214281
+12093,Florida,Okeechobee County,1,40249
+12095,Florida,Orange County,59,1440471
+12097,Florida,Osceola County,5,406943
+12099,Florida,Palm Beach County,26,1507453
+12101,Florida,Pasco County,4,588758
+12103,Florida,Pinellas County,11,960565
+12105,Florida,Polk County,14,760961
+12107,Florida,Putnam County,1,74235
+12109,Florida,St. Johns County,4,292243
+12111,Florida,St. Lucie County,2,346237
+12113,Florida,Santa Rosa County,3,193719
+12115,Florida,Sarasota County,9,449011
+12117,Florida,Seminole County,7,474912
+12119,Florida,Sumter County,2,137536
+12121,Florida,Suwannee County,1,44484
+12123,Florida,Taylor County,0,21422
+12125,Florida,Union County,0,15551
+12127,Florida,Volusia County,9,568229
+12129,Florida,Wakulla County,0,34608
+12131,Florida,Walton County,0,79846
+12133,Florida,Washington County,0,25259
+13001,Georgia,Appling County,0,18426
+13003,Georgia,Atkinson County,0,8261
+13005,Georgia,Bacon County,0,11129
+13007,Georgia,Baker County,0,2830
+13009,Georgia,Baldwin County,2,43669
+13011,Georgia,Banks County,0,18757
+13013,Georgia,Barrow County,1,86982
+13015,Georgia,Bartow County,3,111153
+13017,Georgia,Ben Hill County,1,17138
+13019,Georgia,Berrien County,0,18257
+13021,Georgia,Bibb County,5,156543
+13023,Georgia,Bleckley County,1,12414
+13025,Georgia,Brantley County,0,18171
+13027,Georgia,Brooks County,0,16285
+13029,Georgia,Bryan County,3,46681
+13031,Georgia,Bulloch County,5,81372
+13033,Georgia,Burke County,1,24427
+13035,Georgia,Butts County,0,26074
+13037,Georgia,Calhoun County,0,5528
+13039,Georgia,Camden County,0,56036
+13043,Georgia,Candler County,0,10972
+13045,Georgia,Carroll County,11,122187
+13047,Georgia,Catoosa County,0,68356
+13049,Georgia,Charlton County,0,12711
+13051,Georgia,Chatham County,12,298143
+13053,Georgia,Chattahoochee County,0,9181
+13055,Georgia,Chattooga County,0,24975
+13057,Georgia,Cherokee County,28,274539
+13059,Georgia,Clarke County,5,129267
+13061,Georgia,Clay County,0,2853
+13063,Georgia,Clayton County,9,298771
+13065,Georgia,Clinch County,0,6722
+13067,Georgia,Cobb County,40,769152
+13069,Georgia,Coffee County,0,43161
+13071,Georgia,Colquitt County,2,45907
+13073,Georgia,Columbia County,5,159638
+13075,Georgia,Cook County,0,17363
+13077,Georgia,Coweta County,5,150071
+13079,Georgia,Crawford County,0,12183
+13081,Georgia,Crisp County,0,19995
+13083,Georgia,Dade County,0,16196
+13085,Georgia,Dawson County,2,28704
+13087,Georgia,Decatur County,0,29118
+13089,Georgia,DeKalb County,11,762105
+13091,Georgia,Dodge County,1,19909
+13093,Georgia,Dooly County,0,11026
+13095,Georgia,Dougherty County,3,83915
+13097,Georgia,Douglas County,8,146141
+13099,Georgia,Early County,1,10683
+13101,Georgia,Echols County,0,3705
+13103,Georgia,Effingham County,0,67265
+13105,Georgia,Elbert County,1,19725
+13107,Georgia,Emanuel County,0,22961
+13109,Georgia,Evans County,0,10740
+13111,Georgia,Fannin County,2,25605
+13113,Georgia,Fayette County,7,120689
+13115,Georgia,Floyd County,2,98985
+13117,Georgia,Forsyth County,5,260062
+13119,Georgia,Franklin County,2,23840
+13121,Georgia,Fulton County,89,1068507
+13123,Georgia,Gilmer County,1,31976
+13125,Georgia,Glascock County,0,2913
+13127,Georgia,Glynn County,1,84987
+13129,Georgia,Gordon County,2,58336
+13131,Georgia,Grady County,0,26056
+13133,Georgia,Greene County,0,19586
+13135,Georgia,Gwinnett County,43,966972
+13137,Georgia,Habersham County,2,46948
+13139,Georgia,Hall County,9,208395
+13141,Georgia,Hancock County,2,8630
+13143,Georgia,Haralson County,0,30720
+13145,Georgia,Harris County,1,35509
+13147,Georgia,Hart County,2,26484
+13149,Georgia,Heard County,2,11616
+13151,Georgia,Henry County,16,245417
+13153,Georgia,Houston County,4,166902
+13155,Georgia,Irwin County,0,9385
+13157,Georgia,Jackson County,2,80640
+13159,Georgia,Jasper County,2,15345
+13161,Georgia,Jeff Davis County,0,14838
+13163,Georgia,Jefferson County,1,15468
+13165,Georgia,Jenkins County,0,8674
+13167,Georgia,Johnson County,0,9192
+13169,Georgia,Jones County,2,28526
+13171,Georgia,Lamar County,1,19098
+13173,Georgia,Lanier County,0,10094
+13175,Georgia,Laurens County,0,49619
+13177,Georgia,Lee County,1,33337
+13179,Georgia,Liberty County,3,66826
+13181,Georgia,Lincoln County,0,7773
+13183,Georgia,Long County,1,17512
+13185,Georgia,Lowndes County,6,119055
+13187,Georgia,Lumpkin County,3,33931
+13189,Georgia,McDuffie County,1,21687
+13191,Georgia,McIntosh County,0,11187
+13193,Georgia,Macon County,0,11953
+13195,Georgia,Madison County,0,30914
+13197,Georgia,Marion County,0,7474
+13199,Georgia,Meriwether County,0,20757
+13201,Georgia,Miller County,1,5873
+13205,Georgia,Mitchell County,0,21441
+13207,Georgia,Monroe County,0,28919
+13209,Georgia,Montgomery County,0,8675
+13211,Georgia,Morgan County,1,20614
+13213,Georgia,Murray County,1,40282
+13215,Georgia,Muscogee County,18,204383
+13217,Georgia,Newton County,6,115530
+13219,Georgia,Oconee County,1,42788
+13221,Georgia,Oglethorpe County,0,15221
+13223,Georgia,Paulding County,6,174292
+13225,Georgia,Peach County,1,28269
+13227,Georgia,Pickens County,4,34197
+13229,Georgia,Pierce County,1,19996
+13231,Georgia,Pike County,1,19540
+13233,Georgia,Polk County,3,43365
+13235,Georgia,Pulaski County,0,9893
+13237,Georgia,Putnam County,1,22524
+13239,Georgia,Quitman County,0,2092
+13241,Georgia,Rabun County,2,17107
+13243,Georgia,Randolph County,0,6270
+13245,Georgia,Richmond County,14,206040
+13247,Georgia,Rockdale County,3,94293
+13249,Georgia,Schley County,0,4539
+13251,Georgia,Screven County,0,14057
+13253,Georgia,Seminole County,0,9117
+13255,Georgia,Spalding County,4,68215
+13257,Georgia,Stephens County,0,26842
+13259,Georgia,Stewart County,0,4978
+13261,Georgia,Sumter County,3,29174
+13263,Georgia,Talbot County,0,5753
+13265,Georgia,Taliaferro County,0,1740
+13267,Georgia,Tattnall County,0,24215
+13269,Georgia,Taylor County,1,7786
+13271,Georgia,Telfair County,0,12174
+13273,Georgia,Terrell County,0,8941
+13275,Georgia,Thomas County,0,45696
+13277,Georgia,Tift County,0,41322
+13279,Georgia,Toombs County,0,26943
+13281,Georgia,Towns County,1,12739
+13283,Georgia,Treutlen County,0,6387
+13285,Georgia,Troup County,3,69821
+13287,Georgia,Turner County,1,8915
+13289,Georgia,Twiggs County,3,7869
+13291,Georgia,Union County,1,25598
+13293,Georgia,Upson County,0,27856
+13295,Georgia,Walker County,0,68449
+13297,Georgia,Walton County,8,100361
+13299,Georgia,Ware County,2,35958
+13301,Georgia,Warren County,0,5175
+13303,Georgia,Washington County,1,19893
+13305,Georgia,Wayne County,0,30519
+13307,Georgia,Webster County,0,2348
+13309,Georgia,Wheeler County,0,7434
+13311,Georgia,White County,5,28454
+13313,Georgia,Whitfield County,2,103118
+13315,Georgia,Wilcox County,0,8784
+13317,Georgia,Wilkes County,0,9553
+13319,Georgia,Wilkinson County,0,8795
+13321,Georgia,Worth County,0,20575
+15001,Hawaii,Hawaii County,3,203684
+15003,Hawaii,Honolulu County,31,1003666
+15005,Hawaii,Kalawao County,0,43
+15007,Hawaii,Kauai County,1,73610
+15009,Hawaii,Maui County,5,164632
+16001,Idaho,Ada County,23,508052
+16003,Idaho,Adams County,0,4599
+16005,Idaho,Bannock County,3,88457
+16007,Idaho,Bear Lake County,0,6552
+16009,Idaho,Benewah County,0,9913
+16011,Idaho,Bingham County,3,48993
+16013,Idaho,Blaine County,0,24579
+16015,Idaho,Boise County,0,8045
+16017,Idaho,Bonner County,0,49456
+16019,Idaho,Bonneville County,5,127056
+16021,Idaho,Boundary County,0,12695
+16023,Idaho,Butte County,0,2654
+16025,Idaho,Camas County,0,1155
+16027,Idaho,Canyon County,6,242405
+16029,Idaho,Caribou County,0,7118
+16031,Idaho,Cassia County,2,25165
+16033,Idaho,Clark County,0,776
+16035,Idaho,Clearwater County,0,8921
+16037,Idaho,Custer County,0,4411
+16039,Idaho,Elmore County,0,29046
+16041,Idaho,Franklin County,0,14715
+16043,Idaho,Fremont County,1,13701
+16045,Idaho,Gem County,0,19854
+16047,Idaho,Gooding County,0,15740
+16049,Idaho,Idaho County,0,17120
+16051,Idaho,Jefferson County,2,32234
+16053,Idaho,Jerome County,0,24788
+16055,Idaho,Kootenai County,8,177736
+16057,Idaho,Latah County,1,40315
+16059,Idaho,Lemhi County,0,8166
+16061,Idaho,Lewis County,0,3649
+16063,Idaho,Lincoln County,0,5276
+16065,Idaho,Madison County,1,53578
+16067,Idaho,Minidoka County,2,21922
+16069,Idaho,Nez Perce County,1,42477
+16071,Idaho,Oneida County,0,4681
+16073,Idaho,Owyhee County,0,12284
+16075,Idaho,Payette County,1,26190
+16077,Idaho,Power County,0,8018
+16079,Idaho,Shoshone County,0,13580
+16081,Idaho,Teton County,0,12101
+16083,Idaho,Twin Falls County,2,92121
+16085,Idaho,Valley County,0,12136
+16087,Idaho,Washington County,0,10866
+17001,Illinois,Adams County,6,65166
+17003,Illinois,Alexander County,0,5042
+17005,Illinois,Bond County,1,16627
+17007,Illinois,Boone County,4,53316
+17009,Illinois,Brown County,1,6320
+17011,Illinois,Bureau County,1,33027
+17013,Illinois,Calhoun County,3,4406
+17015,Illinois,Carroll County,1,15621
+17017,Illinois,Cass County,2,12826
+17019,Illinois,Champaign County,3,206098
+17021,Illinois,Christian County,5,33684
+17023,Illinois,Clark County,0,15328
+17025,Illinois,Clay County,2,13173
+17027,Illinois,Clinton County,7,36899
+17029,Illinois,Coles County,3,46689
+17031,Illinois,Cook County,196,5185812
+17033,Illinois,Crawford County,0,18588
+17035,Illinois,Cumberland County,1,10378
+17037,Illinois,DeKalb County,9,100512
+17039,Illinois,De Witt County,1,15461
+17041,Illinois,Douglas County,2,19686
+17043,Illinois,DuPage County,66,927263
+17045,Illinois,Edgar County,3,16637
+17047,Illinois,Edwards County,0,6118
+17049,Illinois,Effingham County,1,34505
+17051,Illinois,Fayette County,1,21380
+17053,Illinois,Ford County,0,13396
+17055,Illinois,Franklin County,1,37541
+17057,Illinois,Fulton County,3,33259
+17059,Illinois,Gallatin County,0,4857
+17061,Illinois,Greene County,1,11837
+17063,Illinois,Grundy County,3,52920
+17065,Illinois,Hamilton County,1,7972
+17067,Illinois,Hancock County,3,17434
+17069,Illinois,Hardin County,0,3623
+17071,Illinois,Henderson County,1,6284
+17073,Illinois,Henry County,3,48948
+17075,Illinois,Iroquois County,2,26746
+17077,Illinois,Jackson County,0,52706
+17079,Illinois,Jasper County,0,9233
+17081,Illinois,Jefferson County,1,36808
+17083,Illinois,Jersey County,1,21336
+17085,Illinois,Jo Daviess County,2,21918
+17087,Illinois,Johnson County,0,13350
+17089,Illinois,Kane County,43,516097
+17091,Illinois,Kankakee County,6,106833
+17093,Illinois,Kendall County,11,135053
+17095,Illinois,Knox County,5,49294
+17097,Illinois,Lake County,39,711885
+17099,Illinois,LaSalle County,5,109049
+17101,Illinois,Lawrence County,1,15137
+17103,Illinois,Lee County,2,34058
+17105,Illinois,Livingston County,1,35659
+17107,Illinois,Logan County,3,27870
+17109,Illinois,McDonough County,1,27102
+17111,Illinois,McHenry County,24,311366
+17113,Illinois,McLean County,5,170882
+17115,Illinois,Macon County,5,102591
+17117,Illinois,Macoupin County,0,44566
+17119,Illinois,Madison County,15,264631
+17121,Illinois,Marion County,2,37294
+17123,Illinois,Marshall County,0,11715
+17125,Illinois,Mason County,2,12878
+17127,Illinois,Massac County,0,13958
+17129,Illinois,Menard County,0,12169
+17131,Illinois,Mercer County,4,15619
+17133,Illinois,Monroe County,3,34969
+17135,Illinois,Montgomery County,0,28078
+17137,Illinois,Morgan County,0,32621
+17139,Illinois,Moultrie County,2,14469
+17141,Illinois,Ogle County,3,51536
+17143,Illinois,Peoria County,12,179831
+17145,Illinois,Perry County,1,20810
+17147,Illinois,Piatt County,1,16702
+17149,Illinois,Pike County,0,14625
+17151,Illinois,Pope County,0,3757
+17153,Illinois,Pulaski County,0,5074
+17155,Illinois,Putnam County,0,5600
+17157,Illinois,Randolph County,1,30142
+17159,Illinois,Richland County,0,15675
+17161,Illinois,Rock Island County,17,142995
+17163,Illinois,St. Clair County,8,254777
+17165,Illinois,Saline County,0,23387
+17167,Illinois,Sangamon County,14,195217
+17169,Illinois,Schuyler County,0,6826
+17171,Illinois,Scott County,2,4847
+17173,Illinois,Shelby County,2,20867
+17175,Illinois,Stark County,0,5324
+17177,Illinois,Stephenson County,2,44042
+17179,Illinois,Tazewell County,11,130555
+17181,Illinois,Union County,1,16972
+17183,Illinois,Vermilion County,3,73179
+17185,Illinois,Wabash County,1,11199
+17187,Illinois,Warren County,0,16576
+17189,Illinois,Washington County,3,13682
+17191,Illinois,Wayne County,0,15994
+17193,Illinois,White County,0,13708
+17195,Illinois,Whiteside County,2,55192
+17197,Illinois,Will County,53,698450
+17199,Illinois,Williamson County,2,66902
+17201,Illinois,Winnebago County,25,283289
+17203,Illinois,Woodford County,6,38348
+18001,Indiana,Adams County,2,35995
+18003,Indiana,Allen County,24,388791
+18005,Indiana,Bartholomew County,4,82881
+18007,Indiana,Benton County,0,8708
+18009,Indiana,Blackford County,0,12007
+18011,Indiana,Boone County,5,72827
+18013,Indiana,Brown County,0,15543
+18015,Indiana,Carroll County,2,20443
+18017,Indiana,Cass County,2,37703
+18019,Indiana,Clark County,8,122800
+18021,Indiana,Clay County,2,26431
+18023,Indiana,Clinton County,1,32967
+18025,Indiana,Crawford County,1,10494
+18027,Indiana,Daviess County,2,33442
+18029,Indiana,Dearborn County,1,50828
+18031,Indiana,Decatur County,2,26411
+18033,Indiana,DeKalb County,1,43584
+18035,Indiana,Delaware County,3,112109
+18037,Indiana,Dubois County,4,43563
+18039,Indiana,Elkhart County,7,206868
+18041,Indiana,Fayette County,0,23390
+18043,Indiana,Floyd County,2,80512
+18045,Indiana,Fountain County,0,16546
+18047,Indiana,Franklin County,1,22929
+18049,Indiana,Fulton County,2,20411
+18051,Indiana,Gibson County,1,32986
+18053,Indiana,Grant County,1,66377
+18055,Indiana,Greene County,0,30954
+18057,Indiana,Hamilton County,38,357176
+18059,Indiana,Hancock County,3,82013
+18061,Indiana,Harrison County,2,39785
+18063,Indiana,Hendricks County,12,179379
+18065,Indiana,Henry County,2,48896
+18067,Indiana,Howard County,3,83610
+18069,Indiana,Huntington County,2,36757
+18071,Indiana,Jackson County,3,46319
+18073,Indiana,Jasper County,3,33198
+18075,Indiana,Jay County,0,20281
+18077,Indiana,Jefferson County,1,33074
+18079,Indiana,Jennings County,2,27584
+18081,Indiana,Johnson County,11,163983
+18083,Indiana,Knox County,6,36108
+18085,Indiana,Kosciusko County,6,80357
+18087,Indiana,LaGrange County,0,40596
+18089,Indiana,Lake County,15,498990
+18091,Indiana,LaPorte County,3,112141
+18093,Indiana,Lawrence County,3,45077
+18095,Indiana,Madison County,6,130949
+18097,Indiana,Marion County,46,971822
+18099,Indiana,Marshall County,2,46225
+18101,Indiana,Martin County,0,9854
+18103,Indiana,Miami County,1,35772
+18105,Indiana,Monroe County,3,139822
+18107,Indiana,Montgomery County,0,38155
+18109,Indiana,Morgan County,3,72202
+18111,Indiana,Newton County,0,13859
+18113,Indiana,Noble County,1,47417
+18115,Indiana,Ohio County,0,5993
+18117,Indiana,Orange County,1,19746
+18119,Indiana,Owen County,0,21434
+18121,Indiana,Parke County,1,16346
+18123,Indiana,Perry County,0,19218
+18125,Indiana,Pike County,0,12187
+18127,Indiana,Porter County,10,174150
+18129,Indiana,Posey County,0,25163
+18131,Indiana,Pulaski County,1,12441
+18133,Indiana,Putnam County,0,37091
+18135,Indiana,Randolph County,1,24425
+18137,Indiana,Ripley County,4,29039
+18139,Indiana,Rush County,1,16734
+18141,Indiana,St. Joseph County,20,272574
+18143,Indiana,Scott County,2,24468
+18145,Indiana,Shelby County,2,45104
+18147,Indiana,Spencer County,2,19871
+18149,Indiana,Starke County,0,23300
+18151,Indiana,Steuben County,2,34648
+18153,Indiana,Sullivan County,0,20766
+18155,Indiana,Switzerland County,0,9914
+18157,Indiana,Tippecanoe County,7,187399
+18159,Indiana,Tipton County,0,15329
+18161,Indiana,Union County,0,7028
+18163,Indiana,Vanderburgh County,10,179908
+18165,Indiana,Vermillion County,0,15452
+18167,Indiana,Vigo County,4,106201
+18169,Indiana,Wabash County,1,30901
+18171,Indiana,Warren County,0,8469
+18173,Indiana,Warrick County,1,64650
+18175,Indiana,Washington County,3,28167
+18177,Indiana,Wayne County,5,66377
+18179,Indiana,Wells County,1,28261
+18181,Indiana,White County,0,24709
+18183,Indiana,Whitley County,1,34388
+19001,Iowa,Adair County,2,7471
+19003,Iowa,Adams County,0,3641
+19005,Iowa,Allamakee County,1,14038
+19007,Iowa,Appanoose County,1,12242
+19009,Iowa,Audubon County,0,5622
+19011,Iowa,Benton County,3,25698
+19013,Iowa,Black Hawk County,6,130693
+19015,Iowa,Boone County,0,26669
+19017,Iowa,Bremer County,4,25118
+19019,Iowa,Buchanan County,4,20645
+19021,Iowa,Buena Vista County,5,20684
+19023,Iowa,Butler County,1,14301
+19025,Iowa,Calhoun County,0,9858
+19027,Iowa,Carroll County,1,20677
+19029,Iowa,Cass County,0,13115
+19031,Iowa,Cedar County,3,18427
+19033,Iowa,Cerro Gordo County,2,42785
+19035,Iowa,Cherokee County,0,11587
+19037,Iowa,Chickasaw County,0,11868
+19039,Iowa,Clarke County,0,9690
+19041,Iowa,Clay County,1,16446
+19043,Iowa,Clayton County,0,17069
+19045,Iowa,Clinton County,4,46383
+19047,Iowa,Crawford County,0,16289
+19049,Iowa,Dallas County,8,104136
+19051,Iowa,Davis County,0,9127
+19053,Iowa,Decatur County,0,7669
+19055,Iowa,Delaware County,1,17549
+19057,Iowa,Des Moines County,1,38597
+19059,Iowa,Dickinson County,1,17844
+19061,Iowa,Dubuque County,4,98948
+19063,Iowa,Emmet County,2,9316
+19065,Iowa,Fayette County,0,19393
+19067,Iowa,Floyd County,0,15502
+19069,Iowa,Franklin County,0,9977
+19071,Iowa,Fremont County,0,6570
+19073,Iowa,Greene County,0,8722
+19075,Iowa,Grundy County,2,12352
+19077,Iowa,Guthrie County,2,10646
+19079,Iowa,Hamilton County,2,14893
+19081,Iowa,Hancock County,1,10718
+19083,Iowa,Hardin County,1,16729
+19085,Iowa,Harrison County,1,14645
+19087,Iowa,Henry County,2,20228
+19089,Iowa,Howard County,1,9459
+19091,Iowa,Humboldt County,0,9573
+19093,Iowa,Ida County,1,6944
+19095,Iowa,Iowa County,1,16547
+19097,Iowa,Jackson County,0,19429
+19099,Iowa,Jasper County,0,37864
+19101,Iowa,Jefferson County,0,15676
+19103,Iowa,Johnson County,8,154881
+19105,Iowa,Jones County,1,20799
+19107,Iowa,Keokuk County,0,9964
+19109,Iowa,Kossuth County,3,14610
+19111,Iowa,Lee County,0,33175
+19113,Iowa,Linn County,22,229463
+19115,Iowa,Louisa County,0,10710
+19117,Iowa,Lucas County,1,8685
+19119,Iowa,Lyon County,3,12087
+19121,Iowa,Madison County,0,16760
+19123,Iowa,Mahaska County,1,22045
+19125,Iowa,Marion County,3,33551
+19127,Iowa,Marshall County,2,39971
+19129,Iowa,Mills County,1,14563
+19131,Iowa,Mitchell County,0,10548
+19133,Iowa,Monona County,0,8619
+19135,Iowa,Monroe County,0,7546
+19137,Iowa,Montgomery County,0,10254
+19139,Iowa,Muscatine County,1,42735
+19141,Iowa,O'Brien County,0,14103
+19143,Iowa,Osceola County,0,6114
+19145,Iowa,Page County,2,15168
+19147,Iowa,Palo Alto County,0,8902
+19149,Iowa,Plymouth County,3,25699
+19151,Iowa,Pocahontas County,1,7040
+19153,Iowa,Polk County,32,497441
+19155,Iowa,Pottawattamie County,1,93407
+19157,Iowa,Poweshiek County,2,18582
+19159,Iowa,Ringgold County,0,4664
+19161,Iowa,Sac County,0,9759
+19163,Iowa,Scott County,13,174302
+19165,Iowa,Shelby County,1,11757
+19167,Iowa,Sioux County,1,35984
+19169,Iowa,Story County,11,98592
+19171,Iowa,Tama County,0,16982
+19173,Iowa,Taylor County,0,5901
+19175,Iowa,Union County,1,12038
+19177,Iowa,Van Buren County,0,7236
+19179,Iowa,Wapello County,0,35265
+19181,Iowa,Warren County,2,53484
+19183,Iowa,Washington County,0,22539
+19185,Iowa,Wayne County,0,6518
+19187,Iowa,Webster County,3,36848
+19189,Iowa,Winnebago County,0,10648
+19191,Iowa,Winneshiek County,2,19972
+19193,Iowa,Woodbury County,5,105760
+19195,Iowa,Worth County,1,7380
+19197,Iowa,Wright County,0,12817
+20001,Kansas,Allen County,0,12491
+20003,Kansas,Anderson County,0,7819
+20005,Kansas,Atchison County,0,16211
+20007,Kansas,Barber County,0,4153
+20009,Kansas,Barton County,0,25275
+20011,Kansas,Bourbon County,0,14384
+20013,Kansas,Brown County,0,9415
+20015,Kansas,Butler County,5,67916
+20017,Kansas,Chase County,1,2579
+20019,Kansas,Chautauqua County,0,3370
+20021,Kansas,Cherokee County,0,19236
+20023,Kansas,Cheyenne County,0,2628
+20025,Kansas,Clark County,1,1987
+20027,Kansas,Clay County,0,8071
+20029,Kansas,Cloud County,0,8973
+20031,Kansas,Coffey County,0,8304
+20033,Kansas,Comanche County,0,1685
+20035,Kansas,Cowley County,0,34487
+20037,Kansas,Crawford County,2,38963
+20039,Kansas,Decatur County,0,2746
+20041,Kansas,Dickinson County,1,18423
+20043,Kansas,Doniphan County,1,7492
+20045,Kansas,Douglas County,1,119547
+20047,Kansas,Edwards County,0,2817
+20049,Kansas,Elk County,0,2464
+20051,Kansas,Ellis County,0,28870
+20053,Kansas,Ellsworth County,0,6366
+20055,Kansas,Finney County,1,38001
+20057,Kansas,Ford County,1,34133
+20059,Kansas,Franklin County,0,25994
+20061,Kansas,Geary County,0,35895
+20063,Kansas,Gove County,0,2796
+20065,Kansas,Graham County,0,2406
+20067,Kansas,Grant County,0,7284
+20069,Kansas,Gray County,1,5696
+20071,Kansas,Greeley County,0,1296
+20073,Kansas,Greenwood County,0,5956
+20075,Kansas,Hamilton County,0,2485
+20077,Kansas,Harper County,0,5446
+20079,Kansas,Harvey County,1,33823
+20081,Kansas,Haskell County,0,3695
+20083,Kansas,Hodgeman County,0,1676
+20085,Kansas,Jackson County,0,13277
+20087,Kansas,Jefferson County,0,18391
+20089,Kansas,Jewell County,0,2909
+20091,Kansas,Johnson County,40,614764
+20093,Kansas,Kearny County,0,3910
+20095,Kansas,Kingman County,0,7284
+20097,Kansas,Kiowa County,0,2422
+20099,Kansas,Labette County,0,19949
+20101,Kansas,Lane County,0,1497
+20103,Kansas,Leavenworth County,1,82493
+20105,Kansas,Lincoln County,0,2924
+20107,Kansas,Linn County,1,9723
+20109,Kansas,Logan County,0,2720
+20111,Kansas,Lyon County,3,32145
+20113,Kansas,McPherson County,1,30130
+20115,Kansas,Marion County,0,11795
+20117,Kansas,Marshall County,0,10001
+20119,Kansas,Meade County,0,3949
+20121,Kansas,Miami County,0,34625
+20123,Kansas,Mitchell County,0,5767
+20125,Kansas,Montgomery County,0,31143
+20127,Kansas,Morris County,0,5388
+20129,Kansas,Morton County,0,2647
+20131,Kansas,Nemaha County,0,10213
+20133,Kansas,Neosho County,0,15715
+20135,Kansas,Ness County,0,2659
+20137,Kansas,Norton County,0,5392
+20139,Kansas,Osage County,1,15780
+20141,Kansas,Osborne County,0,3473
+20143,Kansas,Ottawa County,0,5782
+20145,Kansas,Pawnee County,0,6220
+20147,Kansas,Phillips County,1,4874
+20149,Kansas,Pottawatomie County,0,25808
+20151,Kansas,Pratt County,0,9120
+20153,Kansas,Rawlins County,0,2533
+20155,Kansas,Reno County,0,61693
+20157,Kansas,Republic County,0,4662
+20159,Kansas,Rice County,0,9389
+20161,Kansas,Riley County,0,71710
+20163,Kansas,Rooks County,0,4869
+20165,Kansas,Rush County,0,2957
+20167,Kansas,Russell County,0,6717
+20169,Kansas,Saline County,3,53801
+20171,Kansas,Scott County,0,5071
+20173,Kansas,Sedgwick County,17,524810
+20175,Kansas,Seward County,1,21640
+20177,Kansas,Shawnee County,7,178315
+20179,Kansas,Sheridan County,0,2442
+20181,Kansas,Sherman County,1,5919
+20183,Kansas,Smith County,0,3579
+20185,Kansas,Stafford County,0,4004
+20187,Kansas,Stanton County,0,2018
+20189,Kansas,Stevens County,3,5212
+20191,Kansas,Sumner County,2,22386
+20193,Kansas,Thomas County,1,7913
+20195,Kansas,Trego County,0,2778
+20197,Kansas,Wabaunsee County,1,6961
+20199,Kansas,Wallace County,0,1459
+20201,Kansas,Washington County,0,5519
+20203,Kansas,Wichita County,0,2115
+20205,Kansas,Wilson County,0,8559
+20207,Kansas,Woodson County,0,3118
+20209,Kansas,Wyandotte County,4,167277
+21001,Kentucky,Adair County,0,19016
+21003,Kentucky,Allen County,0,21029
+21005,Kentucky,Anderson County,0,24098
+21007,Kentucky,Ballard County,0,7678
+21009,Kentucky,Barren County,0,44670
+21011,Kentucky,Bath County,0,12812
+21013,Kentucky,Bell County,1,23878
+21015,Kentucky,Boone County,14,137676
+21017,Kentucky,Bourbon County,6,20174
+21019,Kentucky,Boyd County,6,48043
+21021,Kentucky,Boyle County,4,30708
+21023,Kentucky,Bracken County,2,8427
+21025,Kentucky,Breathitt County,0,13438
+21027,Kentucky,Breckinridge County,1,20722
+21029,Kentucky,Bullitt County,5,83209
+21031,Kentucky,Butler County,0,12373
+21033,Kentucky,Caldwell County,0,12631
+21035,Kentucky,Calloway County,0,37882
+21037,Kentucky,Campbell County,8,93193
+21039,Kentucky,Carlisle County,0,4763
+21041,Kentucky,Carroll County,0,10878
+21043,Kentucky,Carter County,0,26515
+21045,Kentucky,Casey County,1,15951
+21047,Kentucky,Christian County,1,72599
+21049,Kentucky,Clark County,0,37004
+21051,Kentucky,Clay County,0,20105
+21053,Kentucky,Clinton County,0,9240
+21055,Kentucky,Crittenden County,0,8972
+21057,Kentucky,Cumberland County,0,5948
+21059,Kentucky,Daviess County,2,103195
+21061,Kentucky,Edmonson County,0,12243
+21063,Kentucky,Elliott County,0,7336
+21065,Kentucky,Estill County,0,14079
+21067,Kentucky,Fayette County,15,321122
+21069,Kentucky,Fleming County,0,15221
+21071,Kentucky,Floyd County,0,35342
+21073,Kentucky,Franklin County,5,51563
+21075,Kentucky,Fulton County,0,6440
+21077,Kentucky,Gallatin County,0,8749
+21079,Kentucky,Garrard County,0,17346
+21081,Kentucky,Grant County,0,25238
+21083,Kentucky,Graves County,2,36612
+21085,Kentucky,Grayson County,0,26586
+21087,Kentucky,Green County,1,11278
+21089,Kentucky,Greenup County,0,35639
+21091,Kentucky,Hancock County,0,9032
+21093,Kentucky,Hardin County,2,111452
+21095,Kentucky,Harlan County,1,26185
+21097,Kentucky,Harrison County,0,18971
+21099,Kentucky,Hart County,0,19470
+21101,Kentucky,Henderson County,0,44493
+21103,Kentucky,Henry County,0,15774
+21105,Kentucky,Hickman County,0,4470
+21107,Kentucky,Hopkins County,0,45143
+21109,Kentucky,Jackson County,0,13003
+21111,Kentucky,Jefferson County,50,777392
+21113,Kentucky,Jessamine County,3,53792
+21115,Kentucky,Johnson County,0,22464
+21117,Kentucky,Kenton County,14,169817
+21119,Kentucky,Knott County,0,14046
+21121,Kentucky,Knox County,0,30034
+21123,Kentucky,Larue County,0,15028
+21125,Kentucky,Laurel County,3,62731
+21127,Kentucky,Lawrence County,2,16171
+21129,Kentucky,Lee County,0,7375
+21131,Kentucky,Leslie County,0,10261
+21133,Kentucky,Letcher County,0,21146
+21135,Kentucky,Lewis County,0,13028
+21137,Kentucky,Lincoln County,0,24415
+21139,Kentucky,Livingston County,0,8941
+21141,Kentucky,Logan County,1,27731
+21143,Kentucky,Lyon County,0,8831
+21145,Kentucky,McCracken County,2,67584
+21147,Kentucky,McCreary County,0,16905
+21149,Kentucky,McLean County,0,9127
+21151,Kentucky,Madison County,5,94064
+21153,Kentucky,Magoffin County,0,11495
+21155,Kentucky,Marion County,0,19680
+21157,Kentucky,Marshall County,0,31728
+21159,Kentucky,Martin County,0,11181
+21161,Kentucky,Mason County,0,16995
+21163,Kentucky,Meade County,2,30032
+21165,Kentucky,Menifee County,1,6203
+21167,Kentucky,Mercer County,4,22824
+21169,Kentucky,Metcalfe County,0,10372
+21171,Kentucky,Monroe County,1,11318
+21173,Kentucky,Montgomery County,1,28271
+21175,Kentucky,Morgan County,0,13938
+21177,Kentucky,Muhlenberg County,0,30712
+21179,Kentucky,Nelson County,4,47102
+21181,Kentucky,Nicholas County,0,7655
+21183,Kentucky,Ohio County,0,23704
+21185,Kentucky,Oldham County,2,68600
+21187,Kentucky,Owen County,0,11270
+21189,Kentucky,Owsley County,0,4021
+21191,Kentucky,Pendleton County,0,14683
+21193,Kentucky,Perry County,0,27847
+21195,Kentucky,Pike County,3,57466
+21197,Kentucky,Powell County,0,13057
+21199,Kentucky,Pulaski County,4,65503
+21201,Kentucky,Robertson County,0,2239
+21203,Kentucky,Rockcastle County,0,16144
+21205,Kentucky,Rowan County,2,24525
+21207,Kentucky,Russell County,0,18117
+21209,Kentucky,Scott County,1,58269
+21211,Kentucky,Shelby County,2,48599
+21213,Kentucky,Simpson County,1,19786
+21215,Kentucky,Spencer County,0,19875
+21217,Kentucky,Taylor County,0,26205
+21219,Kentucky,Todd County,0,12330
+21221,Kentucky,Trigg County,0,14211
+21223,Kentucky,Trimble County,1,8531
+21225,Kentucky,Union County,0,13379
+21227,Kentucky,Warren County,2,137549
+21229,Kentucky,Washington County,1,12091
+21231,Kentucky,Wayne County,0,19592
+21233,Kentucky,Webster County,0,12873
+21235,Kentucky,Whitley County,1,36755
+21237,Kentucky,Wolfe County,0,6484
+21239,Kentucky,Woodford County,0,27017
+22001,Louisiana,Acadia Parish,2,57218
+22003,Louisiana,Allen Parish,1,22552
+22005,Louisiana,Ascension Parish,2,128593
+22007,Louisiana,Assumption Parish,0,20720
+22009,Louisiana,Avoyelles Parish,0,39176
+22011,Louisiana,Beauregard Parish,0,36646
+22013,Louisiana,Bienville Parish,0,12769
+22015,Louisiana,Bossier Parish,6,129134
+22017,Louisiana,Caddo Parish,7,232973
+22019,Louisiana,Calcasieu Parish,4,208668
+22021,Louisiana,Caldwell Parish,0,9563
+22023,Louisiana,Cameron Parish,0,5222
+22025,Louisiana,Catahoula Parish,0,8738
+22027,Louisiana,Claiborne Parish,0,14019
+22029,Louisiana,Concordia Parish,1,18325
+22031,Louisiana,De Soto Parish,1,26897
+22033,Louisiana,East Baton Rouge Parish,15,452821
+22035,Louisiana,East Carroll Parish,0,7195
+22037,Louisiana,East Feliciana Parish,0,19378
+22039,Louisiana,Evangeline Parish,1,32162
+22041,Louisiana,Franklin Parish,0,19590
+22043,Louisiana,Grant Parish,0,22123
+22045,Louisiana,Iberia Parish,1,69194
+22047,Louisiana,Iberville Parish,1,29950
+22049,Louisiana,Jackson Parish,0,14939
+22051,Louisiana,Jefferson Parish,4,432484
+22053,Louisiana,Jefferson Davis Parish,1,32083
+22055,Louisiana,Lafayette Parish,7,245075
+22057,Louisiana,Lafourche Parish,2,96670
+22059,Louisiana,LaSalle Parish,0,14804
+22061,Louisiana,Lincoln Parish,1,48160
+22063,Louisiana,Livingston Parish,5,145583
+22065,Louisiana,Madison Parish,0,9757
+22067,Louisiana,Morehouse Parish,0,24967
+22069,Louisiana,Natchitoches Parish,2,37047
+22071,Louisiana,Orleans Parish,13,376035
+22073,Louisiana,Ouachita Parish,7,158916
+22075,Louisiana,Plaquemines Parish,0,23070
+22077,Louisiana,Pointe Coupee Parish,0,20438
+22079,Louisiana,Rapides Parish,1,128470
+22081,Louisiana,Red River Parish,0,7529
+22083,Louisiana,Richland Parish,0,19908
+22085,Louisiana,Sabine Parish,0,22085
+22087,Louisiana,St. Bernard Parish,0,44172
+22089,Louisiana,St. Charles Parish,0,51863
+22091,Louisiana,St. Helena Parish,0,10849
+22093,Louisiana,St. James Parish,1,19797
+22095,Louisiana,St. John the Baptist Parish,2,41342
+22097,Louisiana,St. Landry Parish,3,82128
+22099,Louisiana,St. Martin Parish,0,51559
+22101,Louisiana,St. Mary Parish,1,48455
+22103,Louisiana,St. Tammany Parish,7,269331
+22105,Louisiana,Tangipahoa Parish,0,135218
+22107,Louisiana,Tensas Parish,0,3992
+22109,Louisiana,Terrebonne Parish,4,107362
+22111,Louisiana,Union Parish,0,20914
+22113,Louisiana,Vermilion Parish,2,57031
+22115,Louisiana,Vernon Parish,3,47764
+22117,Louisiana,Washington Parish,0,45238
+22119,Louisiana,Webster Parish,1,36189
+22121,Louisiana,West Baton Rouge Parish,1,27666
+22123,Louisiana,West Carroll Parish,0,9622
+22125,Louisiana,West Feliciana Parish,0,15381
+22127,Louisiana,Winn Parish,0,13506
+23001,Maine,Androscoggin County,6,112323
+23003,Maine,Aroostook County,10,67227
+23005,Maine,Cumberland County,23,305940
+23007,Maine,Franklin County,3,30145
+23009,Maine,Hancock County,7,56084
+23011,Maine,Kennebec County,15,125614
+23013,Maine,Knox County,4,40860
+23015,Maine,Lincoln County,1,35840
+23017,Maine,Oxford County,3,58728
+23019,Maine,Penobscot County,16,153571
+23021,Maine,Piscataquis County,0,17125
+23023,Maine,Sagadahoc County,4,37093
+23025,Maine,Somerset County,2,50852
+23027,Maine,Waldo County,1,40006
+23029,Maine,Washington County,0,31261
+23031,Maine,York County,15,214731
+24001,Maryland,Allegany County,2,67762
+24003,Maryland,Anne Arundel County,35,590936
+24005,Maryland,Baltimore County,16,849586
+24009,Maryland,Calvert County,5,93791
+24011,Maryland,Caroline County,3,33406
+24013,Maryland,Carroll County,16,174318
+24015,Maryland,Cecil County,5,104366
+24017,Maryland,Charles County,19,168710
+24019,Maryland,Dorchester County,3,32612
+24021,Maryland,Frederick County,23,280341
+24023,Maryland,Garrett County,0,28713
+24025,Maryland,Harford County,11,262509
+24027,Maryland,Howard County,20,333916
+24029,Maryland,Kent County,0,19265
+24031,Maryland,Montgomery County,47,1057586
+24033,Maryland,Prince George's County,77,955584
+24035,Maryland,Queen Anne's County,1,50951
+24037,Maryland,St. Mary's County,6,114372
+24039,Maryland,Somerset County,0,24685
+24041,Maryland,Talbot County,0,37707
+24043,Maryland,Washington County,4,155033
+24045,Maryland,Wicomico County,2,104117
+24047,Maryland,Worcester County,3,53279
+24510,Maryland,Baltimore city,68,577193
+25001,Massachusetts,Barnstable County,19,230073
+25003,Massachusetts,Berkshire County,10,128047
+25005,Massachusetts,Bristol County,41,578436
+25007,Massachusetts,Dukes County,0,20751
+25009,Massachusetts,Essex County,61,807258
+25011,Massachusetts,Franklin County,7,70922
+25013,Massachusetts,Hampden County,29,462853
+25015,Massachusetts,Hampshire County,16,156595
+25017,Massachusetts,Middlesex County,102,1622896
+25019,Massachusetts,Nantucket County,0,14299
+25021,Massachusetts,Norfolk County,65,724540
+25023,Massachusetts,Plymouth County,55,531889
+25025,Massachusetts,Suffolk County,23,782172
+25027,Massachusetts,Worcester County,82,861664
+26001,Michigan,Alcona County,0,10310
+26003,Michigan,Alger County,0,8813
+26005,Michigan,Allegan County,10,120913
+26007,Michigan,Alpena County,1,28908
+26009,Michigan,Antrim County,1,23876
+26011,Michigan,Arenac County,0,15054
+26013,Michigan,Baraga County,2,8249
+26015,Michigan,Barry County,2,62982
+26017,Michigan,Bay County,0,103235
+26019,Michigan,Benzie County,0,18177
+26021,Michigan,Berrien County,4,153411
+26023,Michigan,Branch County,3,44914
+26025,Michigan,Calhoun County,3,133846
+26027,Michigan,Cass County,1,51606
+26029,Michigan,Charlevoix County,1,26143
+26031,Michigan,Cheboygan County,2,25778
+26033,Michigan,Chippewa County,2,36448
+26035,Michigan,Clare County,2,31109
+26037,Michigan,Clinton County,8,79419
+26039,Michigan,Crawford County,0,13271
+26041,Michigan,Delta County,3,36829
+26043,Michigan,Dickinson County,0,25940
+26045,Michigan,Eaton County,4,109000
+26047,Michigan,Emmet County,4,34159
+26049,Michigan,Genesee County,16,404087
+26051,Michigan,Gladwin County,2,25543
+26053,Michigan,Gogebic County,0,14348
+26055,Michigan,Grand Traverse County,1,95757
+26057,Michigan,Gratiot County,1,41478
+26059,Michigan,Hillsdale County,3,45658
+26061,Michigan,Houghton County,4,37428
+26063,Michigan,Huron County,0,31258
+26065,Michigan,Ingham County,17,282015
+26067,Michigan,Ionia County,6,66706
+26069,Michigan,Iosco County,0,25333
+26071,Michigan,Iron County,0,11650
+26073,Michigan,Isabella County,1,64475
+26075,Michigan,Jackson County,8,160187
+26077,Michigan,Kalamazoo County,16,261437
+26079,Michigan,Kalkaska County,0,18116
+26081,Michigan,Kent County,47,658844
+26083,Michigan,Keweenaw County,0,2106
+26085,Michigan,Lake County,0,12393
+26087,Michigan,Lapeer County,1,88703
+26089,Michigan,Leelanau County,3,22607
+26091,Michigan,Lenawee County,7,98823
+26093,Michigan,Livingston County,11,195143
+26095,Michigan,Luce County,0,6325
+26097,Michigan,Mackinac County,2,10865
+26099,Michigan,Macomb County,6,877624
+26101,Michigan,Manistee County,0,25247
+26103,Michigan,Marquette County,8,66430
+26105,Michigan,Mason County,1,29177
+26107,Michigan,Mecosta County,0,40321
+26109,Michigan,Menominee County,1,23295
+26111,Michigan,Midland County,4,83641
+26113,Michigan,Missaukee County,4,15156
+26115,Michigan,Monroe County,3,155001
+26117,Michigan,Montcalm County,1,67174
+26119,Michigan,Montmorency County,0,9372
+26121,Michigan,Muskegon County,6,175378
+26123,Michigan,Newaygo County,1,50414
+26125,Michigan,Oakland County,39,1272294
+26127,Michigan,Oceana County,0,26788
+26129,Michigan,Ogemaw County,0,20853
+26131,Michigan,Ontonagon County,0,5870
+26133,Michigan,Osceola County,2,23122
+26135,Michigan,Oscoda County,0,8338
+26137,Michigan,Otsego County,1,25352
+26139,Michigan,Ottawa County,15,298614
+26141,Michigan,Presque Isle County,0,13142
+26143,Michigan,Roscommon County,0,23639
+26145,Michigan,Saginaw County,10,189210
+26147,Michigan,St. Clair County,2,160089
+26149,Michigan,St. Joseph County,1,60870
+26151,Michigan,Sanilac County,0,40574
+26153,Michigan,Schoolcraft County,0,8093
+26155,Michigan,Shiawassee County,3,68061
+26157,Michigan,Tuscola County,2,53071
+26159,Michigan,Van Buren County,4,75681
+26161,Michigan,Washtenaw County,13,368394
+26163,Michigan,Wayne County,61,1773767
+26165,Michigan,Wexford County,2,33868
+27001,Minnesota,Aitkin County,1,15930
+27003,Minnesota,Anoka County,34,367095
+27005,Minnesota,Becker County,1,35260
+27007,Minnesota,Beltrami County,2,46421
+27009,Minnesota,Benton County,1,41458
+27011,Minnesota,Big Stone County,0,5152
+27013,Minnesota,Blue Earth County,8,69386
+27015,Minnesota,Brown County,6,25826
+27017,Minnesota,Carlton County,3,36457
+27019,Minnesota,Carver County,20,108622
+27021,Minnesota,Cass County,4,30688
+27023,Minnesota,Chippewa County,1,12388
+27025,Minnesota,Chisago County,3,57434
+27027,Minnesota,Clay County,4,65628
+27029,Minnesota,Clearwater County,0,8579
+27031,Minnesota,Cook County,0,5633
+27033,Minnesota,Cottonwood County,1,11458
+27035,Minnesota,Crow Wing County,3,67113
+27037,Minnesota,Dakota County,51,442204
+27039,Minnesota,Dodge County,4,20962
+27041,Minnesota,Douglas County,6,39354
+27043,Minnesota,Faribault County,1,13909
+27045,Minnesota,Fillmore County,0,21346
+27047,Minnesota,Freeborn County,1,30752
+27049,Minnesota,Goodhue County,8,47844
+27051,Minnesota,Grant County,1,6108
+27053,Minnesota,Hennepin County,102,1268903
+27055,Minnesota,Houston County,7,18768
+27057,Minnesota,Hubbard County,1,21700
+27059,Minnesota,Isanti County,5,41934
+27061,Minnesota,Itasca County,4,45141
+27063,Minnesota,Jackson County,1,9964
+27065,Minnesota,Kanabec County,1,16261
+27067,Minnesota,Kandiyohi County,3,43757
+27069,Minnesota,Kittson County,0,4163
+27071,Minnesota,Koochiching County,1,11950
+27073,Minnesota,Lac qui Parle County,0,6694
+27075,Minnesota,Lake County,1,10911
+27077,Minnesota,Lake of the Woods County,0,3800
+27079,Minnesota,Le Sueur County,2,28936
+27081,Minnesota,Lincoln County,0,5594
+27083,Minnesota,Lyon County,3,25498
+27085,Minnesota,McLeod County,8,36771
+27087,Minnesota,Mahnomen County,1,5371
+27089,Minnesota,Marshall County,0,8961
+27091,Minnesota,Martin County,2,19864
+27093,Minnesota,Meeker County,0,23422
+27095,Minnesota,Mille Lacs County,2,26912
+27097,Minnesota,Morrison County,6,34131
+27099,Minnesota,Mower County,5,40069
+27101,Minnesota,Murray County,0,8119
+27103,Minnesota,Nicollet County,5,34350
+27105,Minnesota,Nobles County,1,22067
+27107,Minnesota,Norman County,0,6411
+27109,Minnesota,Olmsted County,16,163425
+27111,Minnesota,Otter Tail County,6,60281
+27113,Minnesota,Pennington County,0,13877
+27115,Minnesota,Pine County,5,29411
+27117,Minnesota,Pipestone County,2,9352
+27119,Minnesota,Polk County,2,30905
+27121,Minnesota,Pope County,3,11363
+27123,Minnesota,Ramsey County,28,544438
+27125,Minnesota,Red Lake County,0,3922
+27127,Minnesota,Redwood County,1,15383
+27129,Minnesota,Renville County,3,14587
+27131,Minnesota,Rice County,1,67389
+27133,Minnesota,Rock County,2,9628
+27135,Minnesota,Roseau County,0,15301
+27137,Minnesota,St. Louis County,16,200056
+27139,Minnesota,Scott County,23,152957
+27141,Minnesota,Sherburne County,13,99178
+27143,Minnesota,Sibley County,4,14933
+27145,Minnesota,Stearns County,15,159358
+27147,Minnesota,Steele County,2,37413
+27149,Minnesota,Stevens County,4,9686
+27151,Minnesota,Swift County,1,9787
+27153,Minnesota,Todd County,2,25402
+27155,Minnesota,Traverse County,0,3279
+27157,Minnesota,Wabasha County,5,21519
+27159,Minnesota,Wadena County,2,14135
+27161,Minnesota,Waseca County,2,18958
+27163,Minnesota,Washington County,25,272298
+27165,Minnesota,Watonwan County,1,11169
+27167,Minnesota,Wilkin County,0,6413
+27169,Minnesota,Winona County,4,49705
+27171,Minnesota,Wright County,21,145270
+27173,Minnesota,Yellow Medicine County,2,9509
+28001,Mississippi,Adams County,0,29098
+28003,Mississippi,Alcorn County,1,34500
+28005,Mississippi,Amite County,1,12611
+28007,Mississippi,Attala County,1,17685
+28009,Mississippi,Benton County,0,7592
+28011,Mississippi,Bolivar County,1,30163
+28013,Mississippi,Calhoun County,1,13029
+28015,Mississippi,Carroll County,0,9828
+28017,Mississippi,Chickasaw County,2,16994
+28019,Mississippi,Choctaw County,2,8172
+28021,Mississippi,Claiborne County,0,8908
+28023,Mississippi,Clarke County,0,15424
+28025,Mississippi,Clay County,0,18462
+28027,Mississippi,Coahoma County,2,20808
+28029,Mississippi,Copiah County,1,27994
+28031,Mississippi,Covington County,0,18226
+28033,Mississippi,DeSoto County,12,188598
+28035,Mississippi,Forrest County,0,78027
+28037,Mississippi,Franklin County,1,7655
+28039,Mississippi,George County,0,24870
+28041,Mississippi,Greene County,0,13595
+28043,Mississippi,Grenada County,0,21342
+28045,Mississippi,Hancock County,0,46057
+28047,Mississippi,Harrison County,7,209443
+28049,Mississippi,Hinds County,8,222494
+28051,Mississippi,Holmes County,1,16491
+28053,Mississippi,Humphreys County,0,7570
+28055,Mississippi,Issaquena County,0,1095
+28057,Mississippi,Itawamba County,0,23942
+28059,Mississippi,Jackson County,5,144437
+28061,Mississippi,Jasper County,0,16211
+28063,Mississippi,Jefferson County,0,7127
+28065,Mississippi,Jefferson Davis County,0,11183
+28067,Mississippi,Jones County,0,66839
+28069,Mississippi,Kemper County,0,8855
+28071,Mississippi,Lafayette County,2,56920
+28073,Mississippi,Lamar County,0,65081
+28075,Mississippi,Lauderdale County,5,71984
+28077,Mississippi,Lawrence County,0,11883
+28079,Mississippi,Leake County,0,21288
+28081,Mississippi,Lee County,4,83138
+28083,Mississippi,Leflore County,1,27432
+28085,Mississippi,Lincoln County,2,34830
+28087,Mississippi,Lowndes County,9,58187
+28089,Mississippi,Madison County,6,110303
+28091,Mississippi,Marion County,0,24303
+28093,Mississippi,Marshall County,0,33899
+28095,Mississippi,Monroe County,0,33928
+28097,Mississippi,Montgomery County,0,9708
+28099,Mississippi,Neshoba County,8,28927
+28101,Mississippi,Newton County,2,21151
+28103,Mississippi,Noxubee County,0,10136
+28105,Mississippi,Oktibbeha County,2,51473
+28107,Mississippi,Panola County,1,32965
+28109,Mississippi,Pearl River County,0,56781
+28111,Mississippi,Perry County,1,11459
+28113,Mississippi,Pike County,2,39930
+28115,Mississippi,Pontotoc County,2,31312
+28117,Mississippi,Prentiss County,1,24999
+28119,Mississippi,Quitman County,0,5908
+28121,Mississippi,Rankin County,6,158218
+28123,Mississippi,Scott County,0,27754
+28125,Mississippi,Sharkey County,0,3848
+28127,Mississippi,Simpson County,0,25817
+28129,Mississippi,Smith County,0,14193
+28131,Mississippi,Stone County,1,18515
+28133,Mississippi,Sunflower County,1,25328
+28135,Mississippi,Tallahatchie County,0,12363
+28137,Mississippi,Tate County,1,28135
+28139,Mississippi,Tippah County,2,21621
+28141,Mississippi,Tishomingo County,0,18738
+28143,Mississippi,Tunica County,0,9586
+28145,Mississippi,Union County,1,28009
+28147,Mississippi,Walthall County,1,13864
+28149,Mississippi,Warren County,2,43623
+28151,Mississippi,Washington County,2,43674
+28153,Mississippi,Wayne County,0,19699
+28155,Mississippi,Webster County,0,9942
+28157,Mississippi,Wilkinson County,1,8376
+28159,Mississippi,Winston County,0,17609
+28161,Mississippi,Yalobusha County,0,12439
+28163,Mississippi,Yazoo County,0,26837
+29001,Missouri,Adair County,0,25224
+29003,Missouri,Andrew County,0,18086
+29005,Missouri,Atchison County,0,5216
+29007,Missouri,Audrain County,0,24688
+29009,Missouri,Barry County,0,34831
+29011,Missouri,Barton County,0,11685
+29013,Missouri,Bates County,0,16121
+29015,Missouri,Benton County,0,19887
+29017,Missouri,Bollinger County,0,10591
+29019,Missouri,Boone County,8,185874
+29021,Missouri,Buchanan County,3,83855
+29023,Missouri,Butler County,0,42166
+29025,Missouri,Caldwell County,0,8890
+29027,Missouri,Callaway County,0,44541
+29029,Missouri,Camden County,0,43416
+29031,Missouri,Cape Girardeau County,4,82180
+29033,Missouri,Carroll County,0,8459
+29035,Missouri,Carter County,0,5269
+29037,Missouri,Cass County,1,109393
+29039,Missouri,Cedar County,3,14440
+29041,Missouri,Chariton County,1,7406
+29043,Missouri,Christian County,6,91229
+29045,Missouri,Clark County,0,6680
+29047,Missouri,Clay County,4,255566
+29049,Missouri,Clinton County,0,21259
+29051,Missouri,Cole County,3,76924
+29053,Missouri,Cooper County,1,16835
+29055,Missouri,Crawford County,1,22890
+29057,Missouri,Dade County,0,7627
+29059,Missouri,Dallas County,0,17344
+29061,Missouri,Daviess County,0,8449
+29063,Missouri,DeKalb County,0,11176
+29065,Missouri,Dent County,0,14506
+29067,Missouri,Douglas County,1,11850
+29069,Missouri,Dunklin County,0,27795
+29071,Missouri,Franklin County,3,105316
+29073,Missouri,Gasconade County,1,14774
+29075,Missouri,Gentry County,0,6224
+29077,Missouri,Greene County,9,301121
+29079,Missouri,Grundy County,1,9822
+29081,Missouri,Harrison County,0,8198
+29083,Missouri,Henry County,0,22194
+29085,Missouri,Hickory County,0,8501
+29087,Missouri,Holt County,0,4254
+29089,Missouri,Howard County,0,10141
+29091,Missouri,Howell County,3,40168
+29093,Missouri,Iron County,1,9482
+29095,Missouri,Jackson County,35,717021
+29097,Missouri,Jasper County,4,123532
+29099,Missouri,Jefferson County,0,228227
+29101,Missouri,Johnson County,0,54331
+29103,Missouri,Knox County,0,3760
+29105,Missouri,Laclede County,2,36245
+29107,Missouri,Lafayette County,1,32974
+29109,Missouri,Lawrence County,0,38392
+29111,Missouri,Lewis County,1,9945
+29113,Missouri,Lincoln County,0,61636
+29115,Missouri,Linn County,0,11850
+29117,Missouri,Livingston County,1,14330
+29119,Missouri,McDonald County,0,23492
+29121,Missouri,Macon County,0,15163
+29123,Missouri,Madison County,0,12665
+29125,Missouri,Maries County,0,8435
+29127,Missouri,Marion County,4,28493
+29129,Missouri,Mercer County,0,3501
+29131,Missouri,Miller County,0,25081
+29133,Missouri,Mississippi County,0,12079
+29135,Missouri,Moniteau County,1,15303
+29137,Missouri,Monroe County,0,8672
+29139,Missouri,Montgomery County,1,11422
+29141,Missouri,Morgan County,0,21430
+29143,Missouri,New Madrid County,0,16041
+29145,Missouri,Newton County,1,59490
+29147,Missouri,Nodaway County,4,20959
+29149,Missouri,Oregon County,0,8704
+29151,Missouri,Osage County,0,13379
+29153,Missouri,Ozark County,0,8773
+29155,Missouri,Pemiscot County,0,15232
+29157,Missouri,Perry County,0,18947
+29159,Missouri,Pettis County,2,43205
+29161,Missouri,Phelps County,4,44948
+29163,Missouri,Pike County,0,17623
+29165,Missouri,Platte County,3,108751
+29167,Missouri,Polk County,0,32109
+29169,Missouri,Pulaski County,1,53850
+29171,Missouri,Putnam County,0,4675
+29173,Missouri,Ralls County,0,10394
+29175,Missouri,Randolph County,1,24524
+29177,Missouri,Ray County,0,23149
+29179,Missouri,Reynolds County,1,6058
+29181,Missouri,Ripley County,0,10755
+29183,Missouri,St. Charles County,12,409830
+29185,Missouri,St. Clair County,0,9451
+29186,Missouri,Ste. Genevieve County,0,18551
+29187,Missouri,St. Francois County,3,66864
+29189,Missouri,St. Louis County,8,996618
+29195,Missouri,Saline County,0,23177
+29197,Missouri,Schuyler County,0,4044
+29199,Missouri,Scotland County,0,4698
+29201,Missouri,Scott County,1,37967
+29203,Missouri,Shannon County,0,7137
+29205,Missouri,Shelby County,0,6011
+29207,Missouri,Stoddard County,0,28547
+29209,Missouri,Stone County,0,31697
+29211,Missouri,Sullivan County,1,5903
+29213,Missouri,Taney County,0,56382
+29215,Missouri,Texas County,0,24956
+29217,Missouri,Vernon County,1,19713
+29219,Missouri,Warren County,2,36467
+29221,Missouri,Washington County,0,23483
+29223,Missouri,Wayne County,0,10942
+29225,Missouri,Webster County,1,39868
+29227,Missouri,Worth County,0,1956
+29229,Missouri,Wright County,0,18722
+29510,Missouri,St. Louis city,59,293109
+30001,Montana,Beaverhead County,1,9590
+30003,Montana,Big Horn County,1,12963
+30005,Montana,Blaine County,0,6997
+30007,Montana,Broadwater County,0,7310
+30009,Montana,Carbon County,3,10877
+30011,Montana,Carter County,0,1361
+30013,Montana,Cascade County,0,84601
+30015,Montana,Chouteau County,0,5888
+30017,Montana,Custer County,2,11938
+30019,Montana,Daniels County,0,1524
+30021,Montana,Dawson County,0,8874
+30023,Montana,Deer Lodge County,0,9512
+30025,Montana,Fallon County,0,2817
+30027,Montana,Fergus County,0,11581
+30029,Montana,Flathead County,4,108445
+30031,Montana,Gallatin County,2,122194
+30033,Montana,Garfield County,0,938
+30035,Montana,Glacier County,0,13713
+30037,Montana,Golden Valley County,0,840
+30039,Montana,Granite County,0,3419
+30041,Montana,Hill County,1,16260
+30043,Montana,Jefferson County,0,12501
+30045,Montana,Judith Basin County,0,2053
+30047,Montana,Lake County,0,32073
+30049,Montana,Lewis and Clark County,0,72580
+30051,Montana,Liberty County,0,1968
+30053,Montana,Lincoln County,0,20656
+30055,Montana,McCone County,0,1818
+30057,Montana,Madison County,0,8975
+30059,Montana,Meagher County,0,1979
+30061,Montana,Mineral County,0,4796
+30063,Montana,Missoula County,8,119639
+30065,Montana,Musselshell County,1,5068
+30067,Montana,Park County,0,17484
+30069,Montana,Petroleum County,0,401
+30071,Montana,Phillips County,3,4224
+30073,Montana,Pondera County,0,6012
+30075,Montana,Powder River County,0,1762
+30077,Montana,Powell County,0,7029
+30079,Montana,Prairie County,0,1251
+30081,Montana,Ravalli County,1,45807
+30083,Montana,Richland County,1,11329
+30085,Montana,Roosevelt County,0,10665
+30087,Montana,Rosebud County,0,8236
+30089,Montana,Sanders County,0,12936
+30091,Montana,Sheridan County,0,3677
+30093,Montana,Silver Bow County,0,35589
+30095,Montana,Stillwater County,1,9052
+30097,Montana,Sweet Grass County,0,3713
+30099,Montana,Teton County,0,6291
+30101,Montana,Toole County,0,5028
+30103,Montana,Treasure County,0,761
+30105,Montana,Valley County,0,7540
+30107,Montana,Wheatland County,0,2049
+30109,Montana,Wibaux County,0,1148
+30111,Montana,Yellowstone County,15,167340
+31001,Nebraska,Adams County,1,31034
+31003,Nebraska,Antelope County,0,6302
+31005,Nebraska,Arthur County,0,540
+31007,Nebraska,Banner County,0,657
+31009,Nebraska,Blaine County,0,385
+31011,Nebraska,Boone County,0,5366
+31013,Nebraska,Box Butte County,0,10754
+31015,Nebraska,Boyd County,0,1704
+31017,Nebraska,Brown County,0,2739
+31019,Nebraska,Buffalo County,2,50323
+31021,Nebraska,Burt County,0,6730
+31023,Nebraska,Butler County,0,8413
+31025,Nebraska,Cass County,1,26963
+31027,Nebraska,Cedar County,0,8344
+31029,Nebraska,Chase County,0,3639
+31031,Nebraska,Cherry County,0,5468
+31033,Nebraska,Cheyenne County,0,9478
+31035,Nebraska,Clay County,0,6084
+31037,Nebraska,Colfax County,0,10541
+31039,Nebraska,Cuming County,0,8976
+31041,Nebraska,Custer County,0,10544
+31043,Nebraska,Dakota County,1,21331
+31045,Nebraska,Dawes County,0,8212
+31047,Nebraska,Dawson County,0,24020
+31049,Nebraska,Deuel County,0,1865
+31051,Nebraska,Dixon County,0,5561
+31053,Nebraska,Dodge County,1,37146
+31055,Nebraska,Douglas County,27,585461
+31057,Nebraska,Dundy County,0,1811
+31059,Nebraska,Fillmore County,0,5551
+31061,Nebraska,Franklin County,0,2868
+31063,Nebraska,Frontier County,0,2562
+31065,Nebraska,Furnas County,0,4605
+31067,Nebraska,Gage County,0,21646
+31069,Nebraska,Garden County,0,1620
+31071,Nebraska,Garfield County,0,1797
+31073,Nebraska,Gosper County,0,1929
+31075,Nebraska,Grant County,0,695
+31077,Nebraska,Greeley County,0,2211
+31079,Nebraska,Hall County,1,62431
+31081,Nebraska,Hamilton County,0,9438
+31083,Nebraska,Harlan County,0,3006
+31085,Nebraska,Hayes County,0,854
+31087,Nebraska,Hitchcock County,0,2601
+31089,Nebraska,Holt County,0,10093
+31091,Nebraska,Hooker County,1,613
+31093,Nebraska,Howard County,0,6492
+31095,Nebraska,Jefferson County,1,7155
+31097,Nebraska,Johnson County,0,5263
+31099,Nebraska,Kearney County,0,6697
+31101,Nebraska,Keith County,0,8239
+31103,Nebraska,Keya Paha County,1,939
+31105,Nebraska,Kimball County,0,3348
+31107,Nebraska,Knox County,2,8362
+31109,Nebraska,Lancaster County,16,323673
+31111,Nebraska,Lincoln County,0,34122
+31113,Nebraska,Logan County,0,812
+31115,Nebraska,Loup County,0,564
+31117,Nebraska,McPherson County,0,463
+31119,Nebraska,Madison County,4,35535
+31121,Nebraska,Merrick County,0,7696
+31123,Nebraska,Morrill County,2,4544
+31125,Nebraska,Nance County,0,3342
+31127,Nebraska,Nemaha County,0,7035
+31129,Nebraska,Nuckolls County,0,4089
+31131,Nebraska,Otoe County,0,16075
+31133,Nebraska,Pawnee County,0,2539
+31135,Nebraska,Perkins County,0,2835
+31137,Nebraska,Phelps County,0,8983
+31139,Nebraska,Pierce County,0,7312
+31141,Nebraska,Platte County,2,34358
+31143,Nebraska,Polk County,0,5209
+31145,Nebraska,Red Willow County,0,10611
+31147,Nebraska,Richardson County,0,7797
+31149,Nebraska,Rock County,0,1335
+31151,Nebraska,Saline County,0,14642
+31153,Nebraska,Sarpy County,6,194051
+31155,Nebraska,Saunders County,0,22761
+31157,Nebraska,Scotts Bluff County,1,35937
+31159,Nebraska,Seward County,0,17636
+31161,Nebraska,Sheridan County,1,5058
+31163,Nebraska,Sherman County,0,2974
+31165,Nebraska,Sioux County,0,1197
+31167,Nebraska,Stanton County,0,5835
+31169,Nebraska,Thayer County,0,4938
+31171,Nebraska,Thomas County,0,626
+31173,Nebraska,Thurston County,1,6666
+31175,Nebraska,Valley County,0,4094
+31177,Nebraska,Washington County,2,20989
+31179,Nebraska,Wayne County,1,9786
+31181,Nebraska,Webster County,0,3385
+31183,Nebraska,Wheeler County,0,785
+31185,Nebraska,York County,0,14231
+32001,Nevada,Churchill County,0,25614
+32003,Nevada,Clark County,35,2293764
+32005,Nevada,Douglas County,1,49624
+32007,Nevada,Elko County,1,53852
+32009,Nevada,Esmeralda County,0,962
+32011,Nevada,Eureka County,0,1660
+32013,Nevada,Humboldt County,2,17299
+32015,Nevada,Lander County,0,5745
+32017,Nevada,Lincoln County,0,4452
+32019,Nevada,Lyon County,0,60630
+32021,Nevada,Mineral County,0,4557
+32023,Nevada,Nye County,0,53207
+32027,Nevada,Pershing County,0,6505
+32029,Nevada,Storey County,1,4139
+32031,Nevada,Washoe County,8,491770
+32033,Nevada,White Pine County,0,8856
+32510,Nevada,Carson City,0,58364
+33001,New Hampshire,Belknap County,3,64300
+33003,New Hampshire,Carroll County,8,51259
+33005,New Hampshire,Cheshire County,8,76945
+33007,New Hampshire,Coos County,1,31386
+33009,New Hampshire,Grafton County,7,91759
+33011,New Hampshire,Hillsborough County,24,424732
+33013,New Hampshire,Merrimack County,9,155018
+33015,New Hampshire,Rockingham County,34,317163
+33017,New Hampshire,Strafford County,7,131743
+33019,New Hampshire,Sullivan County,7,43529
+34001,New Jersey,Atlantic County,27,274704
+34003,New Jersey,Bergen County,54,954717
+34005,New Jersey,Burlington County,34,464226
+34007,New Jersey,Camden County,28,524042
+34009,New Jersey,Cape May County,18,95236
+34011,New Jersey,Cumberland County,9,152915
+34013,New Jersey,Essex County,50,854130
+34015,New Jersey,Gloucester County,27,304504
+34017,New Jersey,Hudson County,34,710478
+34019,New Jersey,Hunterdon County,9,129448
+34021,New Jersey,Mercer County,20,383286
+34023,New Jersey,Middlesex County,50,861535
+34025,New Jersey,Monmouth County,68,643615
+34027,New Jersey,Morris County,35,510375
+34029,New Jersey,Ocean County,30,646434
+34031,New Jersey,Passaic County,24,518289
+34033,New Jersey,Salem County,1,64973
+34035,New Jersey,Somerset County,31,346203
+34037,New Jersey,Sussex County,15,145117
+34039,New Jersey,Union County,37,572549
+34041,New Jersey,Warren County,15,110238
+35001,New Mexico,Bernalillo County,13,674357
+35003,New Mexico,Catron County,0,3685
+35005,New Mexico,Chaves County,1,64446
+35006,New Mexico,Cibola County,1,27059
+35007,New Mexico,Colfax County,1,12336
+35009,New Mexico,Curry County,0,47932
+35011,New Mexico,De Baca County,0,1580
+35013,New Mexico,Doña Ana County,5,221665
+35015,New Mexico,Eddy County,2,61114
+35017,New Mexico,Grant County,0,27856
+35019,New Mexico,Guadalupe County,0,4379
+35021,New Mexico,Harding County,0,748
+35023,New Mexico,Hidalgo County,1,4097
+35025,New Mexico,Lea County,3,73154
+35027,New Mexico,Lincoln County,0,20227
+35028,New Mexico,Los Alamos County,1,19374
+35029,New Mexico,Luna County,2,25420
+35031,New Mexico,McKinley County,1,71172
+35033,New Mexico,Mora County,0,4176
+35035,New Mexico,Otero County,1,68235
+35037,New Mexico,Quay County,0,8616
+35039,New Mexico,Rio Arriba County,0,40165
+35041,New Mexico,Roosevelt County,0,19002
+35043,New Mexico,Sandoval County,2,151538
+35045,New Mexico,San Juan County,4,121178
+35047,New Mexico,San Miguel County,0,27036
+35049,New Mexico,Santa Fe County,1,155175
+35051,New Mexico,Sierra County,1,11511
+35053,New Mexico,Socorro County,0,16308
+35055,New Mexico,Taos County,0,34516
+35057,New Mexico,Torrance County,0,15290
+35059,New Mexico,Union County,0,4039
+35061,New Mexico,Valencia County,1,77382
+36001,New York,Albany County,37,315374
+36003,New York,Allegany County,2,47027
+36005,New York,Bronx County,71,1419250
+36007,New York,Broome County,9,197738
+36009,New York,Cattaraugus County,8,76479
+36011,New York,Cayuga County,10,75464
+36013,New York,Chautauqua County,15,126329
+36015,New York,Chemung County,13,82805
+36017,New York,Chenango County,4,46685
+36019,New York,Clinton County,4,78961
+36021,New York,Columbia County,5,61245
+36023,New York,Cortland County,7,46401
+36025,New York,Delaware County,6,44551
+36027,New York,Dutchess County,27,297144
+36029,New York,Erie County,62,950044
+36031,New York,Essex County,4,37077
+36033,New York,Franklin County,4,47066
+36035,New York,Fulton County,6,52787
+36037,New York,Genesee County,3,57943
+36039,New York,Greene County,3,47554
+36041,New York,Hamilton County,0,5102
+36043,New York,Herkimer County,6,59932
+36045,New York,Jefferson County,4,116130
+36047,New York,Kings County,115,2646306
+36049,New York,Lewis County,1,26618
+36051,New York,Livingston County,12,61588
+36053,New York,Madison County,1,67572
+36055,New York,Monroe County,38,754068
+36057,New York,Montgomery County,5,49461
+36059,New York,Nassau County,65,1388138
+36061,New York,New York County,17,1627788
+36063,New York,Niagara County,12,211341
+36065,New York,Oneida County,18,229645
+36067,New York,Onondaga County,39,471611
+36069,New York,Ontario County,7,112405
+36071,New York,Orange County,20,403840
+36073,New York,Orleans County,0,39686
+36075,New York,Oswego County,10,117945
+36077,New York,Otsego County,14,59738
+36079,New York,Putnam County,15,97988
+36081,New York,Queens County,91,2330124
+36083,New York,Rensselaer County,19,160341
+36085,New York,Richmond County,42,492734
+36087,New York,Rockland County,21,338936
+36089,New York,St. Lawrence County,12,107796
+36091,New York,Saratoga County,21,237075
+36093,New York,Schenectady County,13,159603
+36095,New York,Schoharie County,0,29979
+36097,New York,Schuyler County,0,17749
+36099,New York,Seneca County,4,33125
+36101,New York,Steuben County,7,93034
+36103,New York,Suffolk County,64,1525680
+36105,New York,Sullivan County,1,79147
+36107,New York,Tioga County,4,48106
+36109,New York,Tompkins County,4,102879
+36111,New York,Ulster County,15,182109
+36113,New York,Warren County,5,65560
+36115,New York,Washington County,4,60883
+36117,New York,Wayne County,7,91128
+36119,New York,Westchester County,61,996888
+36121,New York,Wyoming County,0,39980
+36123,New York,Yates County,1,24637
+37001,North Carolina,Alamance County,13,174286
+37003,North Carolina,Alexander County,1,36440
+37005,North Carolina,Alleghany County,0,11075
+37007,North Carolina,Anson County,0,21903
+37009,North Carolina,Ashe County,2,26831
+37011,North Carolina,Avery County,0,17643
+37013,North Carolina,Beaufort County,3,44597
+37015,North Carolina,Bertie County,1,17482
+37017,North Carolina,Bladen County,0,29591
+37019,North Carolina,Brunswick County,1,145889
+37021,North Carolina,Buncombe County,15,271790
+37023,North Carolina,Burke County,3,87863
+37025,North Carolina,Cabarrus County,10,231262
+37027,North Carolina,Caldwell County,6,80618
+37029,North Carolina,Camden County,0,10743
+37031,North Carolina,Carteret County,2,68652
+37033,North Carolina,Caswell County,0,22689
+37035,North Carolina,Catawba County,3,162051
+37037,North Carolina,Chatham County,4,78319
+37039,North Carolina,Cherokee County,2,29197
+37041,North Carolina,Chowan County,1,13814
+37043,North Carolina,Clay County,1,11391
+37045,North Carolina,Cleveland County,4,100170
+37047,North Carolina,Columbus County,2,50453
+37049,North Carolina,Craven County,2,101074
+37051,North Carolina,Cumberland County,19,336749
+37053,North Carolina,Currituck County,0,29612
+37055,North Carolina,Dare County,0,37534
+37057,North Carolina,Davidson County,6,171063
+37059,North Carolina,Davie County,1,43526
+37061,North Carolina,Duplin County,1,49053
+37063,North Carolina,Durham County,17,329405
+37065,North Carolina,Edgecombe County,0,48777
+37067,North Carolina,Forsyth County,34,386740
+37069,North Carolina,Franklin County,2,71962
+37071,North Carolina,Gaston County,7,231485
+37073,North Carolina,Gates County,0,10437
+37075,North Carolina,Graham County,0,8041
+37077,North Carolina,Granville County,1,61439
+37079,North Carolina,Greene County,2,20421
+37081,North Carolina,Guilford County,28,542987
+37083,North Carolina,Halifax County,1,48219
+37085,North Carolina,Harnett County,1,136503
+37087,North Carolina,Haywood County,1,62432
+37089,North Carolina,Henderson County,0,117387
+37091,North Carolina,Hertford County,2,20492
+37093,North Carolina,Hoke County,1,53102
+37095,North Carolina,Hyde County,0,4625
+37097,North Carolina,Iredell County,10,191800
+37099,North Carolina,Jackson County,2,43089
+37101,North Carolina,Johnston County,7,226623
+37103,North Carolina,Jones County,0,9245
+37105,North Carolina,Lee County,0,64565
+37107,North Carolina,Lenoir County,1,54917
+37109,North Carolina,Lincoln County,4,90359
+37111,North Carolina,McDowell County,2,44679
+37113,North Carolina,Macon County,1,37533
+37115,North Carolina,Madison County,0,21640
+37117,North Carolina,Martin County,0,21773
+37119,North Carolina,Mecklenburg County,76,1130906
+37121,North Carolina,Mitchell County,1,14973
+37123,North Carolina,Montgomery County,0,25874
+37125,North Carolina,Moore County,4,102840
+37127,North Carolina,Nash County,6,95451
+37129,North Carolina,New Hanover County,1,231214
+37131,North Carolina,Northampton County,1,17212
+37133,North Carolina,Onslow County,5,208537
+37135,North Carolina,Orange County,13,147292
+37137,North Carolina,Pamlico County,0,12315
+37139,North Carolina,Pasquotank County,4,40830
+37141,North Carolina,Pender County,0,63475
+37143,North Carolina,Perquimans County,2,13146
+37145,North Carolina,Person County,0,39275
+37147,North Carolina,Pitt County,9,172279
+37149,North Carolina,Polk County,2,19689
+37151,North Carolina,Randolph County,8,145322
+37153,North Carolina,Richmond County,2,42818
+37155,North Carolina,Robeson County,10,116858
+37157,North Carolina,Rockingham County,5,91585
+37159,North Carolina,Rowan County,14,148487
+37161,North Carolina,Rutherford County,3,64850
+37163,North Carolina,Sampson County,0,59245
+37165,North Carolina,Scotland County,1,34353
+37167,North Carolina,Stanly County,3,63557
+37169,North Carolina,Stokes County,3,44889
+37171,North Carolina,Surry County,0,71407
+37173,North Carolina,Swain County,2,14065
+37175,North Carolina,Transylvania County,3,33243
+37177,North Carolina,Tyrrell County,0,3376
+37179,North Carolina,Union County,9,244975
+37181,North Carolina,Vance County,0,42361
+37183,North Carolina,Wake County,75,1151009
+37185,North Carolina,Warren County,1,18751
+37187,North Carolina,Washington County,0,10905
+37189,North Carolina,Watauga County,3,54607
+37191,North Carolina,Wayne County,5,117606
+37193,North Carolina,Wilkes County,2,65983
+37195,North Carolina,Wilson County,4,78648
+37197,North Carolina,Yadkin County,0,37419
+37199,North Carolina,Yancey County,0,18676
+38001,North Dakota,Adams County,0,2179
+38003,North Dakota,Barnes County,0,10794
+38005,North Dakota,Benson County,0,5861
+38007,North Dakota,Billings County,0,948
+38009,North Dakota,Bottineau County,1,6390
+38011,North Dakota,Bowman County,0,2935
+38013,North Dakota,Burke County,0,2163
+38015,North Dakota,Burleigh County,7,98986
+38017,North Dakota,Cass County,20,189286
+38019,North Dakota,Cavalier County,0,3663
+38021,North Dakota,Dickey County,0,4959
+38023,North Dakota,Divide County,0,2174
+38025,North Dakota,Dunn County,0,4043
+38027,North Dakota,Eddy County,0,2319
+38029,North Dakota,Emmons County,0,3269
+38031,North Dakota,Foster County,0,3372
+38033,North Dakota,Golden Valley County,0,1679
+38035,North Dakota,Grand Forks County,3,72764
+38037,North Dakota,Grant County,0,2276
+38039,North Dakota,Griggs County,0,2340
+38041,North Dakota,Hettinger County,0,2453
+38043,North Dakota,Kidder County,0,2374
+38045,North Dakota,LaMoure County,3,4107
+38047,North Dakota,Logan County,0,1848
+38049,North Dakota,McHenry County,0,5264
+38051,North Dakota,McIntosh County,0,2512
+38053,North Dakota,McKenzie County,2,14280
+38055,North Dakota,McLean County,0,9807
+38057,North Dakota,Mercer County,0,8341
+38059,North Dakota,Morton County,1,33479
+38061,North Dakota,Mountrail County,0,9567
+38063,North Dakota,Nelson County,0,3015
+38065,North Dakota,Oliver County,0,1821
+38067,North Dakota,Pembina County,0,6787
+38069,North Dakota,Pierce County,0,3961
+38071,North Dakota,Ramsey County,2,11563
+38073,North Dakota,Ransom County,1,5662
+38075,North Dakota,Renville County,2,2277
+38077,North Dakota,Richland County,0,16550
+38079,North Dakota,Rolette County,1,12065
+38081,North Dakota,Sargent County,0,3822
+38083,North Dakota,Sheridan County,0,1327
+38085,North Dakota,Sioux County,0,3789
+38087,North Dakota,Slope County,0,795
+38089,North Dakota,Stark County,0,33116
+38091,North Dakota,Steele County,0,1731
+38093,North Dakota,Stutsman County,1,21525
+38095,North Dakota,Towner County,0,2113
+38097,North Dakota,Traill County,1,7980
+38099,North Dakota,Walsh County,2,10488
+38101,North Dakota,Ward County,8,69232
+38103,North Dakota,Wells County,0,3942
+38105,North Dakota,Williams County,0,39368
+39001,Ohio,Adams County,0,27510
+39003,Ohio,Allen County,7,101685
+39005,Ohio,Ashland County,4,52296
+39007,Ohio,Ashtabula County,3,97343
+39009,Ohio,Athens County,4,61573
+39011,Ohio,Auglaize County,3,46209
+39013,Ohio,Belmont County,3,65982
+39015,Ohio,Brown County,2,43710
+39017,Ohio,Butler County,17,389910
+39019,Ohio,Carroll County,1,26731
+39021,Ohio,Champaign County,0,38772
+39023,Ohio,Clark County,7,135445
+39025,Ohio,Clermont County,1,209862
+39027,Ohio,Clinton County,2,42014
+39029,Ohio,Columbiana County,6,101203
+39031,Ohio,Coshocton County,0,36679
+39033,Ohio,Crawford County,1,41767
+39035,Ohio,Cuyahoga County,71,1249418
+39037,Ohio,Darke County,5,51655
+39039,Ohio,Defiance County,3,38258
+39041,Ohio,Delaware County,14,221160
+39043,Ohio,Erie County,0,74938
+39045,Ohio,Fairfield County,16,161289
+39047,Ohio,Fayette County,1,28880
+39049,Ohio,Franklin County,78,1321635
+39051,Ohio,Fulton County,1,42434
+39053,Ohio,Gallia County,0,29162
+39055,Ohio,Geauga County,3,95479
+39057,Ohio,Greene County,8,168531
+39059,Ohio,Guernsey County,2,38283
+39061,Ohio,Hamilton County,67,827878
+39063,Ohio,Hancock County,6,74885
+39065,Ohio,Hardin County,3,30527
+39067,Ohio,Harrison County,1,14408
+39069,Ohio,Henry County,2,27581
+39071,Ohio,Highland County,9,43403
+39073,Ohio,Hocking County,0,27938
+39075,Ohio,Holmes County,3,44312
+39077,Ohio,Huron County,1,58412
+39079,Ohio,Jackson County,2,32588
+39081,Ohio,Jefferson County,1,64855
+39083,Ohio,Knox County,5,62888
+39085,Ohio,Lake County,16,232101
+39087,Ohio,Lawrence County,4,57385
+39089,Ohio,Licking County,10,180311
+39091,Ohio,Logan County,2,46140
+39093,Ohio,Lorain County,21,314588
+39095,Ohio,Lucas County,15,428748
+39097,Ohio,Madison County,3,44126
+39099,Ohio,Mahoning County,14,227063
+39101,Ohio,Marion County,4,65145
+39103,Ohio,Medina County,10,183049
+39105,Ohio,Meigs County,1,22072
+39107,Ohio,Mercer County,2,42438
+39109,Ohio,Miami County,7,109549
+39111,Ohio,Monroe County,2,13308
+39113,Ohio,Montgomery County,36,535528
+39115,Ohio,Morgan County,0,13758
+39117,Ohio,Morrow County,1,35214
+39119,Ohio,Muskingum County,9,86382
+39121,Ohio,Noble County,1,14252
+39123,Ohio,Ottawa County,2,40161
+39125,Ohio,Paulding County,1,18800
+39127,Ohio,Perry County,8,35474
+39129,Ohio,Pickaway County,5,59407
+39131,Ohio,Pike County,0,27080
+39133,Ohio,Portage County,8,161421
+39135,Ohio,Preble County,3,40802
+39137,Ohio,Putnam County,8,34352
+39139,Ohio,Richland County,4,125138
+39141,Ohio,Ross County,2,76748
+39143,Ohio,Sandusky County,3,58770
+39145,Ohio,Scioto County,3,73118
+39147,Ohio,Seneca County,5,54861
+39149,Ohio,Shelby County,5,48007
+39151,Ohio,Stark County,30,373764
+39153,Ohio,Summit County,26,538087
+39155,Ohio,Trumbull County,3,201367
+39157,Ohio,Tuscarawas County,6,92585
+39159,Ohio,Union County,5,65293
+39161,Ohio,Van Wert County,1,28824
+39163,Ohio,Vinton County,0,12686
+39165,Ohio,Warren County,15,246364
+39167,Ohio,Washington County,9,59318
+39169,Ohio,Wayne County,7,116618
+39171,Ohio,Williams County,1,36862
+39173,Ohio,Wood County,6,131795
+39175,Ohio,Wyandot County,0,21699
+40001,Oklahoma,Adair County,1,19595
+40003,Oklahoma,Alfalfa County,1,5685
+40005,Oklahoma,Atoka County,0,14255
+40007,Oklahoma,Beaver County,0,5041
+40009,Oklahoma,Beckham County,2,22202
+40011,Oklahoma,Blaine County,1,8603
+40013,Oklahoma,Bryan County,4,47237
+40015,Oklahoma,Caddo County,4,26626
+40017,Oklahoma,Canadian County,10,162621
+40019,Oklahoma,Carter County,1,48255
+40021,Oklahoma,Cherokee County,5,47621
+40023,Oklahoma,Choctaw County,1,14299
+40025,Oklahoma,Cimarron County,0,2247
+40027,Oklahoma,Cleveland County,13,297545
+40029,Oklahoma,Coal County,1,5275
+40031,Oklahoma,Comanche County,7,121699
+40033,Oklahoma,Cotton County,0,5475
+40035,Oklahoma,Craig County,0,14215
+40037,Oklahoma,Creek County,6,72353
+40039,Oklahoma,Custer County,2,28332
+40041,Oklahoma,Delaware County,3,41017
+40043,Oklahoma,Dewey County,2,4433
+40045,Oklahoma,Ellis County,1,3717
+40047,Oklahoma,Garfield County,1,62322
+40049,Oklahoma,Garvin County,2,25779
+40051,Oklahoma,Grady County,2,55868
+40053,Oklahoma,Grant County,0,4137
+40055,Oklahoma,Greer County,0,5498
+40057,Oklahoma,Harmon County,0,2452
+40059,Oklahoma,Harper County,0,3231
+40061,Oklahoma,Haskell County,1,11667
+40063,Oklahoma,Hughes County,0,13411
+40065,Oklahoma,Jackson County,0,24730
+40067,Oklahoma,Jefferson County,0,5377
+40069,Oklahoma,Johnston County,0,10334
+40071,Oklahoma,Kay County,1,43731
+40073,Oklahoma,Kingfisher County,2,15288
+40075,Oklahoma,Kiowa County,0,8458
+40077,Oklahoma,Latimer County,0,9495
+40079,Oklahoma,Le Flore County,2,48728
+40081,Oklahoma,Lincoln County,1,33917
+40083,Oklahoma,Logan County,1,50905
+40085,Oklahoma,Love County,0,10196
+40087,Oklahoma,McClain County,3,43779
+40089,Oklahoma,McCurtain County,2,30825
+40091,Oklahoma,McIntosh County,0,19237
+40093,Oklahoma,Major County,0,7656
+40095,Oklahoma,Marshall County,1,15628
+40097,Oklahoma,Mayes County,1,39406
+40099,Oklahoma,Murray County,1,13807
+40101,Oklahoma,Muskogee County,2,66471
+40103,Oklahoma,Noble County,4,10909
+40105,Oklahoma,Nowata County,1,9392
+40107,Oklahoma,Okfuskee County,0,11304
+40109,Oklahoma,Oklahoma County,55,800487
+40111,Oklahoma,Okmulgee County,1,36922
+40113,Oklahoma,Osage County,0,45963
+40115,Oklahoma,Ottawa County,2,30360
+40117,Oklahoma,Pawnee County,1,15689
+40119,Oklahoma,Payne County,1,82290
+40121,Oklahoma,Pittsburg County,7,43629
+40123,Oklahoma,Pontotoc County,1,38158
+40125,Oklahoma,Pottawatomie County,8,73011
+40127,Oklahoma,Pushmataha County,0,10787
+40129,Oklahoma,Roger Mills County,1,3378
+40131,Oklahoma,Rogers County,4,97235
+40133,Oklahoma,Seminole County,0,23550
+40135,Oklahoma,Sequoyah County,2,39676
+40137,Oklahoma,Stephens County,0,43314
+40139,Oklahoma,Texas County,2,20880
+40141,Oklahoma,Tillman County,0,6967
+40143,Oklahoma,Tulsa County,39,673708
+40145,Oklahoma,Wagoner County,3,84339
+40147,Oklahoma,Washington County,1,52895
+40149,Oklahoma,Washita County,0,10857
+40151,Oklahoma,Woods County,0,8619
+40153,Oklahoma,Woodward County,0,20260
+41001,Oregon,Baker County,0,16796
+41003,Oregon,Benton County,5,96359
+41005,Oregon,Clackamas County,26,422308
+41007,Oregon,Clatsop County,0,41343
+41009,Oregon,Columbia County,0,53178
+41011,Oregon,Coos County,1,64832
+41013,Oregon,Crook County,0,25651
+41015,Oregon,Curry County,0,23463
+41017,Oregon,Deschutes County,4,203026
+41019,Oregon,Douglas County,2,111807
+41021,Oregon,Gilliam County,0,2002
+41023,Oregon,Grant County,0,7238
+41025,Oregon,Harney County,2,7515
+41027,Oregon,Hood River County,0,23958
+41029,Oregon,Jackson County,7,222563
+41031,Oregon,Jefferson County,0,24973
+41033,Oregon,Josephine County,3,88069
+41035,Oregon,Klamath County,0,69812
+41037,Oregon,Lake County,0,8254
+41039,Oregon,Lane County,10,382628
+41041,Oregon,Lincoln County,0,50632
+41043,Oregon,Linn County,1,129794
+41045,Oregon,Malheur County,0,31701
+41047,Oregon,Marion County,5,346532
+41049,Oregon,Morrow County,0,12249
+41051,Oregon,Multnomah County,38,803863
+41053,Oregon,Polk County,1,88553
+41055,Oregon,Sherman County,0,1908
+41057,Oregon,Tillamook County,0,27471
+41059,Oregon,Umatilla County,3,80087
+41061,Oregon,Union County,1,26192
+41063,Oregon,Wallowa County,0,7532
+41065,Oregon,Wasco County,2,26603
+41067,Oregon,Washington County,16,600266
+41069,Oregon,Wheeler County,0,1434
+41071,Oregon,Yamhill County,3,108122
+42001,Pennsylvania,Adams County,15,105183
+42003,Pennsylvania,Allegheny County,123,1240476
+42005,Pennsylvania,Armstrong County,2,65069
+42007,Pennsylvania,Beaver County,21,166993
+42009,Pennsylvania,Bedford County,7,47503
+42011,Pennsylvania,Berks County,21,429989
+42013,Pennsylvania,Blair County,12,121854
+42015,Pennsylvania,Bradford County,2,59971
+42017,Pennsylvania,Bucks County,44,645993
+42019,Pennsylvania,Butler County,17,195870
+42021,Pennsylvania,Cambria County,11,132355
+42023,Pennsylvania,Cameron County,0,4475
+42025,Pennsylvania,Carbon County,7,65191
+42027,Pennsylvania,Centre County,5,158041
+42029,Pennsylvania,Chester County,36,540896
+42031,Pennsylvania,Clarion County,4,37297
+42033,Pennsylvania,Clearfield County,4,78902
+42035,Pennsylvania,Clinton County,2,37707
+42037,Pennsylvania,Columbia County,4,65055
+42039,Pennsylvania,Crawford County,5,83189
+42041,Pennsylvania,Cumberland County,26,264422
+42043,Pennsylvania,Dauphin County,29,287484
+42045,Pennsylvania,Delaware County,37,576195
+42047,Pennsylvania,Elk County,2,30703
+42049,Pennsylvania,Erie County,22,269544
+42051,Pennsylvania,Fayette County,7,126967
+42053,Pennsylvania,Forest County,0,6785
+42055,Pennsylvania,Franklin County,5,156626
+42057,Pennsylvania,Fulton County,2,14545
+42059,Pennsylvania,Greene County,5,35265
+42061,Pennsylvania,Huntingdon County,5,43844
+42063,Pennsylvania,Indiana County,15,83213
+42065,Pennsylvania,Jefferson County,2,44099
+42067,Pennsylvania,Juniata County,0,23419
+42069,Pennsylvania,Lackawanna County,25,215834
+42071,Pennsylvania,Lancaster County,39,555151
+42073,Pennsylvania,Lawrence County,11,85423
+42075,Pennsylvania,Lebanon County,8,143592
+42077,Pennsylvania,Lehigh County,14,375408
+42079,Pennsylvania,Luzerne County,26,325978
+42081,Pennsylvania,Lycoming County,12,113570
+42083,Pennsylvania,McKean County,2,40149
+42085,Pennsylvania,Mercer County,14,109852
+42087,Pennsylvania,Mifflin County,3,46074
+42089,Pennsylvania,Monroe County,7,167784
+42091,Pennsylvania,Montgomery County,74,861225
+42093,Pennsylvania,Montour County,1,18079
+42095,Pennsylvania,Northampton County,40,315927
+42097,Pennsylvania,Northumberland County,11,90925
+42099,Pennsylvania,Perry County,0,45988
+42101,Pennsylvania,Philadelphia County,69,1582432
+42103,Pennsylvania,Pike County,2,59691
+42105,Pennsylvania,Potter County,3,16276
+42107,Pennsylvania,Schuylkill County,17,143259
+42109,Pennsylvania,Snyder County,0,39711
+42111,Pennsylvania,Somerset County,2,73255
+42113,Pennsylvania,Sullivan County,1,5849
+42115,Pennsylvania,Susquehanna County,1,38349
+42117,Pennsylvania,Tioga County,2,41078
+42119,Pennsylvania,Union County,1,42570
+42121,Pennsylvania,Venango County,9,50096
+42123,Pennsylvania,Warren County,4,38174
+42125,Pennsylvania,Washington County,27,209778
+42127,Pennsylvania,Wayne County,5,51189
+42129,Pennsylvania,Westmoreland County,40,353345
+42131,Pennsylvania,Wyoming County,1,26075
+42133,Pennsylvania,York County,42,459312
+44001,Rhode Island,Bristol County,6,50568
+44003,Rhode Island,Kent County,3,170658
+44005,Rhode Island,Newport County,3,85095
+44007,Rhode Island,Providence County,31,658977
+44009,Rhode Island,Washington County,10,130073
+45001,South Carolina,Abbeville County,1,24352
+45003,South Carolina,Aiken County,9,171949
+45005,South Carolina,Allendale County,0,7738
+45007,South Carolina,Anderson County,11,207218
+45009,South Carolina,Bamberg County,1,13164
+45011,South Carolina,Barnwell County,1,20565
+45013,South Carolina,Beaufort County,5,192123
+45015,South Carolina,Berkeley County,4,238723
+45017,South Carolina,Calhoun County,0,14150
+45019,South Carolina,Charleston County,21,414711
+45021,South Carolina,Cherokee County,1,56299
+45023,South Carolina,Chester County,1,32177
+45025,South Carolina,Chesterfield County,0,43575
+45027,South Carolina,Clarendon County,2,31037
+45029,South Carolina,Colleton County,0,38623
+45031,South Carolina,Darlington County,3,62754
+45033,South Carolina,Dillon County,3,28031
+45035,South Carolina,Dorchester County,7,164322
+45037,South Carolina,Edgefield County,1,26508
+45039,South Carolina,Fairfield County,0,20741
+45041,South Carolina,Florence County,4,136921
+45043,South Carolina,Georgetown County,1,64200
+45045,South Carolina,Greenville County,27,537575
+45047,South Carolina,Greenwood County,2,69329
+45049,South Carolina,Hampton County,0,18555
+45051,South Carolina,Horry County,5,368937
+45053,South Carolina,Jasper County,0,30658
+45055,South Carolina,Kershaw County,4,66924
+45057,South Carolina,Lancaster County,2,100905
+45059,South Carolina,Laurens County,2,67904
+45061,South Carolina,Lee County,0,16330
+45063,South Carolina,Lexington County,8,300370
+45065,South Carolina,McCormick County,0,9701
+45067,South Carolina,Marion County,1,28900
+45069,South Carolina,Marlboro County,1,26285
+45071,South Carolina,Newberry County,0,38121
+45073,South Carolina,Oconee County,0,79566
+45075,South Carolina,Orangeburg County,3,83531
+45077,South Carolina,Pickens County,4,132604
+45079,South Carolina,Richland County,32,418725
+45081,South Carolina,Saluda County,0,18958
+45083,South Carolina,Spartanburg County,9,338096
+45085,South Carolina,Sumter County,5,104853
+45087,South Carolina,Union County,0,26990
+45089,South Carolina,Williamsburg County,0,30517
+45091,South Carolina,York County,4,288559
+46003,South Dakota,Aurora County,0,2573
+46005,South Dakota,Beadle County,0,19279
+46007,South Dakota,Bennett County,0,3354
+46009,South Dakota,Bon Homme County,0,7024
+46011,South Dakota,Brookings County,3,34968
+46013,South Dakota,Brown County,6,38079
+46015,South Dakota,Brule County,0,5261
+46017,South Dakota,Buffalo County,0,1757
+46019,South Dakota,Butte County,0,10538
+46021,South Dakota,Campbell County,0,1481
+46023,South Dakota,Charles Mix County,0,9281
+46025,South Dakota,Clark County,1,3876
+46027,South Dakota,Clay County,2,15133
+46029,South Dakota,Codington County,2,28556
+46031,South Dakota,Corson County,0,3859
+46033,South Dakota,Custer County,0,8686
+46035,South Dakota,Davison County,3,19936
+46037,South Dakota,Day County,0,5460
+46039,South Dakota,Deuel County,0,4318
+46041,South Dakota,Dewey County,0,5230
+46043,South Dakota,Douglas County,0,2823
+46045,South Dakota,Edmunds County,0,4033
+46047,South Dakota,Fall River County,0,7179
+46049,South Dakota,Faulk County,0,2137
+46051,South Dakota,Grant County,1,7544
+46053,South Dakota,Gregory County,0,3993
+46055,South Dakota,Haakon County,0,1708
+46057,South Dakota,Hamlin County,1,6288
+46059,South Dakota,Hand County,0,3045
+46061,South Dakota,Hanson County,0,3473
+46063,South Dakota,Harding County,0,1092
+46065,South Dakota,Hughes County,1,17732
+46067,South Dakota,Hutchinson County,0,7393
+46069,South Dakota,Hyde County,0,1305
+46071,South Dakota,Jackson County,0,2826
+46073,South Dakota,Jerauld County,0,1845
+46075,South Dakota,Jones County,0,1030
+46077,South Dakota,Kingsbury County,1,5210
+46079,South Dakota,Lake County,0,11052
+46081,South Dakota,Lawrence County,1,26574
+46083,South Dakota,Lincoln County,2,68286
+46085,South Dakota,Lyman County,1,3717
+46087,South Dakota,McCook County,0,5732
+46089,South Dakota,McPherson County,0,2278
+46091,South Dakota,Marshall County,0,4355
+46093,South Dakota,Meade County,1,30297
+46095,South Dakota,Mellette County,0,2043
+46097,South Dakota,Miner County,0,2299
+46099,South Dakota,Minnehaha County,18,200689
+46101,South Dakota,Moody County,2,6371
+46102,South Dakota,Oglala Lakota County,0,13587
+46103,South Dakota,Pennington County,11,112081
+46105,South Dakota,Perkins County,0,3058
+46107,South Dakota,Potter County,0,2430
+46109,South Dakota,Roberts County,2,10219
+46111,South Dakota,Sanborn County,0,2370
+46115,South Dakota,Spink County,0,6283
+46117,South Dakota,Stanley County,0,3012
+46119,South Dakota,Sully County,0,1481
+46121,South Dakota,Todd County,0,9293
+46123,South Dakota,Tripp County,1,5607
+46125,South Dakota,Turner County,1,8772
+46127,South Dakota,Union County,1,16916
+46129,South Dakota,Walworth County,1,5298
+46135,South Dakota,Yankton County,0,23379
+46137,South Dakota,Ziebach County,0,2410
+47001,Tennessee,Anderson County,1,78175
+47003,Tennessee,Bedford County,0,51291
+47005,Tennessee,Benton County,0,15948
+47007,Tennessee,Bledsoe County,0,14905
+47009,Tennessee,Blount County,7,137747
+47011,Tennessee,Bradley County,9,109743
+47013,Tennessee,Campbell County,1,39568
+47015,Tennessee,Cannon County,0,14661
+47017,Tennessee,Carroll County,1,28461
+47019,Tennessee,Carter County,2,56462
+47021,Tennessee,Cheatham County,3,41500
+47023,Tennessee,Chester County,1,17452
+47025,Tennessee,Claiborne County,0,32221
+47027,Tennessee,Clay County,0,7621
+47029,Tennessee,Cocke County,3,36503
+47031,Tennessee,Coffee County,3,58940
+47033,Tennessee,Crockett County,0,13937
+47035,Tennessee,Cumberland County,2,62529
+47037,Tennessee,Davidson County,28,709846
+47039,Tennessee,Decatur County,0,11499
+47041,Tennessee,DeKalb County,0,20551
+47043,Tennessee,Dickson County,2,55197
+47045,Tennessee,Dyer County,2,36681
+47047,Tennessee,Fayette County,2,42653
+47049,Tennessee,Fentress County,1,18948
+47051,Tennessee,Franklin County,0,43478
+47053,Tennessee,Gibson County,0,50610
+47055,Tennessee,Giles County,1,30442
+47057,Tennessee,Grainger County,0,23929
+47059,Tennessee,Greene County,3,70919
+47061,Tennessee,Grundy County,1,13665
+47063,Tennessee,Hamblen County,2,64930
+47065,Tennessee,Hamilton County,7,370913
+47067,Tennessee,Hancock County,0,6790
+47069,Tennessee,Hardeman County,0,25477
+47071,Tennessee,Hardin County,0,26939
+47073,Tennessee,Hawkins County,1,57446
+47075,Tennessee,Haywood County,0,17672
+47077,Tennessee,Henderson County,0,27906
+47079,Tennessee,Henry County,0,32345
+47081,Tennessee,Hickman County,1,25229
+47083,Tennessee,Houston County,0,8293
+47085,Tennessee,Humphreys County,0,19074
+47087,Tennessee,Jackson County,0,11882
+47089,Tennessee,Jefferson County,2,55835
+47091,Tennessee,Johnson County,0,18073
+47093,Tennessee,Knox County,23,487401
+47095,Tennessee,Lake County,0,6691
+47097,Tennessee,Lauderdale County,0,24933
+47099,Tennessee,Lawrence County,2,44901
+47101,Tennessee,Lewis County,0,12784
+47103,Tennessee,Lincoln County,2,35617
+47105,Tennessee,Loudon County,1,56996
+47107,Tennessee,McMinn County,3,54135
+47109,Tennessee,McNairy County,0,25933
+47111,Tennessee,Macon County,1,25793
+47113,Tennessee,Madison County,6,98845
+47115,Tennessee,Marion County,1,29010
+47117,Tennessee,Marshall County,0,35276
+47119,Tennessee,Maury County,7,104855
+47121,Tennessee,Meigs County,0,13076
+47123,Tennessee,Monroe County,0,47054
+47125,Tennessee,Montgomery County,9,227957
+47127,Tennessee,Moore County,0,6611
+47129,Tennessee,Morgan County,0,21193
+47131,Tennessee,Obion County,0,30570
+47133,Tennessee,Overton County,2,22807
+47135,Tennessee,Perry County,0,8561
+47137,Tennessee,Pickett County,1,5062
+47139,Tennessee,Polk County,1,17702
+47141,Tennessee,Putnam County,5,81366
+47143,Tennessee,Rhea County,1,33299
+47145,Tennessee,Roane County,3,54403
+47147,Tennessee,Robertson County,0,74291
+47149,Tennessee,Rutherford County,22,351591
+47151,Tennessee,Scott County,1,21969
+47153,Tennessee,Sequatchie County,2,16409
+47155,Tennessee,Sevier County,7,98802
+47157,Tennessee,Shelby County,48,922195
+47159,Tennessee,Smith County,0,20196
+47161,Tennessee,Stewart County,0,13859
+47163,Tennessee,Sullivan County,8,159693
+47165,Tennessee,Sumner County,4,200553
+47167,Tennessee,Tipton County,0,61339
+47169,Tennessee,Trousdale County,0,11805
+47171,Tennessee,Unicoi County,0,17779
+47173,Tennessee,Union County,0,20141
+47175,Tennessee,Van Buren County,1,6293
+47177,Tennessee,Warren County,1,41587
+47179,Tennessee,Washington County,3,134693
+47181,Tennessee,Wayne County,1,16251
+47183,Tennessee,Weakley County,2,32959
+47185,Tennessee,White County,2,27764
+47187,Tennessee,Williamson County,17,254609
+47189,Tennessee,Wilson County,4,153587
+48001,Texas,Anderson County,1,57825
+48003,Texas,Andrews County,0,18518
+48005,Texas,Angelina County,4,86791
+48007,Texas,Aransas County,1,24449
+48009,Texas,Archer County,2,8734
+48011,Texas,Armstrong County,1,1883
+48013,Texas,Atascosa County,1,50058
+48015,Texas,Austin County,0,30712
+48017,Texas,Bailey County,0,7044
+48019,Texas,Bandera County,1,21589
+48021,Texas,Bastrop County,1,102370
+48023,Texas,Baylor County,1,3464
+48025,Texas,Bee County,4,31000
+48027,Texas,Bell County,15,379811
+48029,Texas,Bexar County,73,2037344
+48031,Texas,Blanco County,0,12008
+48033,Texas,Borden County,0,723
+48035,Texas,Bosque County,0,18546
+48037,Texas,Bowie County,3,92321
+48039,Texas,Brazoria County,8,381650
+48041,Texas,Brazos County,4,237980
+48043,Texas,Brewster County,0,9464
+48045,Texas,Briscoe County,1,1223
+48047,Texas,Brooks County,0,6987
+48049,Texas,Brown County,0,38294
+48051,Texas,Burleson County,0,18327
+48053,Texas,Burnet County,4,51064
+48055,Texas,Caldwell County,1,47184
+48057,Texas,Calhoun County,0,19921
+48059,Texas,Callahan County,1,14017
+48061,Texas,Cameron County,4,423192
+48063,Texas,Camp County,0,12652
+48065,Texas,Carson County,2,5802
+48067,Texas,Cass County,0,28582
+48069,Texas,Castro County,0,7328
+48071,Texas,Chambers County,1,49178
+48073,Texas,Cherokee County,1,51143
+48075,Texas,Childress County,0,6772
+48077,Texas,Clay County,0,10402
+48079,Texas,Cochran County,0,2520
+48081,Texas,Coke County,0,3315
+48083,Texas,Coleman County,0,7765
+48085,Texas,Collin County,66,1116601
+48087,Texas,Collingsworth County,3,2733
+48089,Texas,Colorado County,0,20736
+48091,Texas,Comal County,6,174552
+48093,Texas,Comanche County,1,13786
+48095,Texas,Concho County,0,3301
+48097,Texas,Cooke County,1,42473
+48099,Texas,Coryell County,1,83772
+48101,Texas,Cottle County,0,1302
+48103,Texas,Crane County,0,4623
+48105,Texas,Crockett County,0,2881
+48107,Texas,Crosby County,0,5072
+48109,Texas,Culberson County,0,2181
+48111,Texas,Dallam County,0,7180
+48113,Texas,Dallas County,107,2603816
+48115,Texas,Dawson County,0,12311
+48117,Texas,Deaf Smith County,0,18487
+48119,Texas,Delta County,0,5345
+48121,Texas,Denton County,42,945644
+48123,Texas,DeWitt County,0,19853
+48125,Texas,Dickens County,0,1641
+48127,Texas,Dimmit County,0,8507
+48129,Texas,Donley County,0,3276
+48131,Texas,Duval County,0,9824
+48133,Texas,Eastland County,1,17846
+48135,Texas,Ector County,1,163206
+48137,Texas,Edwards County,0,1392
+48139,Texas,Ellis County,9,203927
+48141,Texas,El Paso County,32,866275
+48143,Texas,Erath County,2,43244
+48145,Texas,Falls County,1,17063
+48147,Texas,Fannin County,1,36525
+48149,Texas,Fayette County,1,24783
+48151,Texas,Fisher County,0,3661
+48153,Texas,Floyd County,2,5294
+48155,Texas,Foard County,0,1079
+48157,Texas,Fort Bend County,11,859721
+48159,Texas,Franklin County,0,10522
+48161,Texas,Freestone County,4,19813
+48163,Texas,Frio County,0,18019
+48165,Texas,Gaines County,1,21904
+48167,Texas,Galveston County,5,354721
+48169,Texas,Garza County,0,5435
+48171,Texas,Gillespie County,1,27202
+48173,Texas,Glasscock County,0,1070
+48175,Texas,Goliad County,0,7096
+48177,Texas,Gonzales County,1,19764
+48179,Texas,Gray County,1,21131
+48181,Texas,Grayson County,7,139988
+48183,Texas,Gregg County,1,124860
+48185,Texas,Grimes County,0,30385
+48187,Texas,Guadalupe County,10,178368
+48189,Texas,Hale County,0,32247
+48191,Texas,Hall County,2,2827
+48193,Texas,Hamilton County,0,8320
+48195,Texas,Hansford County,3,5182
+48197,Texas,Hardeman County,0,3529
+48199,Texas,Hardin County,3,57126
+48201,Texas,Harris County,121,4758579
+48203,Texas,Harrison County,1,69584
+48205,Texas,Hartley County,0,5307
+48207,Texas,Haskell County,0,5390
+48209,Texas,Hays County,9,256429
+48211,Texas,Hemphill County,1,3311
+48213,Texas,Henderson County,2,83658
+48215,Texas,Hidalgo County,9,880921
+48217,Texas,Hill County,1,36664
+48219,Texas,Hockley County,0,21455
+48221,Texas,Hood County,2,64198
+48223,Texas,Hopkins County,2,37351
+48225,Texas,Houston County,1,22042
+48227,Texas,Howard County,0,33127
+48229,Texas,Hudspeth County,1,3331
+48231,Texas,Hunt County,4,104917
+48233,Texas,Hutchinson County,0,20413
+48235,Texas,Irion County,0,1432
+48237,Texas,Jack County,0,8623
+48239,Texas,Jackson County,0,15081
+48241,Texas,Jasper County,0,32807
+48243,Texas,Jeff Davis County,0,1740
+48245,Texas,Jefferson County,6,253939
+48247,Texas,Jim Hogg County,0,4797
+48249,Texas,Jim Wells County,2,38863
+48251,Texas,Johnson County,3,188820
+48253,Texas,Jones County,0,19968
+48255,Texas,Karnes County,0,14819
+48257,Texas,Kaufman County,5,160718
+48259,Texas,Kendall County,4,46971
+48261,Texas,Kenedy County,0,52
+48263,Texas,Kent County,0,727
+48265,Texas,Kerr County,2,53166
+48267,Texas,Kimble County,0,4355
+48269,Texas,King County,0,189
+48271,Texas,Kinney County,0,3140
+48273,Texas,Kleberg County,0,30629
+48275,Texas,Knox County,0,3322
+48277,Texas,Lamar County,1,50421
+48279,Texas,Lamb County,2,12919
+48281,Texas,Lampasas County,0,22267
+48283,Texas,La Salle County,0,6946
+48285,Texas,Lavaca County,0,20479
+48287,Texas,Lee County,0,17758
+48289,Texas,Leon County,0,16067
+48291,Texas,Liberty County,1,97993
+48293,Texas,Limestone County,1,22185
+48295,Texas,Lipscomb County,0,2964
+48297,Texas,Live Oak County,0,11444
+48299,Texas,Llano County,0,22011
+48301,Texas,Loving County,0,54
+48303,Texas,Lubbock County,22,314633
+48305,Texas,Lynn County,0,5667
+48307,Texas,McCulloch County,0,7565
+48309,Texas,McLennan County,11,263608
+48311,Texas,McMullen County,0,623
+48313,Texas,Madison County,0,13574
+48315,Texas,Marion County,0,9631
+48317,Texas,Martin County,2,5230
+48319,Texas,Mason County,1,3951
+48321,Texas,Matagorda County,0,36274
+48323,Texas,Maverick County,0,57770
+48325,Texas,Medina County,0,52419
+48327,Texas,Menard County,0,1964
+48329,Texas,Midland County,5,171496
+48331,Texas,Milam County,1,25268
+48333,Texas,Mills County,0,4499
+48335,Texas,Mitchell County,0,8989
+48337,Texas,Montague County,2,20599
+48339,Texas,Montgomery County,15,654722
+48341,Texas,Moore County,0,21234
+48343,Texas,Morris County,0,12014
+48345,Texas,Motley County,0,1267
+48347,Texas,Nacogdoches County,3,64897
+48349,Texas,Navarro County,0,53735
+48351,Texas,Newton County,0,12193
+48353,Texas,Nolan County,1,14565
+48355,Texas,Nueces County,7,352829
+48357,Texas,Ochiltree County,0,9852
+48359,Texas,Oldham County,0,2097
+48361,Texas,Orange County,1,84993
+48363,Texas,Palo Pinto County,2,28920
+48365,Texas,Panola County,0,22624
+48367,Texas,Parker County,3,158079
+48369,Texas,Parmer County,1,9752
+48371,Texas,Pecos County,0,14983
+48373,Texas,Polk County,0,51780
+48375,Texas,Potter County,9,116634
+48377,Texas,Presidio County,0,6043
+48379,Texas,Rains County,1,12505
+48381,Texas,Randall County,5,143791
+48383,Texas,Reagan County,0,3259
+48385,Texas,Real County,0,2821
+48387,Texas,Red River County,0,11621
+48389,Texas,Reeves County,0,13219
+48391,Texas,Refugio County,0,6693
+48393,Texas,Roberts County,0,785
+48395,Texas,Robertson County,1,16973
+48397,Texas,Rockwall County,6,116931
+48399,Texas,Runnels County,0,9880
+48401,Texas,Rusk County,0,52613
+48403,Texas,Sabine County,0,9998
+48405,Texas,San Augustine County,0,7889
+48407,Texas,San Jacinto County,0,27983
+48409,Texas,San Patricio County,1,69519
+48411,Texas,San Saba County,0,5802
+48413,Texas,Schleicher County,1,2426
+48415,Texas,Scurry County,2,16633
+48417,Texas,Shackelford County,0,3169
+48419,Texas,Shelby County,2,24108
+48421,Texas,Sherman County,0,2434
+48423,Texas,Smith County,4,238014
+48425,Texas,Somervell County,4,9510
+48427,Texas,Starr County,1,65809
+48429,Texas,Stephens County,0,9278
+48431,Texas,Sterling County,0,1389
+48433,Texas,Stonewall County,0,1244
+48435,Texas,Sutton County,0,3306
+48437,Texas,Swisher County,0,6981
+48439,Texas,Tarrant County,64,2135743
+48441,Texas,Taylor County,5,144259
+48443,Texas,Terrell County,0,851
+48445,Texas,Terry County,1,11699
+48447,Texas,Throckmorton County,1,1589
+48449,Texas,Titus County,1,31284
+48451,Texas,Tom Green County,2,119398
+48453,Texas,Travis County,35,1307625
+48455,Texas,Trinity County,0,13850
+48457,Texas,Tyler County,0,20084
+48459,Texas,Upshur County,1,41864
+48461,Texas,Upton County,0,3227
+48463,Texas,Uvalde County,0,24810
+48465,Texas,Val Verde County,0,47647
+48467,Texas,Van Zandt County,5,61323
+48469,Texas,Victoria County,0,91281
+48471,Texas,Walker County,1,78292
+48473,Texas,Waller County,18,59455
+48475,Texas,Ward County,0,11255
+48477,Texas,Washington County,0,36156
+48479,Texas,Webb County,6,267731
+48481,Texas,Wharton County,0,41651
+48483,Texas,Wheeler County,0,4902
+48485,Texas,Wichita County,5,129842
+48487,Texas,Wilbarger County,0,12712
+48489,Texas,Willacy County,0,20218
+48491,Texas,Williamson County,28,643889
+48493,Texas,Wilson County,2,51501
+48495,Texas,Winkler County,0,7540
+48497,Texas,Wise County,3,72359
+48499,Texas,Wood County,2,46094
+48501,Texas,Yoakum County,0,7589
+48503,Texas,Young County,2,17963
+48505,Texas,Zapata County,0,13855
+48507,Texas,Zavala County,0,9532
+49001,Utah,Beaver County,0,7172
+49003,Utah,Box Elder County,0,59725
+49005,Utah,Cache County,4,137031
+49007,Utah,Carbon County,1,20446
+49009,Utah,Daggett County,0,747
+49011,Utah,Davis County,4,366742
+49013,Utah,Duchesne County,0,19932
+49015,Utah,Emery County,0,9968
+49017,Utah,Garfield County,0,5170
+49019,Utah,Grand County,0,9697
+49021,Utah,Iron County,2,60201
+49023,Utah,Juab County,0,12273
+49025,Utah,Kane County,0,7996
+49027,Utah,Millard County,0,13179
+49029,Utah,Morgan County,0,12585
+49031,Utah,Piute County,0,1705
+49033,Utah,Rich County,0,2588
+49035,Utah,Salt Lake County,24,1184689
+49037,Utah,San Juan County,0,14466
+49039,Utah,Sanpete County,1,29209
+49041,Utah,Sevier County,1,21854
+49043,Utah,Summit County,0,42709
+49045,Utah,Tooele County,1,76648
+49047,Utah,Uintah County,1,36458
+49049,Utah,Utah County,21,683622
+49051,Utah,Wasatch County,0,35808
+49053,Utah,Washington County,2,189827
+49055,Utah,Wayne County,0,2557
+49057,Utah,Weber County,6,266183
+50001,Vermont,Addison County,1,37497
+50003,Vermont,Bennington County,2,37312
+50005,Vermont,Caledonia County,6,30425
+50007,Vermont,Chittenden County,26,168831
+50009,Vermont,Essex County,0,5972
+50011,Vermont,Franklin County,6,50379
+50013,Vermont,Grand Isle County,0,7393
+50015,Vermont,Lamoille County,1,26036
+50017,Vermont,Orange County,3,29594
+50019,Vermont,Orleans County,3,27492
+50021,Vermont,Rutland County,11,60484
+50023,Vermont,Washington County,2,59958
+50025,Vermont,Windham County,2,45913
+50027,Vermont,Windsor County,7,57968
+51001,Virginia,Accomack County,0,33326
+51003,Virginia,Albemarle County,0,113683
+51005,Virginia,Alleghany County,1,14962
+51007,Virginia,Amelia County,0,13342
+51009,Virginia,Amherst County,0,31385
+51011,Virginia,Appomattox County,0,16424
+51013,Virginia,Arlington County,3,235463
+51015,Virginia,Augusta County,3,77713
+51017,Virginia,Bath County,0,4123
+51019,Virginia,Bedford County,4,80254
+51021,Virginia,Bland County,0,6211
+51023,Virginia,Botetourt County,5,33875
+51025,Virginia,Brunswick County,1,15868
+51027,Virginia,Buchanan County,1,19857
+51029,Virginia,Buckingham County,0,16914
+51031,Virginia,Campbell County,0,55398
+51033,Virginia,Caroline County,1,31541
+51035,Virginia,Carroll County,0,29158
+51036,Virginia,Charles City County,0,6686
+51037,Virginia,Charlotte County,0,11475
+51041,Virginia,Chesterfield County,21,371610
+51043,Virginia,Clarke County,1,15060
+51045,Virginia,Craig County,0,4881
+51047,Virginia,Culpeper County,1,53563
+51049,Virginia,Cumberland County,0,9745
+51051,Virginia,Dickenson County,1,13920
+51053,Virginia,Dinwiddie County,0,28083
+51057,Virginia,Essex County,1,10604
+51059,Virginia,Fairfax County,46,1144474
+51061,Virginia,Fauquier County,5,73935
+51063,Virginia,Floyd County,1,15560
+51065,Virginia,Fluvanna County,0,27764
+51067,Virginia,Franklin County,4,54958
+51069,Virginia,Frederick County,4,93355
+51071,Virginia,Giles County,1,16610
+51073,Virginia,Gloucester County,0,39228
+51075,Virginia,Goochland County,0,25613
+51077,Virginia,Grayson County,0,15323
+51079,Virginia,Greene County,1,20850
+51081,Virginia,Greensville County,0,11304
+51083,Virginia,Halifax County,0,33811
+51085,Virginia,Hanover County,5,111652
+51087,Virginia,Henrico County,8,334434
+51089,Virginia,Henry County,0,50365
+51091,Virginia,Highland County,0,2265
+51093,Virginia,Isle of Wight County,2,39444
+51095,Virginia,James City County,0,80046
+51097,Virginia,King and Queen County,0,6676
+51099,Virginia,King George County,1,27468
+51101,Virginia,King William County,0,18232
+51103,Virginia,Lancaster County,0,10876
+51105,Virginia,Lee County,0,22042
+51107,Virginia,Loudoun County,32,427082
+51109,Virginia,Louisa County,4,39012
+51111,Virginia,Lunenburg County,0,11990
+51113,Virginia,Madison County,0,13931
+51115,Virginia,Mathews County,1,8517
+51117,Virginia,Mecklenburg County,0,30431
+51119,Virginia,Middlesex County,0,10774
+51121,Virginia,Montgomery County,3,99159
+51125,Virginia,Nelson County,0,14777
+51127,Virginia,New Kent County,0,24139
+51131,Virginia,Northampton County,0,12115
+51133,Virginia,Northumberland County,0,12085
+51135,Virginia,Nottoway County,0,15597
+51137,Virginia,Orange County,0,37208
+51139,Virginia,Page County,0,23750
+51141,Virginia,Patrick County,1,17606
+51143,Virginia,Pittsylvania County,0,60148
+51145,Virginia,Powhatan County,2,31074
+51147,Virginia,Prince Edward County,0,21932
+51149,Virginia,Prince George County,1,42873
+51153,Virginia,Prince William County,29,484625
+51155,Virginia,Pulaski County,2,33771
+51157,Virginia,Rappahannock County,1,7409
+51159,Virginia,Richmond County,0,9047
+51161,Virginia,Roanoke County,1,96793
+51163,Virginia,Rockbridge County,0,22578
+51165,Virginia,Rockingham County,4,84739
+51167,Virginia,Russell County,0,25635
+51169,Virginia,Scott County,1,21504
+51171,Virginia,Shenandoah County,2,44630
+51173,Virginia,Smyth County,0,29585
+51175,Virginia,Southampton County,0,17988
+51177,Virginia,Spotsylvania County,2,143876
+51179,Virginia,Stafford County,7,160520
+51181,Virginia,Surry County,0,6552
+51183,Virginia,Sussex County,0,10793
+51185,Virginia,Tazewell County,1,39933
+51187,Virginia,Warren County,2,41104
+51191,Virginia,Washington County,3,53913
+51193,Virginia,Westmoreland County,0,18683
+51195,Virginia,Wise County,3,35727
+51197,Virginia,Wythe County,2,28219
+51199,Virginia,York County,1,70590
+51510,Virginia,Alexandria city,10,156788
+51520,Virginia,Bristol city,0,17024
+51530,Virginia,Buena Vista city,0,6612
+51540,Virginia,Charlottesville city,8,45863
+51550,Virginia,Chesapeake city,8,251153
+51570,Virginia,Colonial Heights city,1,18210
+51580,Virginia,Covington city,0,5671
+51590,Virginia,Danville city,2,42239
+51595,Virginia,Emporia city,1,5633
+51600,Virginia,Fairfax city,12,24478
+51610,Virginia,Falls Church city,10,14593
+51620,Virginia,Franklin city,0,8212
+51630,Virginia,Fredericksburg city,9,28383
+51640,Virginia,Galax city,4,6698
+51650,Virginia,Hampton city,6,137334
+51660,Virginia,Harrisonburg city,5,51492
+51670,Virginia,Hopewell city,2,22944
+51678,Virginia,Lexington city,1,7420
+51680,Virginia,Lynchburg city,6,79255
+51683,Virginia,Manassas city,4,42674
+51685,Virginia,Manassas Park city,2,16923
+51690,Virginia,Martinsville city,2,13584
+51700,Virginia,Newport News city,6,184774
+51710,Virginia,Norfolk city,9,235037
+51720,Virginia,Norton city,0,3620
+51730,Virginia,Petersburg city,0,33365
+51735,Virginia,Poquoson city,1,12556
+51740,Virginia,Portsmouth city,5,97299
+51750,Virginia,Radford city,0,16505
+51760,Virginia,Richmond city,29,227595
+51770,Virginia,Roanoke city,12,98677
+51775,Virginia,Salem city,3,25477
+51790,Virginia,Staunton city,3,25765
+51800,Virginia,Suffolk city,4,96638
+51810,Virginia,Virginia Beach city,26,457066
+51820,Virginia,Waynesboro city,1,22574
+51830,Virginia,Williamsburg city,5,15564
+51840,Virginia,Winchester city,6,27981
+53001,Washington,Adams County,2,20690
+53003,Washington,Asotin County,0,22424
+53005,Washington,Benton County,9,210224
+53007,Washington,Chelan County,2,79518
+53009,Washington,Clallam County,2,77593
+53011,Washington,Clark County,15,510516
+53013,Washington,Columbia County,1,3996
+53015,Washington,Cowlitz County,1,111539
+53017,Washington,Douglas County,0,43733
+53019,Washington,Ferry County,1,7326
+53021,Washington,Franklin County,3,97676
+53023,Washington,Garfield County,0,2326
+53025,Washington,Grant County,4,100428
+53027,Washington,Grays Harbor County,2,76397
+53029,Washington,Island County,1,86747
+53031,Washington,Jefferson County,0,33313
+53033,Washington,King County,99,2262713
+53035,Washington,Kitsap County,3,276581
+53037,Washington,Kittitas County,4,44736
+53039,Washington,Klickitat County,0,23082
+53041,Washington,Lewis County,4,83925
+53043,Washington,Lincoln County,1,11271
+53045,Washington,Mason County,0,66968
+53047,Washington,Okanogan County,2,42811
+53049,Washington,Pacific County,1,23750
+53051,Washington,Pend Oreille County,0,13811
+53053,Washington,Pierce County,27,924106
+53055,Washington,San Juan County,0,18266
+53057,Washington,Skagit County,3,130407
+53059,Washington,Skamania County,0,12276
+53061,Washington,Snohomish County,34,834648
+53063,Washington,Spokane County,22,544323
+53065,Washington,Stevens County,0,47470
+53067,Washington,Thurston County,8,296640
+53069,Washington,Wahkiakum County,1,4573
+53071,Washington,Walla Walla County,2,62102
+53073,Washington,Whatcom County,12,228432
+53075,Washington,Whitman County,4,47042
+53077,Washington,Yakima County,2,256605
+54001,West Virginia,Barbour County,0,15454
+54003,West Virginia,Berkeley County,7,126165
+54005,West Virginia,Boone County,0,21312
+54007,West Virginia,Braxton County,0,12345
+54009,West Virginia,Brooke County,1,22053
+54011,West Virginia,Cabell County,13,93300
+54013,West Virginia,Calhoun County,0,6158
+54015,West Virginia,Clay County,0,7946
+54017,West Virginia,Doddridge County,1,7767
+54019,West Virginia,Fayette County,2,39987
+54021,West Virginia,Gilmer County,0,7376
+54023,West Virginia,Grant County,1,10972
+54025,West Virginia,Greenbrier County,0,32688
+54027,West Virginia,Hampshire County,1,23340
+54029,West Virginia,Hancock County,1,28658
+54031,West Virginia,Hardy County,0,14236
+54033,West Virginia,Harrison County,6,65407
+54035,West Virginia,Jackson County,1,27753
+54037,West Virginia,Jefferson County,10,58546
+54039,West Virginia,Kanawha County,9,178198
+54041,West Virginia,Lewis County,0,16808
+54043,West Virginia,Lincoln County,0,20170
+54045,West Virginia,Logan County,1,31826
+54047,West Virginia,McDowell County,0,18413
+54049,West Virginia,Marion County,3,56042
+54051,West Virginia,Marshall County,1,30129
+54053,West Virginia,Mason County,0,25214
+54055,West Virginia,Mercer County,3,59062
+54057,West Virginia,Mineral County,1,26922
+54059,West Virginia,Mingo County,0,22979
+54061,West Virginia,Monongalia County,4,106520
+54063,West Virginia,Monroe County,1,12401
+54065,West Virginia,Morgan County,0,17327
+54067,West Virginia,Nicholas County,0,24446
+54069,West Virginia,Ohio County,7,41904
+54071,West Virginia,Pendleton County,1,6111
+54073,West Virginia,Pleasants County,2,7572
+54075,West Virginia,Pocahontas County,0,7855
+54077,West Virginia,Preston County,1,34204
+54079,West Virginia,Putnam County,0,57250
+54081,West Virginia,Raleigh County,3,73666
+54083,West Virginia,Randolph County,2,27782
+54085,West Virginia,Ritchie County,1,8372
+54087,West Virginia,Roane County,1,13921
+54089,West Virginia,Summers County,0,11833
+54091,West Virginia,Taylor County,0,16543
+54093,West Virginia,Tucker County,2,6698
+54095,West Virginia,Tyler County,0,8181
+54097,West Virginia,Upshur County,1,23758
+54099,West Virginia,Wayne County,2,38498
+54101,West Virginia,Webster County,1,8253
+54103,West Virginia,Wetzel County,1,14233
+54105,West Virginia,Wirt County,0,5131
+54107,West Virginia,Wood County,4,83829
+54109,West Virginia,Wyoming County,1,20948
+55001,Wisconsin,Adams County,0,20928
+55003,Wisconsin,Ashland County,0,16050
+55005,Wisconsin,Barron County,4,46741
+55007,Wisconsin,Bayfield County,2,16410
+55009,Wisconsin,Brown County,32,269425
+55011,Wisconsin,Buffalo County,1,13341
+55013,Wisconsin,Burnett County,3,16741
+55015,Wisconsin,Calumet County,6,52626
+55017,Wisconsin,Chippewa County,1,66558
+55019,Wisconsin,Clark County,4,34736
+55021,Wisconsin,Columbia County,1,58322
+55023,Wisconsin,Crawford County,3,16064
+55025,Wisconsin,Dane County,49,564777
+55027,Wisconsin,Dodge County,10,88818
+55029,Wisconsin,Door County,1,30279
+55031,Wisconsin,Douglas County,5,44197
+55033,Wisconsin,Dunn County,7,45349
+55035,Wisconsin,Eau Claire County,9,106328
+55037,Wisconsin,Florence County,0,4617
+55039,Wisconsin,Fond du Lac County,11,104053
+55041,Wisconsin,Forest County,0,9261
+55043,Wisconsin,Grant County,7,51678
+55045,Wisconsin,Green County,2,37036
+55047,Wisconsin,Green Lake County,0,19165
+55049,Wisconsin,Iowa County,4,23832
+55051,Wisconsin,Iron County,1,6164
+55053,Wisconsin,Jackson County,1,20971
+55055,Wisconsin,Jefferson County,14,85867
+55057,Wisconsin,Juneau County,2,26695
+55059,Wisconsin,Kenosha County,12,168413
+55061,Wisconsin,Kewaunee County,2,20621
+55063,Wisconsin,La Crosse County,12,120262
+55065,Wisconsin,Lafayette County,0,16788
+55067,Wisconsin,Langlade County,1,19473
+55069,Wisconsin,Lincoln County,1,28403
+55071,Wisconsin,Manitowoc County,1,81314
+55073,Wisconsin,Marathon County,6,138067
+55075,Wisconsin,Marinette County,1,41907
+55077,Wisconsin,Marquette County,1,15706
+55078,Wisconsin,Menominee County,0,4256
+55079,Wisconsin,Milwaukee County,55,927656
+55081,Wisconsin,Monroe County,2,46169
+55083,Wisconsin,Oconto County,3,39329
+55085,Wisconsin,Oneida County,2,38007
+55087,Wisconsin,Outagamie County,35,191537
+55089,Wisconsin,Ozaukee County,17,92345
+55091,Wisconsin,Pepin County,1,7372
+55093,Wisconsin,Pierce County,6,42351
+55095,Wisconsin,Polk County,5,45327
+55097,Wisconsin,Portage County,3,70375
+55099,Wisconsin,Price County,1,14077
+55101,Wisconsin,Racine County,10,196888
+55103,Wisconsin,Richland County,0,17229
+55105,Wisconsin,Rock County,10,163944
+55107,Wisconsin,Rusk County,2,14146
+55109,Wisconsin,St. Croix County,9,94819
+55111,Wisconsin,Sauk County,5,65759
+55113,Wisconsin,Sawyer County,0,18243
+55115,Wisconsin,Shawano County,0,40927
+55117,Wisconsin,Sheboygan County,10,117783
+55119,Wisconsin,Taylor County,0,19972
+55121,Wisconsin,Trempealeau County,3,30786
+55123,Wisconsin,Vernon County,0,30915
+55125,Wisconsin,Vilas County,0,23410
+55127,Wisconsin,Walworth County,9,105447
+55129,Wisconsin,Washburn County,0,16749
+55131,Wisconsin,Washington County,15,137320
+55133,Wisconsin,Waukesha County,41,409040
+55135,Wisconsin,Waupaca County,3,51714
+55137,Wisconsin,Waushara County,4,24752
+55139,Wisconsin,Winnebago County,13,171357
+55141,Wisconsin,Wood County,5,74039
+56001,Wyoming,Albany County,2,37713
+56003,Wyoming,Big Horn County,0,11737
+56005,Wyoming,Campbell County,2,47018
+56007,Wyoming,Carbon County,0,14549
+56009,Wyoming,Converse County,1,13759
+56011,Wyoming,Crook County,0,7339
+56013,Wyoming,Fremont County,1,39472
+56015,Wyoming,Goshen County,2,12587
+56017,Wyoming,Hot Springs County,0,4618
+56019,Wyoming,Johnson County,1,8602
+56021,Wyoming,Laramie County,4,100661
+56023,Wyoming,Lincoln County,0,20158
+56025,Wyoming,Natrona County,3,79735
+56027,Wyoming,Niobrara County,0,2415
+56029,Wyoming,Park County,1,30109
+56031,Wyoming,Platte County,0,8606
+56033,Wyoming,Sheridan County,2,31585
+56035,Wyoming,Sublette County,1,8806
+56037,Wyoming,Sweetwater County,2,41786
+56039,Wyoming,Teton County,1,23358
+56041,Wyoming,Uinta County,2,20605
+56043,Wyoming,Washakie County,0,7708
+56045,Wyoming,Weston County,1,6835

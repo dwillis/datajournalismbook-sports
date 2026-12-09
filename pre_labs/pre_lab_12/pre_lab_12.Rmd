@@ -1,0 +1,223 @@
+---
+title: "pre_lab_12.Rmd"
+author: "Derek Willis"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Scraping data with Rvest
+
+Sometimes, organizations put data online on a page or in a searchable database. And when you ask them for a copy of the data underneath the website, they say no.
+
+Why? Because they have a website. That's it. That's their reason. They say they don't have to give you the data because they've already given you the data, never mind that they haven't given it to you in a form you can actually load into R with ease.
+
+Lucky for us, there's a way for us to write code to get data even when an organization hasn't made it easy: webscraping.
+
+One of the most powerful tools you can learn as a data journalist is how to scrape data from the web. Scraping is the process of programming a computer to act like a human that opens a web browser, goes to a website, ingests the HTML from that website into R and turns it into data.
+
+The degree of difficulty here goes from "Easy" to "So Hard You Want To Throw Your Laptop Out A Window." And the curve between the two can be steep. You can learn how to scrape "Easy" in a day. The hard ones take a little more time, but it's often well worth the effort because it lets you get stories you couldn't get without it.
+
+In this chapter, we'll work through a real-world example that's a step above the simplest case: scraping the University of Maryland women's basketball news archive one row at a time, and then visiting each story to collect its full text.
+
+We're going to use a library called `rvest`, which you can install it the same way we've done all installs: go to the console and `install.packages("rvest")`. We'll also use `httr`, which handles the actual HTTP request. Install it with `install.packages("httr")`.
+
+Like so many R package names, rvest is a bad pun. You're supposed to read it to sound like "harvest", as in "harvesting" information from a website the same way you'd harvest crops in a field. Ha-ha.
+
+### Task 1: Load libraries and settings
+
+**Task** Run the following code in the gray-colored codeblock below to load the libraries we'll use
+
+```{r}
+#| output: false
+library(tidyverse)
+library(rvest)
+library(httr)
+library(lubridate)
+```
+
+For this example, we're going to scrape the news archive that Maryland's athletic department publishes for its women's basketball team: every game preview, game recap, award and announcement, newest first.
+
+```{r, echo=FALSE}
+knitr::include_graphics(rep("images/rvest1.png"))
+```
+
+In the chapter, we grabbed this page's table with `html_table()`, which gave us the date and the headline. But `html_table()` only keeps the text you can see. It throws away the link to each story -- and the link is what we need if we want to go get the stories themselves. So this time we'll take the table apart ourselves.
+
+The URL is: <https://umterps.com/sports/womens-basketball/archives>
+
+### Task 2: Fetch the HTML with GET
+
+Unlike the simplest scraping case — where you can pass a URL directly to `read_html()` — it's often better to fetch the page yourself first. Using `httr::GET()` lets you check whether the request worked before you try to parse anything, and lets you identify yourself to the website with a user agent, which is good manners when you're scraping.
+
+**Task** Run the following code in the gray-colored codeblock below to fetch the HTML
+
+```{r}
+r <- GET("https://umterps.com/sports/womens-basketball/archives",
+         user_agent("UMD journalism class scraper"))
+
+# display the response status
+r
+```
+
+A status code of 200 means success. If you see 403 or 404, the site either refused the request or the page has moved -- something you'd want to know before going any further.
+
+### Task 3: Parse the raw HTML
+
+Now we take the raw response body and turn it into an HTML document that rvest can navigate.
+
+**Task** Run the following code in the gray-colored codeblock below to parse the HTML
+
+```{r}
+html <- read_html(content(r, "text"))
+
+# display the structure
+html
+```
+
+`content(r, "text")` extracts the response body as a character string, and `read_html()` parses it into an HTML tree that rvest understands.
+
+### Task 4: Find the table body
+
+Real websites wrap their content in many layers of tags. If you right-click on a headline and choose "Inspect", you'll see that the stories live inside a `<table>`, and that the rows of the table are inside a `<tbody>` tag. We can target that directly using a CSS selector:
+
+```{r, echo=FALSE}
+knitr::include_graphics(rep("images/rvest2.png"))
+```
+
+**Task** Run the following code in the gray-colored codeblock below to isolate the table body
+
+```{r}
+table_body <- html |> html_element("table tbody")
+
+# display the result
+table_body
+```
+
+`html_element()` returns the *first* matching element. The `table tbody` selector is CSS for "a `<tbody>` that is inside a `<table>`". Now we're working only with the part of the page that contains stories — everything else is ignored.
+
+### Task 5: Get the child nodes
+
+Inside the table body, each child should be a `<tr>` row with three cells: the date, the headline and the sport. To process them in order, we grab all direct children:
+
+**Task** Run the following code in the gray-colored codeblock below to get the child nodes. How many are there, and what kind of tags are they?
+
+```{r}
+nodes <- table_body |> html_children()
+
+# how many nodes are there?
+length(nodes)
+
+# what kind of tags are they?
+table(html_name(nodes))
+```
+
+`html_children()` returns the immediate children of an element, and `html_name()` tells us what kind of tag each one is.
+
+### Task 6: Walk through the nodes to extract stories
+
+Now comes the core logic. We loop through each node, check its tag name, and pull the date, the headline and the link out of each row.
+
+**Task** Run the following code in the gray-colored codeblock below to extract the stories
+
+```{r}
+stories <- list()
+
+# loop over each node
+for (node in nodes) {
+  tag <- html_name(node)
+
+  # skip anything that isn't a table row
+  if (tag != "tr") next
+
+  cells <- node |> html_elements("td")
+
+  # skip rows that don't have a date, a headline and a sport
+  if (length(cells) < 3) next
+
+  link <- cells[[2]] |> html_element("a")
+
+  stories <- append(stories, list(data.frame(
+    date = mdy(html_text2(cells[[1]])),
+    title = html_text2(link),
+    link = html_attr(link, "href"),
+    stringsAsFactors = FALSE
+  )))
+}
+```
+
+A few things to notice here:
+
+- `html_name()` returns the tag name of a node as a string (`"tr"`, `"td"`, etc.), and `next` skips to the next node in the loop
+- Each row has three `<td>` cells; `cells[[1]]` is the date and `cells[[2]]` holds the headline
+- The headline is inside an `<a>` tag; `html_text2()` extracts its text and `html_attr(link, "href")` extracts the link it points to
+- The date cell looks like "December 07, 2026" on the page, so lubridate's `mdy()` turns it into an actual date
+- We build up a list of single-row data frames, one per story
+
+### Task 7: Combine into a dataframe
+
+**Task** Run the following code in the gray-colored codeblock below to bind the list into a single dataframe. The links are *relative* -- they start with "/news/" instead of "https://umterps.com" -- so we add the start of the address back. Then we keep only the stories that are about women's basketball. How many stories did you get, and how many of them were not about women's basketball?
+
+```{r}
+df <- bind_rows(stories) |>
+  mutate(url = paste0("https://umterps.com", link))
+
+# how many stories did we get?
+cat(sprintf("Extracted %d stories\n", nrow(df)))
+
+wbb <- df |>
+  filter(str_detect(link, "womens-basketball"))
+
+# how many are about women's basketball?
+cat(sprintf("%d are about women's basketball\n", nrow(wbb)))
+
+# show the first few rows
+head(wbb)
+```
+
+`bind_rows()` stacks a list of dataframes into one. Each row represents a single story with its date, title and link.
+
+### Task 8: Collect each story's text, save the data and explore it
+
+We have a list of links. Now we can visit each one and collect the text of the story -- the "moderately harder" kind of scraping, where the same code runs on dozens of pages. If you inspect a story page, you'll see the text lives inside a `<div>` with the class `story-page__content__body`.
+
+Two rules for this kind of scraping: pause between requests with `Sys.sleep()` so you don't hammer the site, and wrap each request in `tryCatch()` so one broken page doesn't stop the whole loop.
+
+**Task** Run the following code in the gray-colored codeblock below to collect the text of each story, save the data as a CSV and do some basic exploration. It will take a minute or so, because it pauses for a second between stories.
+
+```{r}
+get_story_text <- function(url) {
+  Sys.sleep(1)
+  tryCatch(
+    read_html(url) |>
+      html_element(".story-page__content__body") |>
+      html_text2(),
+    error = function(e) NA_character_
+  )
+}
+
+wbb <- wbb |>
+  mutate(text = map_chr(url, get_story_text))
+
+write_csv(wbb, "wbb_releases.csv")
+
+# what kinds of stories are there? the link usually says
+wbb |>
+  mutate(type = case_when(
+    str_detect(link, "recap") ~ "game recap",
+    str_detect(title, regex("host|travels|welcomes|set for|to face|returns home", ignore_case = TRUE)) ~ "game preview",
+    str_detect(title, regex("named|award|watch list|honor", ignore_case = TRUE)) ~ "honors",
+    TRUE ~ "other")) |>
+  count(type, sort = TRUE)
+
+# how long is a typical story?
+wbb |>
+  summarise(stories = n(), median_words = median(str_count(text, "\\S+"), na.rm = TRUE))
+```
+
+Now you have a clean, structured dataset from a page that offered no download button -- and the full text of every story, which you could analyze with the tidytext skills from the last chapter. From here you could track how often each player is mentioned, compare the language of wins and losses, or search for stories about injuries or the transfer portal.
+
+What patterns do you notice in this data? What stories might it suggest? **Answer**

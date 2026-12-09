@@ -1,0 +1,278 @@
+---
+title: "Geocoding and Mapping Prince George's County Schools"
+author: "Derek Willis"
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Introduction
+
+In this notebook we'll take a CSV of every public and private school in Prince George's County, Maryland, use free geocoding services to convert their street addresses into latitude/longitude coordinates, and then plot them on a map with `ggplot2`. Along the way we'll answer a sports question: which of the county's high schools sent players to college women's basketball teams in 2025-26, and where are they?
+
+We'll use **`tidygeocoder`**, which can talk to many geocoding services with the same function. We'll start with the **U.S. Census Bureau's geocoder**, which is free, needs no API key and can handle a whole batch of addresses at once. For addresses the Census geocoder can't find, we'll try OpenStreetMap's **Nominatim** service, which is also free but asks users to send no more than 1 request per second — `tidygeocoder` handles that rate-limiting automatically.
+
+## Load libraries
+
+If you haven't installed these packages, uncomment the install lines and run them once.
+
+```{r}
+# install.packages(c("tidyverse", "tidygeocoder", "sf", "ggrepel"))
+# remotes::install_github("NewsAppsUMD/mdmaps")
+
+library(tidyverse)
+library(tidygeocoder)   # free geocoding via the Census Bureau and Nominatim/OSM
+library(sf)             # simple features for the basemap
+library(mdmaps)         # Maryland county boundaries and other geographies
+library(ggrepel)        # non-overlapping labels
+
+options(scipen = 999)
+```
+
+## Load the data
+
+```{r}
+schools <- read_csv("data/pg_schools.csv")
+
+glimpse(schools)
+```
+
+The data comes from the National Center for Education Statistics, which keeps a directory of public and private schools. Each row is a school, with its `sector` (public or private), a `level` we derived from the school's name, its street address and NCES's `locale` category. The `wbb_players` column is the number of players on 2025-26 college women's basketball rosters who listed that school as their high school, from the Sports Roster Data project.
+
+The address is split across four columns, and it isn't consistent: the private school names and addresses are in all capital letters, the public ones aren't, and some cities are abbreviated ("FT WASHINGTON"). We'll need to put the address together before sending it to a geocoder.
+
+## Build and clean the addresses
+
+A geocoder works best with a complete address on a single line. We'll do a few things:
+
+1. Expand the abbreviation "FT" to "FORT" in city names, so a geocoder doesn't have to guess.
+2. Combine street, city, state and ZIP into one column, separated by commas.
+3. Collapse any repeated whitespace.
+
+```{r}
+schools_clean <- schools |>
+  mutate(
+    city = str_replace(city, regex("^FT\\.? ", ignore_case = TRUE), "FORT "),
+    address = str_c(street, ", ", city, ", ", state, " ", zip) |>
+      str_squish()
+  )
+
+# Spot check
+schools_clean |>
+  select(school, street, city, address) |>
+  slice_head(n = 5)
+```
+
+## Geocode
+
+`tidygeocoder::geocode()` takes a data frame, a column with addresses, and a `method`. We'll start with `"census"`. The Census geocoder takes the whole batch at once, so 257 addresses should take less than a minute.
+
+Because geocoding depends on a remote service, we cache the result to a local CSV. On subsequent runs the chunk just reads the cache.
+
+```{r geocode, cache=TRUE}
+cache_file <- "pg_schools_geocoded.csv"
+
+if (file.exists(cache_file)) {
+  schools_geo <- read_csv(cache_file)
+} else {
+  schools_geo <- schools_clean |>
+    geocode(
+      address = address,
+      method  = "census",
+      lat     = "latitude",
+      long    = "longitude"
+    )
+  write_csv(schools_geo, cache_file)
+}
+```
+
+## Check geocoding quality
+
+Not every address will return a hit. Let's see how many we got and look at any failures.
+
+```{r}
+# How many succeeded?
+schools_geo |>
+  summarise(
+    total      = n(),
+    geocoded   = sum(!is.na(latitude)),
+    failed     = sum(is.na(latitude)),
+    pct_geocoded = round(100 * geocoded / total, 1)
+  )
+
+# Which ones failed?
+schools_geo |>
+  filter(is.na(latitude)) |>
+  select(school, address, wbb_players)
+```
+
+Look at the failures: at least two of them are high schools that matter to our story. A different geocoder may know about addresses the Census Bureau doesn't. Let's send just the failures to OpenStreetMap's Nominatim service, which takes one address per second, and then put the two sets of results back together:
+
+```{r osm_retry, cache=TRUE}
+retry_file <- "pg_schools_geocoded_osm.csv"
+
+if (file.exists(retry_file)) {
+  retried <- read_csv(retry_file)
+} else {
+  retried <- schools_geo |>
+    filter(is.na(latitude)) |>
+    select(-latitude, -longitude) |>
+    geocode(
+      address = address,
+      method  = "osm",
+      lat     = "latitude",
+      long    = "longitude"
+    )
+  write_csv(retried, retry_file)
+}
+
+schools_geo <- schools_geo |>
+  filter(!is.na(latitude)) |>
+  bind_rows(retried)
+
+schools_geo |>
+  filter(is.na(latitude)) |>
+  select(school, address)
+```
+
+We should also sanity-check that the coordinates we *did* get actually fall in or near Prince George's County. The county sits roughly between latitude 38.5–39.15 and longitude -77.1 to -76.6. Anything way outside that bounding box is almost certainly a mis-geocode (a hit on a similarly-named street in another state).
+
+```{r}
+schools_geo <- schools_geo |>
+  mutate(
+    in_pg_bbox = latitude  >= 38.5 & latitude  <= 39.15 &
+                 longitude >= -77.1 & longitude <= -76.6
+  )
+
+schools_geo |>
+  filter(!is.na(latitude), !in_pg_bbox) |>
+  select(school, address, latitude, longitude)
+```
+
+For the map we'll keep only the rows that geocoded successfully and fall inside the bounding box. In a real reporting workflow you'd go back and manually fix the addresses that failed or landed in the wrong place — for the lab we'll flag them and move on.
+
+```{r}
+schools_map <- schools_geo |>
+  filter(!is.na(latitude), in_pg_bbox)
+
+nrow(schools_map)
+```
+
+## Get a basemap of Prince George's County
+
+We'll use the `md_counties_sf` dataset from the `mdmaps` package, which ships pre-built Maryland county boundaries. The package stores geometries in EPSG:26985 (NAD83 / Maryland), so we transform to WGS84 (EPSG:4326) to match our geocoded lat/lon coordinates.
+
+```{r}
+pg_county <- md_counties_sf |>
+  filter(short_county_name == "Prince George's") |>
+  st_transform(4326)
+```
+
+## Plot the schools
+
+A clean first map: the county outline, with one point per school.
+
+```{r fig.width=9, fig.height=9}
+ggplot() +
+  geom_sf(data = pg_county, fill = "grey95", color = "grey40") +
+  geom_point(
+    data = schools_map,
+    aes(x = longitude, y = latitude),
+    color = "#cc3333",
+    alpha = 0.7,
+    size  = 2
+  ) +
+  labs(
+    title    = "Schools in Prince George's County, Maryland",
+    subtitle = paste0(nrow(schools_map), " schools geocoded"),
+    caption  = "Source: National Center for Education Statistics; basemap from mdmaps",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    axis.text  = element_blank()
+  )
+```
+
+## Where do the county's college players come from?
+
+Now the sports question. Let's keep only the high schools -- plus any other school that produced a 2025-26 college player, since a few schools that teach high school grades don't have "High" in their names -- color them by sector and size them by the number of players. We'll label the schools with at least two players.
+
+```{r fig.width=10, fig.height=9}
+hs_map <- schools_map |>
+  filter(level == "High" | wbb_players > 0)
+
+ggplot() +
+  geom_sf(data = pg_county, fill = "grey95", color = "grey40") +
+  geom_point(
+    data = hs_map,
+    aes(x = longitude, y = latitude, color = sector, size = wbb_players),
+    alpha = 0.8
+  ) +
+  geom_text_repel(
+    data = hs_map |> filter(wbb_players >= 2),
+    aes(x = longitude, y = latitude, label = str_to_title(school)),
+    size = 3
+  ) +
+  scale_color_brewer(palette = "Set1", name = "Sector") +
+  scale_size_continuous(range = c(1.5, 8), name = "2025-26 college players") +
+  labs(
+    title    = "Prince George's County high schools and the college players they produced",
+    subtitle = "Players on 2025-26 college women's basketball rosters, by high school",
+    caption  = "Source: NCES; Sports Roster Data project; basemap from mdmaps",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    axis.text  = element_blank(),
+    legend.position = "right"
+  )
+```
+
+## Where are the clusters?
+
+A simple density plot can highlight which parts of the county have the most schools.
+
+```{r fig.width=9, fig.height=9}
+ggplot() +
+  geom_sf(data = pg_county, fill = "grey95", color = "grey40") +
+  stat_density_2d(
+    data = schools_map,
+    aes(x = longitude, y = latitude, fill = after_stat(level)),
+    geom  = "polygon",
+    alpha = 0.4
+  ) +
+  geom_point(data = schools_map,
+             aes(x = longitude, y = latitude),
+             size = 0.8, color = "grey20") +
+  scale_fill_viridis_c(name = "Density") +
+  labs(
+    title = "Where schools cluster in Prince George's County",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal() +
+  theme(panel.grid = element_blank(), axis.text = element_blank())
+```
+
+## Wrap-up: questions to take to reporting
+
+A few things worth following up on once the data is mapped:
+
+- Which addresses failed to geocode with the Census geocoder, and why? Did OpenStreetMap fix them all? Look up one that still failed: is the address wrong, or is something else going on (a suite number, a military base)?
+- Private schools make up only a handful of the county's high schools. How many of the county's 2025-26 college players came from them, and how many from public schools? What might explain the difference?
+- Do the schools that produce college players cluster in one part of the county? How does that pattern compare to where the county's schools cluster overall?
+- Remember that this data only counts players whose high school we could match to an NCES school. What kinds of players or schools might be missing, and how would you find them?
+
+ANSWER HERE
+
+## A note on the geocoders
+
+The Census Bureau's geocoder and OpenStreetMap's Nominatim are free and good enough for reporting work at this scale, but they have limits:
+
+- **Coverage:** The Census geocoder only knows U.S. addresses in its own address ranges, so new construction, suite numbers and military bases can trip it up. OSM data quality varies, but U.S. street addresses are generally well-covered.
+- **Rate limit:** Nominatim allows 1 request/second. Don't try to push it.
+- **Terms of use:** For larger jobs (thousands of addresses, repeated production runs), set up a self-hosted Nominatim instance or use a paid service like Google or Mapbox. The `tidygeocoder` package supports many of those backends with the same `geocode()` interface — you just change the `method` argument.

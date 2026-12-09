@@ -1,0 +1,78 @@
+---
+title: "lab_04"
+author: "Derek Willis"
+date: "2026-12-07"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## About this lab
+
+To complete this lab, you need to: \* run existing code as directed (look for **Task**). \* modify existing code as directed (look for **Task**). \* write code in empty codeblocks provided to answer questions included (look for **Q**). \* write out the answer in the form of a complete sentence in the space given (look for **A**).
+
+When you are finished, commit changes and push to your personal GitHub repo, then submit the URL to this document on ELMS.
+
+## Load libraries and establish settings
+
+You'll need to load two packages for this: the tidyverse and janitor.
+
+**Task** load these two packages.
+
+```{r}
+# Turn off scientific notation
+options(scipen=999)
+```
+
+For this lab, we want to investigate where Maryland's sports money goes. Most of it flows through the Maryland Stadium Authority, which owns and runs the stadiums at Camden Yards and pays for everything from construction and electricity to the bonds that financed the buildings. Other state agencies also pay teams, racetracks and athletic associations. We could ask which companies have received the most money, and which agencies are doing the paying. We have the data, but it's messy - names of vendors are spelled differently and capitalized differently - and we need to clean it up. We'll use a combination of RStudio and OpenRefine to do that.
+
+The basic process here is to start in RStudio, export data so that we can use OpenRefine to clean it up, and then bring it back into RStudio to finish our analysis.
+
+## Load Data
+
+You'll need to load one data set, a CSV file of Maryland state payments related to sports, located in the data folder called "md_sports_payments.csv". It contains every payment by the Maryland Stadium Authority since fiscal year 2008, plus payments by any agency to vendors such as teams, racetracks and athletic associations.
+
+**Task** Create a codeblock below, then read the data in and assign it to an appropriate variable name. You'll want to clean up the column names.
+
+```{r}
+```
+
+## Answer questions
+
+**Q1.** You've been assigned to investigate state payments for sports. There's a vendor_name column in the data, but it has variations in how many of the vendors are listed: "M & T BANK" and "M&T BANK", for example. You'll need to complete the following steps:
+
+1. Write code to see the leading recipients by total amount to get a sense of which vendors you'll want to focus your cleaning efforts on. Keep that handy.
+2. Using OpenRefine, create a project using the original CSV file, create a copy of the `Vendor Name` column called `vendor_clean` and then standardize it, focusing on the vendors that receive the most money. Pay particular attention to variations of the top recipients (banks, the Maryland Jockey Club, Aramark, the Ravens and Orioles), but also clean up other common vendors you notice. Be careful: not every vendor with "RAVENS" in its name is the football team, and Aramark's sports concessions and its uniform service may or may not belong together. Decide, and be ready to explain your choice.
+3. When you are done standardizing `vendor_clean`, export it as a new CSV file to your data folder, *giving it a different name* and read it back into RStudio as a new dataframe.
+4. Using that `vendor_clean` column in your new dataframe, calculate the total amount of payments to the leading recipients. Compare it to the totals you generated in step 1 and describe the differences.
+
+**A1.**
+
+```{r}
+```
+
+**Q2.** Let's examine the top recipients of state sports payments. Using your cleaned dataframe from Q1, for the top 10 vendors, look up what each one does. Are they teams? Construction companies? Banks or bond trustees? Utilities? Write some sentences describing what you found about the top recipients, and what that tells you about what it costs the state to own stadiums.
+
+**A2.**
+
+
+
+**Q3.** Which state agencies have made the most payments? Calculate the total amount paid by each agency (using `agency_name`) and show the top 10 agencies. Then do it again, leaving out any agency with "STADIUM" in its name. What do you notice about the agencies making the remaining payments, and why might they be paying sports-related vendors? Look closely at the agency names, too: what could you do to improve the accuracy of these results?
+
+**A3.** 
+
+```{r}
+```
+
+**Q4.** Let's look at the data over time. Using your cleaned dataframe, calculate the total amount paid by fiscal year. Which years saw the highest total payments? Create a sentence or two describing the trend you observe, and be careful about the most recent year: is it complete? Then, pick one of the top vendors from Q2 and calculate its yearly payments. How does this vendor's pattern compare to the overall trend?
+
+**A4.**
+
+```{r}
+```
+
+**Q5** Your editor asks you to summarize your findings about Maryland's sports-related payments. Based on your analysis, what patterns have you found? What questions does this data raise that you'd want to investigate further through reporting? What's the best story idea you've found here?
+
+**A5**

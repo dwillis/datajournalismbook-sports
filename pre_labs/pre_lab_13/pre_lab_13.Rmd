@@ -1,0 +1,252 @@
+---
+title: "Pre-Lab 13: Using LLMs with Sports Data"
+author: "Derek Willis"
+date: "2026-12-08"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Introduction
+
+Large language models (LLMs) like Claude are not just chatbots — they are tools journalists can use to extract, classify and summarize information from documents that are too messy or unstructured for ordinary data processing. In this pre-lab you will learn how to call LLMs directly from R using the `ellmer` package, which provides a clean interface to Anthropic's Claude and other providers.
+
+We will work through three uses that are directly relevant to sports data journalism:
+
+1. **Basic chat** — asking an LLM a question and getting a plain-text response
+2. **Structured extraction from text** — pulling player statistics out of a game recap into a tidy dataframe
+3. **Structured extraction from a PDF** — sending a PDF directly to an LLM and extracting a table, then comparing the result to what Tabula gave us
+
+Along the way you will practice a critical skill: verifying LLM output against its source. LLMs can extract the wrong number from a table with complete confidence. A journalist's job is to check.
+
+## Setup
+
+First, install `ellmer` if you have not already. Run this in your console, not in a code chunk:
+
+```
+install.packages("ellmer")
+```
+
+```{r}
+library(ellmer)
+library(tidyverse)
+library(janitor)
+```
+
+### API Key
+
+To call Claude, you need an Anthropic API key. Store it as an environment variable so it never appears in your code or gets accidentally committed to GitHub. Run this line **in your console** and then restart R:
+
+```
+Sys.setenv(ANTHROPIC_API_KEY = "your-key-here")
+```
+
+Once set, `ellmer` will find it automatically whenever you call `chat_anthropic()`. You can verify it is available with:
+
+```{r}
+# Should print TRUE if your key is set — never print the key itself
+nchar(Sys.getenv("ANTHROPIC_API_KEY")) > 0
+```
+
+## Part 1: Basic Chat
+
+The central object in `ellmer` is a **Chat**. You create one with a provider function like `chat_anthropic()`, optionally giving it a system prompt that shapes how it behaves. Then you call `$chat()` to send a message and get a response.
+
+```{r}
+chat <- chat_anthropic(
+  system_prompt = "You are a helpful assistant with expertise in women's college basketball and sports statistics."
+)
+```
+
+Let's ask it something relevant to what we've been studying:
+
+```{r}
+chat$chat("What is effective field goal percentage, how is it different from regular field goal percentage, and why would a reporter covering women's college basketball use it?")
+```
+
+Notice that the response streamed to your console as it arrived. You can also capture it silently as a string by setting `echo = "none"`:
+
+```{r}
+chat2 <- chat_anthropic(echo = "none")
+response <- chat2$chat("In one sentence, name the three programs with the most NCAA Division I women's basketball championships, with the number for each.")
+cat(response)
+```
+
+Check that answer against the NCAA's own list of champions. Is it right? Does it handle ties correctly? A confident answer to a factual question is exactly the kind of thing you have to verify.
+
+**ANSWER HERE**
+
+Each `Chat` object holds its full conversation history. That means you can ask follow-up questions and the model remembers what was said. But it also means each turn adds to your token usage. For data extraction tasks - where you just want a structured result, not a dialogue - it is better to create a fresh chat for each task.
+
+Let's see the token cost of our first conversation so far:
+
+```{r}
+chat$get_cost()
+```
+
+## Part 2: Structured Extraction from Text
+
+`$chat()` returns free text, which is hard to work with programmatically. The `$chat_structured()` method is different: you define the exact structure you want using `type_object()`, `type_array()`, `type_string()`, and friends, and the model returns JSON that `ellmer` automatically converts into R objects.
+
+We will work with the Maryland women's basketball press releases you scraped in pre_lab_12, which are in this folder's data directory. Let's load them and pull out the recap of Maryland's win at Towson.
+
+```{r}
+releases <- read_csv("data/wbb_releases.csv")
+
+towson_recap <- releases |>
+  filter(str_detect(title, "Towson"), str_detect(link, "recap")) |>
+  pull(text)
+
+# How long is the recap?
+str_count(towson_recap, "\\S+")
+```
+
+Read the recap yourself first:
+
+```{r}
+cat(towson_recap)
+```
+
+Now let's extract every Maryland player whose statistics are mentioned in the recap as a structured dataframe.
+
+```{r}
+chat3 <- chat_anthropic()
+
+player_stats <- chat3$chat_structured(
+  towson_recap,
+  type = type_array(
+    type_object(
+      .description = "One Maryland player whose statistics are mentioned in the game recap.",
+      player   = type_string("The player's full name"),
+      points   = type_integer("Points scored in this game, if mentioned"),
+      rebounds = type_integer("Rebounds in this game, if mentioned", required = FALSE),
+      assists  = type_integer("Assists in this game, if mentioned", required = FALSE),
+      career_or_season_high = type_boolean("TRUE if the recap says the points total was a career high or season high")
+    )
+  )
+)
+
+player_stats
+```
+
+`ellmer` automatically converted the array of objects into a dataframe.
+
+### Verify the extraction
+
+This is the most important step. Go back to the recap text above. Does every row in `player_stats` match what is actually written there? Check: Are any players missing? Are any numbers wrong? Did the model attach a statistic to the wrong player? Notice also that our scraper squashed some words together ("season-high14 points") — did that trip up the model? Finally, add up the points: how does the total compare to Maryland's final score of 75, and what does that tell you about what a press release leaves out?
+
+**ANSWER HERE**
+
+## Part 3: Structured Extraction from a PDF
+
+One of the most powerful uses of LLMs in journalism is extracting tables from PDFs — record books, annual reports, government documents — that are not available as clean CSVs. Claude can read PDF content directly when you use `content_pdf_file()` for a PDF on your computer (or `content_pdf_url()` for one on the web).
+
+In pre_lab_05 you used Tabula to extract the MPSSAA's honor roll of girls basketball state champions, the PDF with four tables side by side, one for each classification. It took a lot of cleaning in R to get it into shape. Let's see whether an LLM can do it in one step. The PDF is in this folder. We'll extract the Class 4A champions: the year, the champion, the score of the title game and the coach.
+
+```{r}
+chat4 <- chat_anthropic()
+
+pdf_file <- "mpssaa_girls_basketball_champions_1996_2025.pdf"
+
+champions_4a <- chat4$chat_structured(
+  content_pdf_file(pdf_file),
+  type = type_array(
+    type_object(
+      .description = "One row from the CLASS 4A column of the MPSSAA girls basketball honor roll of team champions.",
+      year     = type_integer("The year of the championship, e.g. 1996"),
+      champion = type_string("The name of the champion school, without the score"),
+      score    = type_string("The score of the championship game exactly as printed, e.g. '57-49' or '69-60 OT'. Empty if no championship was played"),
+      coach    = type_string("The name of the champion's coach, printed on the line below the school")
+    )
+  )
+)
+
+champions_4a
+```
+
+```{r}
+# How many years are there? Count the rows in the PDF yourself
+nrow(champions_4a)
+```
+
+### Verify the extraction against Tabula
+
+We have another source to check against: the Tabula export from pre_lab_05, which is in this folder too. The code below turns it into the same shape -- one row per year with the 4A champion, score and coach -- using the same steps as pre_lab_05. Then we join the two versions and keep only the years where they disagree.
+
+```{r}
+tabula_4a <- read_csv("tabula-mpssaa_girls_basketball_champions_1996_2025.csv", col_names = FALSE) |>
+  clean_names() |>
+  select(year = x1, class_4a = x2) |>
+  mutate(coach = lead(class_4a)) |>
+  filter(!is.na(year)) |>
+  mutate(
+    year = as.integer(year),
+    score = str_extract(class_4a, "\\d+-\\d+( OT)?$"),
+    champion = str_squish(str_remove(class_4a, "\\d+-\\d+( OT)?$"))
+  ) |>
+  select(year, champion, score, coach)
+
+tabula_4a
+
+# replace missing values with "" so that a value compared to a missing value counts as a difference
+champions_4a |>
+  full_join(tabula_4a, by = "year", suffix = c("_llm", "_tabula")) |>
+  mutate(across(-year, \(x) coalesce(as.character(x), ""))) |>
+  filter(champion_llm != champion_tabula | score_llm != score_tabula | coach_llm != coach_tabula)
+```
+
+Look at every row where the two versions disagree, and then look at the PDF itself. Which version is right in each case? Did the LLM pull any values from the wrong column -- a 3A champion instead of a 4A champion, say? How did each method handle 2020 and 2021, when there was no championship because of the COVID-19 pandemic? (Look closely at Tabula's 2021 coach: our cleanup code has its own bug there.) Which method would you trust for a story, and why?
+
+**ANSWER HERE**
+
+## Part 4: The Limits of LLM Extraction
+
+The examples above show LLMs working well. But there are predictable failure modes every journalist should know.
+
+**Hallucination of numbers.** LLMs are trained to produce plausible text. When a table is complex or a number appears ambiguous, the model may substitute a plausible-sounding value. Always cross-reference numeric claims against the source.
+
+**Context collapse.** A statistic that belongs to one player may be attributed to another when the model processes a long document with many similar-sounding facts — or, in a PDF with side-by-side tables, a value may come from the column next door.
+
+**Incomplete extraction.** `chat_structured()` with a long document may miss some rows of a table, especially if the table is split across pages in the PDF.
+
+**Prompt sensitivity.** Small wording changes in your `type_object()` descriptions can produce meaningfully different results. If your extraction looks wrong, try rephrasing the field descriptions before assuming the data is bad.
+
+Let's test prompt sensitivity by re-running the extraction without telling the model which column to use. Instead of naming Class 4A specifically, we'll ask for champions in general terms:
+
+```{r}
+chat5 <- chat_anthropic()
+
+champions_vague <- chat5$chat_structured(
+  content_pdf_file(pdf_file),
+  type = type_array(
+    type_object(
+      .description = "A champion listed in the document.",
+      year     = type_integer("A year"),
+      champion = type_string("A school name"),
+      score    = type_string("A score"),
+      coach    = type_string("A coach")
+    )
+  )
+)
+
+champions_vague
+```
+
+Now compare the two extractions:
+
+```{r}
+# Did we get the same number of rows?
+nrow(champions_4a)
+nrow(champions_vague)
+```
+
+```{r}
+# Are the champions the same for the first few years?
+champions_4a |> arrange(year) |> head(10)
+champions_vague |> arrange(year) |> head(10)
+```
+
+Do the two extractions return the same schools? If they differ, which rows changed, which classification did the vague version pull from, and what does that tell you about how specific your type descriptions need to be?
+
+**ANSWER HERE**

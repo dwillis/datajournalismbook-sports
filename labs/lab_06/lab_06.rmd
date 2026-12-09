@@ -1,0 +1,88 @@
+---
+title: "lab_06"
+author: "Derek Willis"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Load libraries and establish settings
+
+```{r}
+# Turn off scientific notation
+options(scipen=999)
+
+# load your libraries
+```
+
+## Getting Started
+
+This week we'll be combining and joining data to make it more useful and to ask some questions about it. We'll use a full fiscal year of Maryland sports wagering reports -- July 2025 through June 2026, one file per month -- and federal campaign contributions from people who work for professional sports teams and leagues.
+
+## Load Data
+
+First, let's load all the data we'll need for this lab. In your data folder you'll find:
+
+* `md_wagering_2025_07.csv` through `md_wagering_2026_06.csv`: twelve monthly reports, one row per licensee per month. `handle` is the total amount bet, `taxable_win` is what the licensee kept after paying winners and deducting promotions, and `contribution` is the tax paid to the state.
+* `md_wagering_licensees.csv`: a lookup table connecting each licensee name as it appears in the reports (`reported_name`) and its `channel` to a standardized name, the type of business and, for retail sportsbooks, the county. Some counties are blank; the `needs_verification` column tells you what still needs checking.
+* `pro_sports_contribs.csv`, `pro_teams.csv`, `fec_committees.csv` and `pro_teams_list.csv`: the contribution data, employer lookup, committee information and list of all teams from the chapter.
+
+```{r}
+# Load the twelve monthly wagering files and the licensee lookup
+
+# Load the four contribution files
+```
+
+## Answer questions
+
+Q1. You're interested in understanding betting patterns over the fiscal year. Combine the twelve monthly wagering files into a single dataframe, then calculate the total handle and the total contribution to the state in each month. Which month had the most money bet? Which month produced the most money for the state? Are they the same month? What might explain the difference? (Hint: look at the `taxable_win` column, too, and think about what happens when bettors win or lose.)
+
+A1.
+
+```{r}
+```
+
+Q2. Some licensees take bets every month; others hold a license but don't appear to be doing much. Using the combined data, create a dataframe that shows each licensee (and channel) and how many months it had a handle greater than zero. You can use group_by and summarize to do this. How many licensees took bets in all twelve months? How many took no bets at all? Look closely at the licensees in between: is there one whose name changed during the year? What does that mean for an analysis like this?
+
+A2.
+
+```{r}
+```
+
+Q3. You're interested in where retail betting happens. Join the combined wagering data to `md_wagering_licensees.csv` -- you'll need to match `licensee` to `reported_name` *and* match `channel`, which you can do with `join_by(licensee == reported_name, channel)`. Check the number of rows before and after the join. First, calculate the total handle for retail and mobile: what share of all betting happens in person? Then, for retail only, calculate the total handle by county. Which county's sportsbooks took the most bets? How much retail handle has no county, and what would you need to do to fix that?
+
+A3.
+
+```{r}
+```
+
+Q4. Use `pivot_wider` to create a summary showing each licensee's handle in July 2025, the slowest month of the year, and January 2026, the month of the NFL playoffs (so create a dataframe with columns for licensee, channel, and one for each of the two months). Then calculate a new column showing the change in handle from July to January. Which licensees grew the most? Some licensees will have NA values: why, and how should you handle them?
+
+A4.
+
+```{r}
+```
+
+Q5. Now let's work with the campaign contributions. Join `pro_sports_contribs` to `pro_teams` using `employer`, and then join the result to `fec_committees` using `cmte_id`. Check the number of rows after each join. Then calculate the total amount and the number of different donors for each league, and the total for each league to Democratic and Republican committees (`cmte_party`). Which leagues' employees lean toward each party? How do the women's leagues (WNBA and NWSL) compare to the men's leagues, in dollars, in donors and in the typical (median) contribution?
+
+A5.
+
+```{r}
+```
+
+Q6. You want to know whether anyone in this data gave to both parties. Using your joined data from Q5, make one dataframe of the distinct donors (name and state) who gave to Democratic committees and another of the distinct donors who gave to Republican committees. Then use a join to find the donors who appear in both. How many do you find? Who are they -- look up a few. What challenges does this kind of name-based matching present? (Look at how the names of the top NFL donor are written.) Are there ways to improve the accuracy of matching?
+
+A6.
+
+```{r}
+```
+
+Q7. Choose your own adventure: Come up with a question that requires you to use at least one join and one aggregation (sum, mean, count, etc.) using the wagering data, the contribution data, or both. Write the question, then write the code to answer it, and provide an answer.
+
+A7:
+
+```{r}
+```

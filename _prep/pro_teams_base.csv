@@ -1,0 +1,193 @@
+team,league,womens,city,state,nickname,alt_names
+Arizona Cardinals,NFL,FALSE,Glendale,AZ,Cardinals,
+Atlanta Falcons,NFL,FALSE,Atlanta,GA,Falcons,
+Baltimore Ravens,NFL,FALSE,Baltimore,MD,Ravens,
+Buffalo Bills,NFL,FALSE,Orchard Park,NY,Bills,
+Carolina Panthers,NFL,FALSE,Charlotte,NC,Panthers,
+Chicago Bears,NFL,FALSE,Chicago,IL,Bears,
+Cincinnati Bengals,NFL,FALSE,Cincinnati,OH,Bengals,
+Cleveland Browns,NFL,FALSE,Cleveland,OH,Browns,
+Dallas Cowboys,NFL,FALSE,Arlington,TX,Cowboys,
+Denver Broncos,NFL,FALSE,Denver,CO,Broncos,
+Detroit Lions,NFL,FALSE,Detroit,MI,Lions,
+Green Bay Packers,NFL,FALSE,Green Bay,WI,Packers,
+Houston Texans,NFL,FALSE,Houston,TX,Texans,
+Indianapolis Colts,NFL,FALSE,Indianapolis,IN,Colts,
+Jacksonville Jaguars,NFL,FALSE,Jacksonville,FL,Jaguars,
+Kansas City Chiefs,NFL,FALSE,Kansas City,MO,Chiefs,
+Las Vegas Raiders,NFL,FALSE,Las Vegas,NV,Raiders,Oakland Raiders
+Los Angeles Chargers,NFL,FALSE,Inglewood,CA,Chargers,San Diego Chargers;LA Chargers
+Los Angeles Rams,NFL,FALSE,Inglewood,CA,Rams,St. Louis Rams;St Louis Rams;LA Rams
+Miami Dolphins,NFL,FALSE,Miami Gardens,FL,Dolphins,
+Minnesota Vikings,NFL,FALSE,Minneapolis,MN,Vikings,
+New England Patriots,NFL,FALSE,Foxborough,MA,Patriots,
+New Orleans Saints,NFL,FALSE,New Orleans,LA,Saints,
+New York Giants,NFL,FALSE,East Rutherford,NJ,Giants,NY Giants
+New York Jets,NFL,FALSE,East Rutherford,NJ,Jets,NY Jets
+Philadelphia Eagles,NFL,FALSE,Philadelphia,PA,Eagles,
+Pittsburgh Steelers,NFL,FALSE,Pittsburgh,PA,Steelers,
+San Francisco 49ers,NFL,FALSE,Santa Clara,CA,49ers,SF 49ers
+Seattle Seahawks,NFL,FALSE,Seattle,WA,Seahawks,
+Tampa Bay Buccaneers,NFL,FALSE,Tampa,FL,Buccaneers,
+Tennessee Titans,NFL,FALSE,Nashville,TN,Titans,
+Washington Commanders,NFL,FALSE,Landover,MD,Commanders,Washington Redskins;Washington Football Team;Pro-Football Inc;Pro Football Inc
+Atlanta Hawks,NBA,FALSE,Atlanta,GA,Hawks,
+Boston Celtics,NBA,FALSE,Boston,MA,Celtics,
+Brooklyn Nets,NBA,FALSE,Brooklyn,NY,Nets,
+Charlotte Hornets,NBA,FALSE,Charlotte,NC,Hornets,
+Chicago Bulls,NBA,FALSE,Chicago,IL,Bulls,
+Cleveland Cavaliers,NBA,FALSE,Cleveland,OH,Cavaliers,
+Dallas Mavericks,NBA,FALSE,Dallas,TX,Mavericks,
+Denver Nuggets,NBA,FALSE,Denver,CO,Nuggets,
+Detroit Pistons,NBA,FALSE,Detroit,MI,Pistons,
+Golden State Warriors,NBA,FALSE,San Francisco,CA,Warriors,
+Houston Rockets,NBA,FALSE,Houston,TX,Rockets,
+Indiana Pacers,NBA,FALSE,Indianapolis,IN,Pacers,
+Los Angeles Clippers,NBA,FALSE,Inglewood,CA,Clippers,LA Clippers
+Los Angeles Lakers,NBA,FALSE,Los Angeles,CA,Lakers,LA Lakers
+Memphis Grizzlies,NBA,FALSE,Memphis,TN,Grizzlies,
+Miami Heat,NBA,FALSE,Miami,FL,Heat,
+Milwaukee Bucks,NBA,FALSE,Milwaukee,WI,Bucks,
+Minnesota Timberwolves,NBA,FALSE,Minneapolis,MN,Timberwolves,
+New Orleans Pelicans,NBA,FALSE,New Orleans,LA,Pelicans,
+New York Knicks,NBA,FALSE,New York,NY,Knicks,NY Knicks
+Oklahoma City Thunder,NBA,FALSE,Oklahoma City,OK,Thunder,OKC Thunder
+Orlando Magic,NBA,FALSE,Orlando,FL,Magic,
+Philadelphia 76ers,NBA,FALSE,Philadelphia,PA,76ers,Philadelphia Sixers
+Phoenix Suns,NBA,FALSE,Phoenix,AZ,Suns,
+Portland Trail Blazers,NBA,FALSE,Portland,OR,Trail Blazers,Portland Trailblazers
+Sacramento Kings,NBA,FALSE,Sacramento,CA,Kings,
+San Antonio Spurs,NBA,FALSE,San Antonio,TX,Spurs,
+Toronto Raptors,NBA,FALSE,Toronto,ON,Raptors,
+Utah Jazz,NBA,FALSE,Salt Lake City,UT,Jazz,
+Washington Wizards,NBA,FALSE,Washington,DC,Wizards,
+Atlanta Dream,WNBA,TRUE,Atlanta,GA,Dream,
+Chicago Sky,WNBA,TRUE,Chicago,IL,Sky,
+Connecticut Sun,WNBA,TRUE,Uncasville,CT,Sun,
+Dallas Wings,WNBA,TRUE,Arlington,TX,Wings,Tulsa Shock
+Golden State Valkyries,WNBA,TRUE,San Francisco,CA,Valkyries,
+Indiana Fever,WNBA,TRUE,Indianapolis,IN,Fever,
+Las Vegas Aces,WNBA,TRUE,Las Vegas,NV,Aces,San Antonio Stars
+Los Angeles Sparks,WNBA,TRUE,Los Angeles,CA,Sparks,LA Sparks
+Minnesota Lynx,WNBA,TRUE,Minneapolis,MN,Lynx,
+New York Liberty,WNBA,TRUE,Brooklyn,NY,Liberty,NY Liberty
+Phoenix Mercury,WNBA,TRUE,Phoenix,AZ,Mercury,
+Portland Fire,WNBA,TRUE,Portland,OR,Fire,
+Seattle Storm,WNBA,TRUE,Seattle,WA,Storm,
+Toronto Tempo,WNBA,TRUE,Toronto,ON,Tempo,
+Washington Mystics,WNBA,TRUE,Washington,DC,Mystics,
+Arizona Diamondbacks,MLB,FALSE,Phoenix,AZ,Diamondbacks,
+Athletics,MLB,FALSE,West Sacramento,CA,Athletics,Oakland Athletics;Oakland A's;Oakland As
+Atlanta Braves,MLB,FALSE,Atlanta,GA,Braves,
+Baltimore Orioles,MLB,FALSE,Baltimore,MD,Orioles,
+Boston Red Sox,MLB,FALSE,Boston,MA,Red Sox,
+Chicago Cubs,MLB,FALSE,Chicago,IL,Cubs,
+Chicago White Sox,MLB,FALSE,Chicago,IL,White Sox,
+Cincinnati Reds,MLB,FALSE,Cincinnati,OH,Reds,
+Cleveland Guardians,MLB,FALSE,Cleveland,OH,Guardians,Cleveland Indians
+Colorado Rockies,MLB,FALSE,Denver,CO,Rockies,
+Detroit Tigers,MLB,FALSE,Detroit,MI,Tigers,
+Houston Astros,MLB,FALSE,Houston,TX,Astros,
+Kansas City Royals,MLB,FALSE,Kansas City,MO,Royals,
+Los Angeles Angels,MLB,FALSE,Anaheim,CA,Angels,LA Angels;Anaheim Angels
+Los Angeles Dodgers,MLB,FALSE,Los Angeles,CA,Dodgers,LA Dodgers
+Miami Marlins,MLB,FALSE,Miami,FL,Marlins,
+Milwaukee Brewers,MLB,FALSE,Milwaukee,WI,Brewers,
+Minnesota Twins,MLB,FALSE,Minneapolis,MN,Twins,
+New York Mets,MLB,FALSE,New York,NY,Mets,NY Mets
+New York Yankees,MLB,FALSE,New York,NY,Yankees,NY Yankees
+Philadelphia Phillies,MLB,FALSE,Philadelphia,PA,Phillies,
+Pittsburgh Pirates,MLB,FALSE,Pittsburgh,PA,Pirates,
+San Diego Padres,MLB,FALSE,San Diego,CA,Padres,
+San Francisco Giants,MLB,FALSE,San Francisco,CA,Giants,SF Giants
+Seattle Mariners,MLB,FALSE,Seattle,WA,Mariners,
+St. Louis Cardinals,MLB,FALSE,St. Louis,MO,Cardinals,St Louis Cardinals
+Tampa Bay Rays,MLB,FALSE,St. Petersburg,FL,Rays,
+Texas Rangers,MLB,FALSE,Arlington,TX,Rangers,
+Toronto Blue Jays,MLB,FALSE,Toronto,ON,Blue Jays,
+Washington Nationals,MLB,FALSE,Washington,DC,Nationals,
+Anaheim Ducks,NHL,FALSE,Anaheim,CA,Ducks,
+Boston Bruins,NHL,FALSE,Boston,MA,Bruins,
+Buffalo Sabres,NHL,FALSE,Buffalo,NY,Sabres,
+Calgary Flames,NHL,FALSE,Calgary,AB,Flames,
+Carolina Hurricanes,NHL,FALSE,Raleigh,NC,Hurricanes,
+Chicago Blackhawks,NHL,FALSE,Chicago,IL,Blackhawks,
+Colorado Avalanche,NHL,FALSE,Denver,CO,Avalanche,
+Columbus Blue Jackets,NHL,FALSE,Columbus,OH,Blue Jackets,
+Dallas Stars,NHL,FALSE,Dallas,TX,Stars,
+Detroit Red Wings,NHL,FALSE,Detroit,MI,Red Wings,
+Edmonton Oilers,NHL,FALSE,Edmonton,AB,Oilers,
+Florida Panthers,NHL,FALSE,Sunrise,FL,Panthers,
+Los Angeles Kings,NHL,FALSE,Los Angeles,CA,Kings,LA Kings
+Minnesota Wild,NHL,FALSE,St. Paul,MN,Wild,
+Montreal Canadiens,NHL,FALSE,Montreal,QC,Canadiens,
+Nashville Predators,NHL,FALSE,Nashville,TN,Predators,
+New Jersey Devils,NHL,FALSE,Newark,NJ,Devils,NJ Devils
+New York Islanders,NHL,FALSE,Elmont,NY,Islanders,NY Islanders
+New York Rangers,NHL,FALSE,New York,NY,Rangers,NY Rangers
+Ottawa Senators,NHL,FALSE,Ottawa,ON,Senators,
+Philadelphia Flyers,NHL,FALSE,Philadelphia,PA,Flyers,
+Pittsburgh Penguins,NHL,FALSE,Pittsburgh,PA,Penguins,
+San Jose Sharks,NHL,FALSE,San Jose,CA,Sharks,
+Seattle Kraken,NHL,FALSE,Seattle,WA,Kraken,
+St. Louis Blues,NHL,FALSE,St. Louis,MO,Blues,St Louis Blues
+Tampa Bay Lightning,NHL,FALSE,Tampa,FL,Lightning,
+Toronto Maple Leafs,NHL,FALSE,Toronto,ON,Maple Leafs,
+Utah Mammoth,NHL,FALSE,Salt Lake City,UT,Mammoth,Arizona Coyotes;Utah Hockey Club
+Vancouver Canucks,NHL,FALSE,Vancouver,BC,Canucks,
+Vegas Golden Knights,NHL,FALSE,Las Vegas,NV,Golden Knights,
+Washington Capitals,NHL,FALSE,Washington,DC,Capitals,
+Winnipeg Jets,NHL,FALSE,Winnipeg,MB,Jets,
+Atlanta United FC,MLS,FALSE,Atlanta,GA,Atlanta United,
+Austin FC,MLS,FALSE,Austin,TX,Austin FC,
+Charlotte FC,MLS,FALSE,Charlotte,NC,Charlotte FC,
+Chicago Fire FC,MLS,FALSE,Chicago,IL,Chicago Fire,
+FC Cincinnati,MLS,FALSE,Cincinnati,OH,FC Cincinnati,
+Colorado Rapids,MLS,FALSE,Commerce City,CO,Rapids,
+Columbus Crew,MLS,FALSE,Columbus,OH,Columbus Crew,
+D.C. United,MLS,FALSE,Washington,DC,DC United,D.C. United
+FC Dallas,MLS,FALSE,Frisco,TX,FC Dallas,
+Houston Dynamo FC,MLS,FALSE,Houston,TX,Houston Dynamo,
+Inter Miami CF,MLS,FALSE,Fort Lauderdale,FL,Inter Miami,
+LA Galaxy,MLS,FALSE,Carson,CA,LA Galaxy,Los Angeles Galaxy
+Los Angeles FC,MLS,FALSE,Los Angeles,CA,LAFC,Los Angeles Football Club
+Minnesota United FC,MLS,FALSE,St. Paul,MN,Minnesota United,
+CF Montreal,MLS,FALSE,Montreal,QC,CF Montreal,
+Nashville SC,MLS,FALSE,Nashville,TN,Nashville SC,
+New England Revolution,MLS,FALSE,Foxborough,MA,New England Revolution,
+New York City FC,MLS,FALSE,New York,NY,New York City FC,NYCFC
+New York Red Bulls,MLS,FALSE,Harrison,NJ,New York Red Bulls,NY Red Bulls
+Orlando City SC,MLS,FALSE,Orlando,FL,Orlando City,
+Philadelphia Union,MLS,FALSE,Chester,PA,Philadelphia Union,
+Portland Timbers,MLS,FALSE,Portland,OR,Timbers,
+Real Salt Lake,MLS,FALSE,Sandy,UT,Real Salt Lake,
+San Diego FC,MLS,FALSE,San Diego,CA,San Diego FC,
+San Jose Earthquakes,MLS,FALSE,San Jose,CA,San Jose Earthquakes,
+Seattle Sounders FC,MLS,FALSE,Seattle,WA,Sounders,
+Sporting Kansas City,MLS,FALSE,Kansas City,KS,Sporting Kansas City,Sporting KC
+St. Louis City SC,MLS,FALSE,St. Louis,MO,St. Louis City SC,St Louis City SC
+Toronto FC,MLS,FALSE,Toronto,ON,Toronto FC,
+Vancouver Whitecaps FC,MLS,FALSE,Vancouver,BC,Whitecaps,
+Angel City FC,NWSL,TRUE,Los Angeles,CA,Angel City,
+Bay FC,NWSL,TRUE,San Jose,CA,Bay FC,
+Boston Legacy FC,NWSL,TRUE,Boston,MA,Boston Legacy,
+Chicago Stars FC,NWSL,TRUE,Chicago,IL,Chicago Stars,Chicago Red Stars
+Denver Summit FC,NWSL,TRUE,Denver,CO,Denver Summit,
+Houston Dash,NWSL,TRUE,Houston,TX,Houston Dash,
+Kansas City Current,NWSL,TRUE,Kansas City,MO,Kansas City Current,KC Current
+NJ/NY Gotham FC,NWSL,TRUE,Harrison,NJ,Gotham FC,Sky Blue FC
+North Carolina Courage,NWSL,TRUE,Cary,NC,North Carolina Courage,NC Courage
+Orlando Pride,NWSL,TRUE,Orlando,FL,Orlando Pride,
+Portland Thorns FC,NWSL,TRUE,Portland,OR,Portland Thorns,
+Racing Louisville FC,NWSL,TRUE,Louisville,KY,Racing Louisville,
+San Diego Wave FC,NWSL,TRUE,San Diego,CA,San Diego Wave,
+Seattle Reign FC,NWSL,TRUE,Seattle,WA,Seattle Reign,OL Reign
+Utah Royals FC,NWSL,TRUE,Sandy,UT,Utah Royals,
+Washington Spirit,NWSL,TRUE,Washington,DC,Washington Spirit,
+National Football League,NFL,FALSE,New York,NY,NFL,NFL Enterprises;NFL Films;NFL Network
+National Basketball Association,NBA,FALSE,New York,NY,NBA,
+Women's National Basketball Association,WNBA,TRUE,New York,NY,WNBA,
+Major League Baseball,MLB,FALSE,New York,NY,MLB,MLB Advanced Media;MLB Network
+National Hockey League,NHL,FALSE,New York,NY,NHL,
+Major League Soccer,MLS,FALSE,New York,NY,MLS,
+National Women's Soccer League,NWSL,TRUE,New York,NY,NWSL,

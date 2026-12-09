@@ -1,0 +1,102 @@
+---
+title: "lab_07"
+author: "Derek Willis"
+date: "2026-12-08"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## You will need
+
+-   A Census API key
+
+## Load libraries and establish settings
+
+You'll need to load two packages for this: the tidyverse and tidycensus.
+
+**Task** load these two packages
+
+```{r}
+# Turn off scientific notation
+options(scipen=999)
+
+# Load the tidyverse.
+
+
+```
+
+## Setup Census API
+
+You'll need your Census API Key:
+
+**Task** set your API Key only if you haven't already. You won't need to install or overwrite it.
+
+```{r echo=FALSE}
+```
+
+## Load and view ACS variables
+
+You'll also need to load the list of American Community Survey variables from the 2021 5-year estimates so you can identify the codes you need:
+
+**Task** load the variables from the 2021 5-year ACS (which is called "acs5") and save them to a dataframe
+
+```{r}
+```
+
+## Answer questions
+
+**Q1** What is the Maryland county with the highest percentage of the population with a bachelor's degree or higher, according to the ACS 2021 5-year estimates? The variable you want is `DP02_0068P` from the ACS Data Profile tables — it's the pre-calculated percentage of the population 25 and over with a bachelor's degree or higher.
+
+**A1**
+
+```{r}
+```
+
+**Q2** Now let's join that data with the women's college basketball player data. Load `wbb_players_by_county_2025_26.csv` from your data folder (it counts 2025-26 players from the U.S. by home county) and filter it for Maryland counties. You'll also need each county's total population from the ACS (`B01003_001`) to calculate players per 10,000 people. Join the player data to your education data -- keeping every county, even the ones with no players, and replacing their missing player counts with zero. Look at the top 5 counties by educational attainment and the bottom 5. How do their players per 10,000 people compare? Write a sentence describing what you see.
+
+**A2**
+
+```{r}
+```
+
+**Q3** The player data also counts Division I players (`d1_players`), the highest level of college basketball. Using your joined Maryland county data, calculate the number of Division I players per 10,000 people and the percentage of each county's players who play in Division I. Show the median household income (you'll need to get income from the ACS and join it in) for the 5 counties with the most Division I players per capita. What patterns do you notice? Why should you be careful about drawing conclusions from counties with only a few players?
+
+**A3**
+
+```{r}
+```
+
+**Q4** Total population isn't the only possible denominator. College basketball players come from the population of young people, and counties don't all have the same share of residents under 18. Get the population under 18 for Maryland counties from the ACS (`B09001_001`) and calculate players per 10,000 residents under 18. Arrange the counties by that rate. Does the ranking change compared to players per 10,000 total residents? Do the counties with the most players per young person tend to be wealthier or less wealthy? Write a sentence describing the pattern.
+
+**A4**
+
+```{r}
+```
+
+**Q5** Let's compare player production and income across all states. Get state-level median household income and total population from the ACS and join it with the state-level player data (`wbb_players_by_state_2025_26.csv`). Remember you'll need to make the FIPS codes match in format, as we did in the pre_lab.
+
+Calculate players per 100,000 people and arrange the states by that rate. Among the 10 states with the highest rates, what is the average median household income? Among the 10 states with the lowest rates, what is the average? What regional patterns do you notice in each group? What other explanations, besides income, might there be for the difference?
+
+**A5**
+
+```{r}
+```
+
+**Q6** Your own question: Come up with your own question that combines Census API data with the player data. Your question should:
+
+-   Use at least one ACS variable we haven't used in previous questions
+-   Involve a join between Census and player data
+-   Include grouping, ranking, or comparison across geographic areas
+
+Write your question, show your code, and provide an answer with interpretation.
+
+**A6**
+
+Your question:
+
+```{r}
+```
+
+Your answer and interpretation:

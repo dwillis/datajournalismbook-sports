@@ -1,0 +1,212 @@
+---
+title: "pre_lab_14.Rmd"
+author: "Derek Willis"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# AI and Data Journalism
+
+The first thing to know about the large language models that have attracted so much attention, money and coverage is this: they are not fact machines.
+
+```{r, echo=FALSE}
+knitr::include_graphics(rep("images/llms.jpg"))
+```
+
+But they are - mostly - very useful for people who write code and for those trying to work through complex problems. That's you. At its core, what a large language model does is predict the next word in a phrase or sentence. They are probabilistic prediction machines based on a huge set of training data. This chapter goes through some tasks and examples using LLMs.
+
+### Task 1: Load libraries and settings
+
+**Task** Run the following code in the gray-colored codeblock below to load the libraries we'll use
+
+We'll be using a service called Groq for the examples here. You should [sign up for a free account](https://www.groq.com) and [create an API key](https://console.groq.com/docs/quickstart). Make sure you copy that key. We'll also need to install an R package to handle the responses:
+
+```{r}
+library(devtools)
+devtools::install_github("heurekalabsco/axolotr")
+library(axolotr)
+```
+
+Then we can load that library and, using your API key, setup your credentials:
+
+**Task** Run the following code, then restart R using the "Session" drop-down menu:
+
+```{r}
+create_credentials(GROQ_API_KEY = "")
+```
+
+See that "Please restart your R session for changes to take effect."? Go ahead and do that; you'll need to rerun the `library()` function above.
+
+Let's make sure that worked. We'll be using the [Llama 3.1 model released by Meta](https://ai.meta.com/blog/meta-llama-3-1/).
+
+### Task 2: Testing out Groq
+
+**Task** Run the following code in the gray-colored codeblock below, and tell me what you think the difference between the first 10 names and the second 10 names is, if any.
+
+**Answer**
+
+```{r}
+groq_response <- axolotr::ask(
+  prompt = "Give me 20 names for a pet lemur",
+  model = "llama-3.3-70b-versatile"
+)
+
+cat(groq_response)
+```
+
+I guess you're getting a lemur?
+
+## Three Uses of AI in Data Journalism
+
+There are at least three good uses of AI in data journalism:
+
+-   turning unstructured information into data
+-   helping with code debugging and explanation
+-   brainstorming about strategies for data analysis and visualization
+
+If you've tried to use a large language model to actually do data analysis, it *can* work, but often the results can be frustrating. Think of AI as a potentially useful assistant for the work you're doing. If you have a clear idea of the question you want to ask or the direction you want to go, they can help. If you don't have a clear idea or question, they probably will be less helpful. Let's go over a quick example of each use.
+
+### Turning Unstructured Information into Data
+
+News organizations are sitting on a trove of valuable raw materials - the words, images, audio and video that they produce every day. We can (hopefully) search it, but search doesn't always deliver meaning, let alone elevate patterns. For that, often it helps to turn that information into structured data. Athletic departments produce the same kind of raw material: every week, they post press releases about game results, awards and honors. Here's one you scraped in pre_lab_12, announcing that a Maryland women's basketball player was named the school's athlete of the week.
+
+This release is a story, but it's also data - or it should be. It has a player's name, her class, her team's record, her statistics and the team's next game. What if we could extract those pieces of the text into, say, a CSV file? That's something that LLMs are pretty good at. Let's give it a shot using the full text of that release.
+
+### Task 3: Extracting data from text
+
+**Task** Run the following code that uses Llama to extract elements from the press release into a CSV file. Did Llama get it right? Look especially at the two sets of averages -- one for the week and one for the season. Did it keep them straight?
+
+**Answer**
+
+```{r}
+text = "COLLEGE PARK, MD - Each week during the 2026-27 season, a Maryland student-athlete who has demonstrated excellence both on and off the field of competition is selected as the Solomon Eye Physicians & Surgeons Terp of the Week. This week's honoree is senior Nunu Agara of women's basketball. Agara picked up back-to-back double-doubles this week as she led 18th-ranked Maryland (7-1) to two key victories last week. She averaged 13.0 points, 12.0 rebounds, 2.0 steals and 45.5 percent from the field in the Terps' two games. Against Monmouth Tuesday, she posted her first double-double as a Terrapin with 12 points and 10 rebounds, along with two steals, a block and an assist in just 22 minutes. At Towson Saturday, she steadied the Terps in their first true road test of the season. She scored a season-high 14 points with a season-high 14 rebounds, with two steals. She went 5-10 from the floor and 4-5 at the foul line. Maryland led by just five at halftime. Agara made a key bucket to start the second half to jumpstart a 15-2 run for Maryland to pull away. Agara has scored in double figures in six of eight games this year and is averaging 10.1 points and 6.6 rebounds so far this season. Agara and the Terps will take on No. 6 Connecticut Saturday at the Barclays Center in Brooklyn, N.Y. The Terps and the Huskies will tip off at approximately 4:30 p.m. on FOX."
+
+terp_response <- axolotr::ask(
+  prompt = paste("Given the following text, extract information into a CSV file with the following structure with no yapping: player,class,sport,team_record,week_points_per_game,week_rebounds_per_game,season_points_per_game,season_rebounds_per_game,next_opponent,next_game_location,tv_network. Omit quotemarks", text),
+  model = "llama-3.3-70b-versatile"
+)
+
+cat(terp_response)
+```
+
+A brief word about that "no yapping" bit; it's a way to tell your friendly LLM to cut down on the chattiness in its response. What we care about is the data, not the narrative. And look at the results: without providing an example or explaining what an athlete of the week is, the LLM should do a solid job. Now imagine if you could do this with hundreds or thousands of similar releases from every school in a conference. You've just built a database.
+
+Here's another example: a game preview, which athletic departments post before every game.
+
+### Task 4: Extracting more data from text
+
+**Task** Run the following code that uses Llama to extract elements from the opening of a game preview into a CSV file. Did Llama get it right? What would you change about the prompt, given the text? (Hint: what year is the game, and how would the LLM know?)
+
+**Answer**
+
+```{r}
+text = "No. 18 Maryland (7-1) vs. No. 6 Connecticut (6-3). December 5, 2026. Barclays Center (Brooklyn, NY). FOX. COLLEGE PARK, MD -- The 18th-ranked Maryland women's basketball team (7-1) will take on No. 6 Connecticut (6-3) Saturday, Dec. 5 in the Women's Champions Classic at the Barclays Center in Brooklyn, N.Y. The Terps and the Huskies will tip off at approximately 4:30 p.m. ET on FOX and the FOX Sports app. The Terrapins held off Ball State, 77-65, Tuesday night in College Park. Trinity Jones scored 17 of her career-high 21 points in the second half and Bri McDaniel chipped in 14 points to lead Maryland. The duo sparked a 12-2 run in the fourth quarter to seal the Terps' seventh straight victory. Maryland is ranked No. 18 in the AP poll released Nov. 30 and in the USA Today Sports Coaches Poll released Dec. 1."
+
+preview_response <- axolotr::ask(
+  prompt = paste("Given the following text, extract information into a CSV file with the following structure with no yapping: team,team_rank,team_record,opponent,opponent_rank,opponent_record,date,tip_time,arena,city,tv_network,event_name,previous_opponent,previous_score", text),
+  model = "llama-3.3-70b-versatile"
+)
+
+cat(preview_response)
+```
+
+### Helping with Code Debugging and Explanation
+
+When you're writing code and run into error messages, you should read them. But if they do not make sense to you, you can ask an LLM to do some translation, which is another great use case for AI. As with any debugging exercise, you should provide some context, things like "Using R and the tidyverse ... " and describing what you're trying to do, but you also can ask LLMs to explain an error message in a different way. Here's an example:
+
+### Task 5: Help me, Llama!
+
+**Task** Run the following code. Does the response make sense? Why or why not?
+
+**Answer**
+
+```{r}
+debug_response <- axolotr::ask(
+  prompt = "Explain the following R error message using brief, simple language and suggest a single fix. I am using the tidyverse library: could not find function '|>'",
+  model = "llama-3.3-70b-versatile"
+)
+
+cat(debug_response)
+```
+
+The trouble is that if you run that several times, it will give you slightly different answers. Not fact machines. But you should be able to try some of the suggested solutions and see if any of them work. An even better use could be to pass in working code that you're not fully understanding and ask the LLM to explain it to you.
+
+### Brainstorming about Strategies for Data Analysis and Visualization
+
+Let's say that you have some data that you want to interview, but aren't sure how to proceed. LLMs can provide some direction, but you may not want to follow their directions exactly. You shouldn't accept their judgments uncritically; you'll still need to think for yourself. Here's an example of how that might go.
+
+### Task 6: Help Me Brainstorm, Llama!
+
+**Task** Run the following code. Does the output make sense? Would it help you to understand the data? Does it make any assumptions about what the data looks like that seem incorrect?
+
+**Answer**
+
+```{r}
+idea_response <- axolotr::ask(
+  prompt = "I have a CSV file of women's college basketball rosters, including each player's name, team, conference, position, height, class year, hometown, high school and previous school if she transferred. Using R and the tidyverse, suggest some ways that I could find patterns in the data. Use the new-style pipe operator (|>) in any code examples",
+  model = "llama-3.3-70b-versatile"
+)
+
+cat(idea_response)
+```
+
+Note that the column names may not match your data; the LLM is making predictions about your data, so you could provide the column names. As [this story from The Pudding](https://pudding.cool/2024/07/ai/) makes clear, the potential for using LLMs to not just assist with but perform data analysis is real. What will make the difference is how much context you can provide and how clear your ideas and questions are. You still have to do the work.
+
+But text isn't the only thing that LLMs can help extract data from. Images, audio and video all are filled with information that can become data. Let's take a look at an example using an image.
+
+### Task 7: What's in this picture?
+
+Log into <https://console.groq.com/>, then switch the model to one that accepts images (Groq's model names change often; look for one described as a vision model):
+
+```{r, echo=FALSE}
+knitr::include_graphics(rep("images/groq_llama32_vision.png"))
+```
+
+**Task** Follow the instructions below, then evaluate the LLM's response. Did it do well? What would you change?
+
+Then click on the image icon next to the "Submit" button and choose the "mpssaa_champions.png" file from the images folder, and add it. It's a page from the MPSSAA record book that you worked with in pre_lab_05 and pre_lab_13. Then, add this as the prompt: "Describe the things in this image, being as specific as possible." Finally, ask a follow-up question: "Which school won the most Class 4A championships, and in which years?" Check the answer against the image yourself.
+
+**Answer**
+
+### Task 8: Run a model on your laptop!
+
+Go to <https://ollama.com/> and download and install the Ollama software. Then, in the Terminal (Mac) or PowerShell (Windows), type the following: ollama run llama3.2
+
+This will take a few minutes, so take the time to read more about it: <https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/>
+
+Now switch back to RStudio, and install the `mall` package:
+
+**Task** Install the mall package by running this code, and then comment out the install.packages line. We'll tell the `mall` package to use the llama3.2 model via ollama.
+
+```{r}
+install.packages("mall")
+library(mall)
+library(tidyverse)
+llm_use("ollama", "llama3.2", seed = 100, temperature = 0)
+```
+
+Now we'll load the Maryland women's basketball press releases you scraped in pre_lab_12. Our goal will be to extract the final score from each game recap.
+
+**Task** Load the CSV file of press releases and keep only the game recaps.
+
+```{r}
+releases <- read_csv("data/wbb_releases.csv")
+
+recaps <- releases |>
+  filter(str_detect(link, "recap"))
+```
+
+Here we can use LLMs in a tidy manner, by starting with the dataframe and calling functions like we do in other instances. Let's try it out:
+
+**Task** Run the following code and look at the .extract column. How did it do? Compare each result to the score in the `title` column. Do the results make sense, and why or why not? How long did it take to run on your laptop?
+
+**Answer**
+
+```{r}
+recaps |>
+  llm_extract(text, "the final score of the game")
+```

@@ -1,0 +1,79 @@
+---
+title: "lab_09.Rmd"
+author: "Derek Willis"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## You will need
+
+-   A Datawrapper account
+-   Data in CSV files in the `data` folder
+
+## Load libraries and establish settings
+
+**Task** Create a codeblock and load appropriate packages and settings for this lab.
+
+```{r}
+# load libraries here
+```
+
+## Questions
+
+**Q1.** You want to explore how Maryland compares to the rest of the Big Ten on the court. Let's make a chart that clearly shows Maryland's position among Big Ten teams on both offense and defense in 2025-26.
+
+You MUST do the following things when answering this question:
+
+* Load the `wbb_team_comparison_2025_26.csv` file from the data folder. It has one row for each Division I team, with season statistics from Sports Reference and roster information from the Sports Roster Data project.
+* Filter it to the Big Ten's 18 teams
+* Add a column converting `three_point_pct` from a string (like `"32.3%"`) to a numeric value
+* Export that filtered dataframe to a CSV file using `write_csv`
+* Using that exported CSV, make a chart in Datawrapper that shows points scored per game and points allowed per game. What kind of chart is up to you, so experiment with a few kinds of charts to see what answers the question above in the clearest way. Your chart MUST:
+  * Have a title, description and source that tells readers about the data. The title and description should highlight the most newsworthy or important aspect.
+  * Easily readable labels and values
+  * Be published
+
+Describe your thought process below — why you chose to make the chart you did — and add the URL of your chart.
+
+**A1.**
+
+```{r}
+```
+
+**Q2.** You're interested in seeing whether taller teams tend to win more. Using the `wbb_team_comparison_2025_26.csv` file, make a chart showing the relationship between each team's average player height in inches (`avg_height_inches`) and its winning percentage (`win_pct`) for all Division I teams. You'll need to make sure both columns are numeric in R, then export the CSV using `write_csv`, then make the chart in Datawrapper.
+
+Your chart MUST have a title, description and source that tells readers about the data. The title and description should highlight the most newsworthy or important aspect.
+
+HINT: In Datawrapper's "Check and Describe" tab, you can click on a column to get the option of "hiding" it in any visualization. You may also want to think about which chart type best shows a relationship between two continuous variables.
+
+What do you think the story here is? Which teams stand out as outliers? Put the answer below along with the URL of your chart.
+
+**A2.**
+
+```{r}
+```
+
+**Q3.** You want to understand where women's college basketball players come from across the entire United States at the county level. To do that, you'll make a choropleth map in Datawrapper. You will need to:
+
+-   Load the `county_players_choropleth.csv` file, which has the number of 2025-26 players (all divisions) from each county, based on their hometowns, and each county's population. Create a column that calculates the number of players per 100,000 residents. Also create a column that converts the FIPS code to a zero-padded 5-character string (e.g. `1001` becomes `"01001"`) — Datawrapper needs this format to match counties. Hint: `str_pad()` can zero-pad a numeric column to a fixed width; you should Google it.
+-   Export that dataframe to a CSV file using `write_csv`.
+-   In Datawrapper, create a new map. Search for "USA >> Counties (2022)" as the base map.
+-   Upload the CSV file.
+-   Match the zero-padded FIPS column as the geographic identifier.
+-   Change the tooltip to show the county name, the number of players and the rate. Make sure to properly format the rate to make it readable.
+-   Add labels to your map that locate at least 3-4 prominent states or regions.
+-   Have a title, description and source that tells readers about the data. The title and description should highlight the most newsworthy or important aspect.
+-   Make any other changes that help you make a more accurate or readable map.
+
+Before you make the map, sort your dataframe by the rate. Which counties are at the top, and why? What does that tell you about using rates for places with very small populations, and what could you do about it in your map (think about the color scale, or about whether to set a minimum population)?
+
+What do you think the story here is — what geographic patterns stand out, and what would you want to know more about? Put the answer below along with the URL of your map.
+
+**A3.**
+
+```{r}
+```

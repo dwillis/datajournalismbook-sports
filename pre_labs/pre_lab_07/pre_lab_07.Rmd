@@ -1,0 +1,289 @@
+---
+title: "pre_lab_07.Rmd"
+author: "derek willis"
+date: "2026-03-15"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+### Task 1: Load libraries and settings
+
+**Task** Run the following code in the gray-colored codeblock below to load the tidyverse library and the tidycensus library (remove the comment in front of install.packages if you need to install the latter)
+
+```{r}
+# turn off sci notation
+options(scipen=999)
+library(tidyverse)
+library(janitor)
+# if needed, install tidycensus, then load it.
+# install.packages("tidycensus")
+library(tidycensus)
+```
+
+# Intro to APIs: The Census
+
+We're going to use a library called `tidycensus` which makes calls to the Census API in a very tidy way, and gives you back tidy data. That means we don't have to go through the process of importing the data from a file. I can't tell you how amazing this is, speaking from experience.
+
+To use the API, you need to [an API key from the Census Bureau](https://api.census.gov/data/key_signup.html). It takes a few minutes and you need to activate your key via email. Once you have your key, you need to set that for this session. Just FYI: Your key is your key. Do not share it.
+
+### Task 2: Set your API Key
+
+**Task** In the R Console below (not in this notebook), run the following command, replacing YOUR KEY HERE with your Census API Key:
+
+`census_api_key("YOUR KEY HERE", install=TRUE)`
+
+This will save your key to your .Renviron file so it's available for future sessions. You only need to do this once. After running it, restart R (Session -\> Restart R) so the key takes effect.
+
+To give you some idea of how complicated the data is, let's pull up just one file from the decennial Census. We'll use Summary File 1, or SF1. That has the major population and housing stuff.
+
+### Task 3: Examining Census data
+
+**Task** Run the following codeblock and look at the resulting variable.
+
+```{r}
+sf1 <- load_variables(2010, "sf1", cache = TRUE)
+View(sf1)
+```
+
+Note: There are thousands of variables in SF1. That's not a typo. Open it in your environment by double clicking. As you scroll down, you'll get an idea of what you've got to choose from.
+
+The `name` variable is the Census code for each kind of data, while `label` describes it and `concept` is a broader category.
+
+If you think that's crazy, try the SF3 file from 2000.
+
+**Task** Run the following codeblock and look at the resulting variable.
+
+```{r}
+sf3 <- load_variables(2000, "sf3", cache = TRUE)
+```
+
+### Task 4: Calculate the fastest-growing state
+
+So let's try to answer a question using the Census. What is the fastest growing state since 2000?
+
+To answer this, we need to pull the total population by state in each of the decennial census.
+
+**Task** Run the following codeblock and examine the 2010 results
+
+```{r}
+p00 <- get_decennial(geography = "state", variables = "P001001", year = 2000)
+p10 <- get_decennial(geography = "state", variables = "P001001", year = 2010)
+```
+
+Let's take a peek at 2010.
+
+```{r}
+p10
+```
+
+As you can see, we have a GEOID, NAME, then variable and value. Variable and value are going to be the same. Because those are named the same thing, to merge them together, we need to rename them. Remember how we used `rename` in the last lab? We're going to use it some more.
+
+**Task** Run the following codeblock to rename the population total columns in each dataframe:
+
+```{r}
+p10 |> select(GEOID, NAME, value) |> rename(Population2010=value) -> p10
+
+p00 |> select(GEOID, NAME, value) |> rename(Population2000=value) -> p00
+
+```
+
+Now we join the data together.
+
+**Task** Run the following codeblock to combine the two dataframes into a single variable called `alldata`:
+
+```{r}
+alldata <- p00 |> inner_join(p10)
+```
+
+And now we calculate the percent change.
+
+**Task** Run the following codeblock to calculate the percentage change and put the state with the largest percentage growth below. **Answer**
+
+```{r}
+alldata |> mutate(change = ((Population2010-Population2000)/Population2000)*100) |> arrange(desc(change))
+```
+
+You may be asking: hey, wasn't there a 2020 Census? Where's that data? The answer is that it's coming - the Census Bureau has a [schedule of releases](https://www.census.gov/programs-surveys/popest/about/schedule.html). There are some variables available:
+
+```{r}
+pl <- load_variables(2020, "pl")
+View(pl)
+```
+
+## The ACS
+
+In 2010, the Census Bureau replaced SF3 with the American Community Survey. The Good News is that the data would be updated on a rolling basis. The bad news is that it's more complicated because it's more like survey data with a large sample. That means there's margins of error and confidence intervals to worry about.
+
+## What is Maryland's richest county?
+
+We can measure this by median household income. That variable is `B19013_001`, so we can get that data like this (I'm narrowing it to the top 20 for simplicity):
+
+### Task 5: Answer Questions with ACS Data
+
+**Task** Run the following codeblock to find the Maryland county with the highest median household income and put the answer below. **Answer**
+
+```{r}
+md <- get_acs(geography = "county",
+              variables = c(medincome = "B19013_001"),
+              state = "MD",
+              year = 2024)
+
+md <- md |> arrange(desc(estimate)) |> top_n(20, estimate)
+
+md
+```
+
+What do the top counties all have in common? Lots of suburban flight from D.C and Baltimore. But do the margins of error let us say one county is richer than the other? We can find this out visually using error bars. Don't worry much about the code here -- we'll cover that soon enough.
+
+### Task 6: Margins of Error
+
+**Task** Run the following codeblock to create a chart showing the margin of error for each county. The current headline isn't very descriptive of the data. What should it be? **Answer**
+
+```{r}
+md |>
+  mutate(NAME = gsub(" County, Maryland", "", NAME)) |>
+  ggplot(aes(x = estimate, y = reorder(NAME, estimate))) +
+  geom_errorbarh(aes(xmin = estimate - moe, xmax = estimate + moe)) +
+  geom_point(color = "red") +
+  labs(title = "Household income by county in Maryland",
+       subtitle = "2020-2024 American Community Survey",
+       y = "",
+       x = "ACS estimate (bars represent margin of error)")
+```
+
+As you can see, some of the error bars are quite wide. Some are narrow. But if the bars overlap, it means the difference between the two counties is within the margin of error, and the differences aren't statistically significant.
+
+Is the difference between Calvert and Montgomery significant? **Answer**
+
+Is the difference between Howard and everyone else significant? **Answer**
+
+### Task 7: Joining Multiple Years Together
+
+Let's ask another question of the ACS -- has every Maryland county's median income recovered from the time of the global financial crisis to the current 5-year window?
+
+Let's re-label our first household income data.
+
+**Task** Run the following codeblock to retrieve Maryland county median income from 2010 and from 2024.
+
+```{r}
+md24 <- get_acs(geography = "county",
+              variables = c(medincome = "B19013_001"),
+              state = "MD",
+              year = 2024)
+
+md10 <- get_acs(geography = "county",
+              variables = c(medincome = "B19013_001"),
+              state = "MD",
+              year = 2010)
+```
+
+What we're going to do next is a lot, but each step is simple. We're going to join the data together, so each county has one line of data. Then we're going to rename some fields that repeat. Then we're going to calculate the minimum and maximum value of the estimate using the margin of error. That'll help us later. After that, we're going to calculate a percent change and sort it by that change.
+
+**Task** Run the following codeblock to join the data, rename the population estimates and then calculate the values we need. Notice how we select *after* we do the initial calculations so we only see the columns we're interested in (and drop the ones we don't want to see). Also note how the select function has the minus sign (-) in front of some columns? That means we don't want to see them in our result. Which jurisdictions saw the largest increases in median income? What's the most interesting county here? **Answer**
+
+```{r}
+md10 |>
+  # join md10 to md24 using the shared GEOID and NAME columns
+  inner_join(md24, join_by(GEOID, NAME)) |>
+  # rename the first estimate to clarify that it's from 2010 and the second estimate to clarify that it's from 2024
+  rename(estimate2010=estimate.x, estimate2024=estimate.y) |>
+  mutate(min2010 = estimate2010-moe.x, max2010 = estimate2010+moe.x, min2024 = estimate2024-moe.y, max2024 = estimate2024+moe.y) |>
+  select(-variable.x, -variable.y, -moe.x, -moe.y) |>
+  mutate(change = ((estimate2024-estimate2010)/estimate2010)*100) |>
+  arrange(desc(change))
+```
+
+## Joining Census Data with Player Data
+
+Now that we've learned how to work with Census API data, let's combine it with data about where women's college basketball players come from. We've counted the 2025-26 players from the United States by home state and by home county. Joining those counts to Census population data lets us ask which places produce the most players *for their size*.
+
+The key to joining these datasets is the FIPS code - a standardized geographic identifier used by the Census Bureau. State FIPS codes are 2 digits, and county FIPS codes are 5 digits (state + county). In the player data, they are reflected in the `state_code` column for states and the `fips` column for counties. We'll use these to join the datasets together.
+
+### Task 8: Load the player data
+
+**Task** Run the following codeblock to load the state and county player counts. Examine the structure - what columns do you see? What data type are `state_code` and `fips`, and why might that be a problem? **Answer**
+
+```{r}
+players_state <- read_csv("data/wbb_players_by_state_2025_26.csv") |> clean_names()
+players_county <- read_csv("data/wbb_players_by_county_2025_26.csv") |> clean_names()
+
+glimpse(players_state)
+glimpse(players_county)
+```
+
+Notice that the state data has a `state_code` column (FIPS code) and the county data has a `fips` column (5-digit county FIPS). These are the keys we'll use to join with Census data.
+
+### Task 9: Join State-Level Census and Player Data
+
+Let's get state-level population data from the 2020 Census and join it with the player counts to explore which states produce the most players per person.
+
+**Task** Run the following code to get 2020 state populations and join them with the player data. Notice that we need to make sure the FIPS codes match in format (both as character types, and two digits). Which state produces the most players per 100,000 people? Which produces the fewest? Then look at `pct_in_state`: which states keep the most of their players at home, and where does Maryland rank? **Answer**
+
+```{r}
+# Get 2020 state population from Census
+state_pop_2020 <- get_decennial(
+  geography = "state",
+  variables = "P1_001N",  # Total population
+  year = 2020
+)
+
+# Clean the player data and prepare for joining
+players_state_clean <- players_state |>
+  # Make sure state_code is character for joining
+  mutate(state_code = as.character(state_code)) |>
+  # Pad single-digit state codes with leading zero
+  mutate(state_code = str_pad(state_code, width = 2, pad = "0"))
+
+# Join the datasets and calculate rates
+state_players_combined <- state_pop_2020 |>
+  inner_join(players_state_clean, join_by(GEOID == state_code)) |>
+  mutate(
+    players_per_100k = players / value * 100000,
+    pct_in_state = players_in_state / players * 100
+  )
+
+# View the combined data
+state_players_combined |>
+  select(NAME, value, players, players_per_100k, pct_in_state) |>
+  arrange(desc(players_per_100k))
+```
+
+### Task 10: Join County-Level Data for Maryland
+
+Now let's work with county-level data to explore Maryland specifically. We'll join ACS income and population data with the player counts to see if wealthier counties produce more players per capita.
+
+A per-100,000 rate makes sense for states, but for Maryland counties -- many of which have well under 100,000 people, and only a handful of players -- a per-10,000 rate is easier to grasp. And because some counties had no players, they aren't in the player data at all. We'll start with the Census data, use a `left_join()` so every county stays, and use `replace_na()` to turn the missing player counts into zeros.
+
+**Task** Run the following code to get Maryland county data from both sources and join them. Which counties produce the most players per 10,000 people? Do the wealthiest counties tend to produce more or fewer players? Which counties produced none? Baltimore County has more than 850,000 people but only a few players: what might explain that? **Answer**
+
+```{r}
+# Get Maryland county median income and population
+md_county_acs <- get_acs(
+  geography = "county",
+  variables = c(medincome = "B19013_001", population = "B01003_001"),
+  state = "MD",
+  year = 2021,
+  output = "wide"
+)
+
+# Filter player data for Maryland counties only
+md_players <- players_county |>
+  filter(state_name == "Maryland") |>
+  mutate(fips = as.character(fips))
+
+# Join the data
+md_combined <- md_county_acs |>
+  left_join(md_players, join_by(GEOID == fips)) |>
+  mutate(
+    players = replace_na(players, 0),
+    players_per_10k = players / populationE * 10000
+  )
+
+# Examine the relationship between income and player production
+md_combined |>
+  select(NAME, medincomeE, populationE, players, players_per_10k) |>
+  arrange(desc(players_per_10k))
+```
