@@ -2,17 +2,11 @@ project:
   type: book
   render:
     - "*.qmd"
-    - "!xl*.qmd"
     - "!geographic-basics.qmd"
-    - "!geographicanalysis.qmd"
-    - "!prep.qmd"
     - "!labs/"
     - "!pre_labs/"
     - "!data/"
     - "!images/"
-    - "!automating_analysis.qmd"
-    - "!gss.qmd"
-    - "!reverse_engineering*"
 
 book:
   title: "Data Journalism with R and the Tidyverse"
