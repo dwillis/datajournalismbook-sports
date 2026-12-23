@@ -158,7 +158,7 @@ Results the chapter relies on: r(turnovers, win%) = -0.62, p < 2.2e-16; r(3-poin
 - `_prep/build_bundles.sh [folders...]` rebuilds `<folder>/<folder>.zip` for pre_labs and labs, leaving out `__MACOSX`, `.DS_Store`, old zips and `student.*` files.
 
 ## Retired
-On 2026-12-08 (Phase 2), files used only by the Religion Edition were moved to `_prep/retired/`. On 2026-12-23 that folder was removed: 80 files, including the clergy, church payment, religion census and sermon data and the old `student` files. They remain in git history.
+On 2026-12-08 (Phase 2), files used only by the Religion Edition were moved to `_prep/retired/`. On 2026-12-23 that folder was removed: 80 files, including the clergy, church payment, religion census and sermon data and the old `student` files. It was also purged from this repo's git history that day, along with the lab answer keys and the cached ASAP Sports pages.
 
 Removed on 2026-12-09: the unused non-sports files that had been left in place here (`churches_md.csv` and `eo_md.csv` with the instructor file `prep.qmd`, county voters, WinRed, `md_contribs.csv.zip`, population estimates, foreclosures, the 2020 county JSON and the water shapefile), along with `reverse_engineering/` and the old spreadsheet, GSS and earthquake chapters. They remain in git history. `attendance.csv` stays as sports data, and `maryland_expenses.csv` stays as the source of `md_sports_expenditures.csv`.
 
