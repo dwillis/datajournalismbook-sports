@@ -34,7 +34,7 @@ The chapter order is set in [`_quarto.yml`](_quarto.yml).
 | `labs/lab_NN/` | Graded assignments, set up the same way as the pre-labs |
 | `data/` | Data files the chapters read. [`data/sports_data.md`](data/sports_data.md) documents each file: where it came from, how it was built, known problems, and which chapters use it |
 | `images/`, `pdfs/` | Screenshots and source PDFs used in chapters |
-| `_prep/` | Instructor-only material: scripts that download and build the data, raw downloads (`raw/`), answer keys (`answer_keys/`), and Religion Edition files that were retired but kept (`retired/`) |
+| `_prep/` | Instructor-only material: scripts that download and build the data, raw downloads (`raw/`), a check file for PDF extractions (`answer_keys/`; lab answer keys are kept in a separate private repo), and Religion Edition files that were retired but kept (`retired/`) |
 | `_book/` | Rendered HTML output |
 
 ## Working on the book

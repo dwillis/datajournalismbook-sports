@@ -1,3 +1,7 @@
 /.quarto/
 **/*.quarto_ipynb
 .Rproj.user
+
+# lab answers live in a private repo
+_prep/answer_keys/lab_*
+_prep/answer_keys/*softball*

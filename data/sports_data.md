@@ -68,7 +68,7 @@ Source: Maryland Lottery and Gaming monthly sports wagering workbooks, mdgaming.
 | `mpssaa_girls_indoor_track_honor_roll.pdf` | Winter book pp. 23–26. A clean single table: Year, Class, Champion—score, Coach, 2nd place, Coach, Site. Replaces the ASARB table. | pdfs.qmd, pre_lab_05 |
 | `mpssaa_girls_basketball_champions_1996_2025.pdf` | Winter book p. 5. Four class columns side by side, with champion and score on one line and the coach on the next, plus COVID-cancellation rows and "OT" suffixes. The split-and-recombine exercise; replaces Census 11s0077. | pdfs.qmd, pre_lab_05 |
 | `mpssaa_softball_champions_2007_2025.pdf` | Spring book p. 25. Same layout as girls basketball. For lab_05, replacing the UMD financial report, which would need an outside request. | lab_05, pre_lab_13 (LLM vs. Tabula) |
-| `_prep/answer_keys/mpssaa_*.csv` | Rows from the record-book parser's `championship_results.csv` (112 girls basketball, 72 softball), for checking extractions | — |
+| `_prep/answer_keys/mpssaa_girls_basketball_1996_2025.csv` | Rows from the record-book parser's `championship_results.csv` (112 girls basketball), for checking extractions. The softball version (72 rows) is in the private answer key repo | — |
 
 ### Unit 5 Tabula exports (`_prep/pdf_tabula_emulate.py`)
 Tabula isn't installed on the prep machine, so these CSVs were rebuilt the way Tabula's stream mode works: `pdftotext -bbox` word positions, with each word assigned to a column by its left edge. They keep Tabula's quirks (repeated header rows on each page, coach rows, COVID notes, tie lines with no year). If you re-export with real Tabula, check that the column count and row filters in the chapter still hold.
@@ -78,7 +78,7 @@ Tabula isn't installed on the prep machine, so these CSVs were rebuilt the way T
 | `tabula-mpssaa_girls_indoor_track_honor_roll.csv` | Autodetected tables from all four pages, with headers (163 rows) |
 | `tabula-mpssaa_girls_basketball_champions_1996_2025.csv` | Box around the data only, no headers (59 rows); cleans to 112 champions |
 | `pdfs/mpssaa_softball_champions_1976_2006.pdf` | Spring record book p. 24, two tables (AA/A/B/C 1978-88, 4A-1A 1989-2006), for lab_05 Q4 |
-| `_prep/answer_keys/tabula-mpssaa_softball_*.csv` | Instructor answer-key exports for lab_05 (72 + 116 champions = 188) |
+| `_prep/answer_keys/tabula-mpssaa_softball_*.csv` | Instructor answer-key exports for lab_05 (72 + 116 champions = 188). Not tracked here; kept in the private answer key repo |
 | `images/mpssaa_*.png` | Page renders for pdfs.qmd; `mpssaa_bb2.png` has the selection box drawn on it |
 
 ### Players by home state and county (`_prep/wbb_players_by_geo.R`)
