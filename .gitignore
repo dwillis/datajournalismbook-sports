@@ -5,3 +5,10 @@
 # lab answers live in a private repo
 _prep/answer_keys/lab_*
 _prep/answer_keys/*softball*
+
+# macOS and Python clutter
+.DS_Store
+__pycache__/
+
+# cached ASAP Sports pages; rebuild with _prep/asap_scrape.py
+_prep/raw/asap/
