@@ -23,11 +23,11 @@ But they are - mostly - very useful for people who write code and for those tryi
 
 **Task** Run the following code in the gray-colored codeblock below to load the libraries we'll use
 
-We'll be using a service called Groq for the examples here. You should [sign up for a free account](https://www.groq.com) and [create an API key](https://console.groq.com/docs/quickstart). Make sure you copy that key. We'll also need to install an R package to handle the responses:
+We'll be using a service called Groq for the examples here. You should [sign up for a free account](https://www.groq.com) and [create an API key](https://console.groq.com/docs/quickstart). Make sure you copy that key. We'll also need to install an R package to handle the responses. If you haven't installed it before, remove the # from the first two lines and run them once, then put the # back so it doesn't reinstall every time you knit:
 
 ```{r}
-library(devtools)
-devtools::install_github("heurekalabsco/axolotr")
+# install.packages("devtools")
+# devtools::install_github("heurekalabsco/axolotr")
 library(axolotr)
 ```
 
@@ -180,10 +180,10 @@ This will take a few minutes, so take the time to read more about it: <https://a
 
 Now switch back to RStudio, and install the `mall` package:
 
-**Task** Install the mall package by running this code, and then comment out the install.packages line. We'll tell the `mall` package to use the llama3.2 model via ollama.
+**Task** Install the mall package and load it. If you haven't installed it before, remove the # from the install line and run it once, then put the # back so it doesn't reinstall every time you knit. We'll tell the `mall` package to use the llama3.2 model via ollama.
 
 ```{r}
-install.packages("mall")
+# install.packages("mall")
 library(mall)
 library(tidyverse)
 llm_use("ollama", "llama3.2", seed = 100, temperature = 0)

@@ -156,10 +156,10 @@ First, you have to install and load a package that contains lots of extra themes
 
 ### Task 9: Run the following code
 
-**Task** Run the following code.
+**Task** Run the following code. If you haven't installed ggthemes before, remove the # from the install line and run it once, then put the # back so it doesn't reinstall every time you knit.
 
 ```{r}
-install.packages('ggthemes')
+# install.packages('ggthemes')
 library(ggthemes)
 ```
 

@@ -188,10 +188,10 @@ md_grants_loans |>
 
 ### Task 1: Install janitor
 
-**Task** Run the following codeblock to install the janitor package.
+**Task** Use the following codeblock to install the janitor package. If you haven't installed it before, remove the # from the install line and run it once, then put the # back so it doesn't reinstall every time you knit.
 
 ```{r}
-install.packages('janitor')
+# install.packages('janitor')
 ```
 
 ### Task 2: Load janitor and the raw rosters data

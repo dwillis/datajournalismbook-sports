@@ -19,10 +19,10 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ### Task 1: Install refinr package
 
-**Task** Run the following code in the gray-colored codeblock below to install refinr.
+**Task** Use the gray-colored codeblock below to install refinr. If you haven't installed it before, remove the # from the install line and run it once, then put the # back so it doesn't reinstall every time you knit.
 
 ```{r}
-install.packages('refinr')
+# install.packages('refinr')
 ```
 
 ### Task 2: Load libraries and settings

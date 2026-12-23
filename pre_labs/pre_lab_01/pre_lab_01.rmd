@@ -61,15 +61,13 @@ What does it return? Type your answer below:
 
 **Task** In the console, run the following code to install the Tidyverse:
 
-```{r}
+```{r, eval=FALSE}
 install.packages('tidyverse')
 ```
 
-**Task** Add that
+Then run the following code to install the rmarkdown library. You only need to install a package once. Both codeblocks are set to `eval=FALSE`, which means they won't run again when you knit this notebook.
 
-Then run the following code to install the rmarkdown library
-
-```{r}
+```{r, eval=FALSE}
 install.packages('rmarkdown')
 ```
 
