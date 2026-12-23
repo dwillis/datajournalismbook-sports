@@ -36,10 +36,16 @@ library(janitor)
 
 ### API Key
 
-To call Claude, you need an Anthropic API key. Store it as an environment variable so it never appears in your code or gets accidentally committed to GitHub. Run this line **in your console** and then restart R:
+To call Claude, you need an Anthropic API key. Store it as an environment variable so it never appears in your code or gets accidentally committed to GitHub. The place to keep it is a file called `.Renviron`, which R reads every time it starts. Run this line **in your console** to open that file:
 
 ```
-Sys.setenv(ANTHROPIC_API_KEY = "your-key-here")
+file.edit("~/.Renviron")
+```
+
+Add this line to the file, using your own key, then save it and restart R:
+
+```
+ANTHROPIC_API_KEY=your-key-here
 ```
 
 Once set, `ellmer` will find it automatically whenever you call `chat_anthropic()`. You can verify it is available with:

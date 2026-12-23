@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>25&nbsp; AI and Data Journalism – Data Journalism with R and the Tidyverse</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -69,15 +72,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./basicstats.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f44d2fa0b39953e31839d49989be9305.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0d3ac16015dd0859924b68075192f47b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -359,36 +361,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("devtools")</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"heurekalabsco/axolotr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Using GitHub PAT from the git credential store.</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Skipping install of 'axolotr' from a github remote, the SHA1 (1447e0f7) has not changed since last install.
-  Use `force = TRUE` to force installation</code></pre>
-</div>
 </div>
 <p>Then we can load that library and, using your API key, setup your credentials:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(axolotr)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">create_credentials</span>(<span class="at">GROQ_API_KEY =</span> <span class="st">"YOUR API KEY HERE"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Credentials updated successfully. Please restart your R session for changes to take effect.</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(axolotr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">create_credentials</span>(<span class="at">GROQ_API_KEY =</span> <span class="st">"YOUR API KEY HERE"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>See that “Please restart your R session for changes to take effect.”? Go ahead and do that; you’ll need to rerun the <code>library()</code> function above.</p>
-<p>Let’s make sure that worked. We’ll be using the <a href="https://ai.meta.com/blog/meta-llama-3-1/">Llama 3.1 model released by Meta</a>.</p>
+<p>Let’s make sure that worked. We’ll be using <a href="https://huggingface.co/Qwen">Qwen 3.8</a>, an open-weight model released by the Chinese company Alibaba. Groq regularly retires older models, so if you get an error saying a model does not exist, check <a href="https://console.groq.com/docs/models">Groq’s current list</a> and swap in another name.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>groq_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="st">"Give me five names for a pet lemur"</span>,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"llama-3.1-8b-instant"</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Error in Groq API call: </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>groq_response</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>groq_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask_groq</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="st">"Give me five names for a pet lemur"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"qwen/qwen3.8-27b"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(groq_response)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>NULL</code></pre>
+<pre><code>Here are five creative and fitting names for a pet lemur, ranging from playful to nature-inspired:
+
+1. **Zippy** – Lemurs are known for their quick, agile movements and energetic personalities, making this a fun and fitting choice.
+2. **Luna** – A popular name for nocturnal or twilight-active animals, reflecting the lemur’s often mysterious and elegant demeanor.
+3. **Kiko** – A short, catchy name that sounds playful and is easy to call out. It also has a slight nod to “monkey” without being generic.
+4. **Sable** – Inspired by the sleek, dark fur of many lemur species (like the ring-tailed lemur’s tail or the black-and-white ruffed lemur), this name adds a touch of elegance.
+5. **Momo** – A sweet, simple name that’s easy to remember and sounds affectionate, perfect for a small, expressive pet.
+
+*Note: Keep in mind that lemurs are exotic animals with complex care needs, and in many regions, keeping them as pets is illegal or highly regulated. Always check local laws and consider the ethical implications of pet ownership for wild species.*</code></pre>
 </div>
 </div>
 <p>I guess you’re getting a lemur?</p>
@@ -404,49 +402,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>If you’ve tried to use a large language model to actually do data analysis, it <em>can</em> work, but often the results can be frustrating. Think of AI as a potentially useful assistant for the work you’re doing. If you have a clear idea of the question you want to ask or the direction you want to go, they can help. If you don’t have a clear idea or question, they probably will be less helpful. Let’s go over a quick example of each use.</p>
 <section id="turning-unstructured-information-into-data" class="level3" data-number="25.2.1">
 <h3 data-number="25.2.1" class="anchored" data-anchor-id="turning-unstructured-information-into-data"><span class="header-section-number">25.2.1</span> Turning Unstructured Information into Data</h3>
-<p>News organizations are sitting on a trove of valuable raw materials - the words, images, audio and video that they produce every day. We can (hopefully) search it, but search doesn’t always deliver meaning, let alone elevate patterns. For that, often it helps to turn that information into structured data. Let’s look at an example involving my friend Tyson Evans, who recently celebrated his 10th wedding anniversary. You can read about <a href="https://www.nytimes.com/2014/06/22/fashion/weddings/gabriela-herman-tyson-evans.html?unlocked_article_code=1.1E0.POK5.J1hIzAwr-D6N&amp;smid=url-share">his wedding in The New York Times</a>.</p>
-<p>This announcement is a story, but it’s also data - or it should be.</p>
+<p>News organizations are sitting on a trove of valuable raw materials - the words, images, audio and video that they produce every day. We can (hopefully) search it, but search doesn’t always deliver meaning, let alone elevate patterns. For that, often it helps to turn that information into structured data. Athletic departments produce the same kind of raw material: every week, they post press releases about game results, awards and honors. Here’s one from the University of Maryland, announcing that a women’s basketball player was named the school’s athlete of the week.</p>
+<p>This release is a story, but it’s also data - or it should be. It has a player’s name, her class, her team’s record, her statistics and the team’s next game. What if we could extract those pieces of the text into, say, a CSV file? That’s something that LLMs are pretty good at. Let’s give it a shot using the full text of that release:</p>
 <div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="images/evans_wedding.png" class="img-fluid figure-img" width="336"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>What if we could extract those highlighted portions of the text into, say, a CSV file? That’s something that LLMs are pretty good at. Let’s give it a shot using the full text of that announcement:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>text <span class="ot">=</span> <span class="st">"Gabriela Nunes Herman and Tyson Charles Evans were married Saturday at the home of their friends Marcy Gringlas and Joel Greenberg in Chilmark, Mass. Rachel Been, a friend of the couple who received a one-day solemnization certificate from Massachusetts, officiated. The bride, 33, will continue to use her name professionally. She is a Brooklyn-based freelance photographer for magazines and newspapers. She graduated from Wesleyan University in Middletown, Conn. She is a daughter of Dr. Talia N. Herman of Brookline, Mass., and Jeffrey N. Herman of Cambridge, Mass. The bride’s father is a lawyer and the executive vice president of DecisionQuest, a national trial consulting firm in Boston. Her mother is a senior primary care internist at Harvard Vanguard Medical Associates, a practice in Boston. The groom, 31, is a deputy editor of interactive news at The New York Times and an adjunct professor at the Columbia University Graduate School of Journalism. He graduated from the University of California, Los Angeles. He is the son of Carmen K. Evans of Climax Springs, Mo., and Frank J. Evans of St. Joseph, Mo. The groom’s father retired as the president of UPCO, a national retailer of pet supplies in St. Joseph."</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>evans_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask</span>(</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="fu">paste</span>(<span class="st">"Given the following text, extract information into a CSV file with the following structure with no yapping: celebrant1,celebrant2,location,officiant,celebrant1_age,celebrant2_age,celebrant1_parent1,celebrant1_parent2,celebrant2_parent1,celebrant2_parent2"</span>, text),</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"llama-3.1-8b-instant"</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Error in Groq API call: </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>evans_response</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>text <span class="ot">=</span> <span class="st">"COLLEGE PARK, MD - Each week during the 2026-27 season, a Maryland student-athlete who has demonstrated excellence both on and off the field of competition is selected as the Solomon Eye Physicians &amp; Surgeons Terp of the Week. This week's honoree is senior Nunu Agara of women's basketball. Agara picked up back-to-back double-doubles this week as she led 18th-ranked Maryland (7-1) to two key victories last week. She averaged 13.0 points, 12.0 rebounds, 2.0 steals and 45.5 percent from the field in the Terps' two games. Against Monmouth Tuesday, she posted her first double-double as a Terrapin with 12 points and 10 rebounds, along with two steals, a block and an assist in just 22 minutes. At Towson Saturday, she steadied the Terps in their first true road test of the season. She scored a season-high 14 points with a season-high 14 rebounds, with two steals. She went 5-10 from the floor and 4-5 at the foul line. Maryland led by just five at halftime. Agara made a key bucket to start the second half to jumpstart a 15-2 run for Maryland to pull away. Agara has scored in double figures in six of eight games this year and is averaging 10.1 points and 6.6 rebounds so far this season. Agara and the Terps will take on No. 6 Connecticut Saturday at the Barclays Center in Brooklyn, N.Y. The Terps and the Huskies will tip off at approximately 4:30 p.m. on FOX."</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>terp_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask_groq</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="fu">paste</span>(<span class="st">"Given the following text, extract information into a CSV file with the following structure with no yapping: player,class,sport,team_record,week_points_per_game,week_rebounds_per_game,season_points_per_game,season_rebounds_per_game,next_opponent,next_game_location,tv_network"</span>, text),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"qwen/qwen3.8-27b"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(terp_response)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>NULL</code></pre>
+<pre><code>player,class,sport,team_record,week_points_per_game,week_rebounds_per_game,season_points_per_game,season_rebounds_per_game,next_opponent,next_game_location,tv_network
+Nunu Agara,senior,women's basketball,7-1,13.0,12.0,10.1,6.6,No. 6 Connecticut,Barclays Center in Brooklyn N.Y.,FOX</code></pre>
 </div>
 </div>
-<p>A brief word about that “no yapping” bit; it’s a way to tell your friendly LLM to cut down on the chattiness in its response. What we care about is the data, not the narrative. And look at the results: without even providing an example or saying that the text described a wedding, the LLM did a solid job. Now imagine if you could do this with hundreds or thousands of similar announcements. You’ve just built a database.</p>
+<p>A brief word about that “no yapping” bit; it’s a way to tell your friendly LLM to cut down on the chattiness in its response. What we care about is the data, not the narrative. And look at the results: without providing an example or explaining what an athlete of the week is, the LLM should do a solid job. But check it carefully: the release has two sets of averages – one for the week and one for the season – and that’s exactly the kind of thing an LLM can mix up. Now imagine if you could do this with hundreds or thousands of similar releases from every school in a conference. You’ve just built a database.</p>
 </section>
 <section id="helping-with-code-debugging-and-explanation" class="level3" data-number="25.2.2">
 <h3 data-number="25.2.2" class="anchored" data-anchor-id="helping-with-code-debugging-and-explanation"><span class="header-section-number">25.2.2</span> Helping with Code Debugging and Explanation</h3>
 <p>When you’re writing code and run into error messages, you should read them. But if they do not make sense to you, you can ask an LLM to do some translation, which is another great use case for AI. As with any debugging exercise, you should provide some context, things like “Using R and the tidyverse …” and describing what you’re trying to do, but you also can ask LLMs to explain an error message in a different way. Here’s an example:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>debug_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask</span>(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="st">"Explain the following R error message using brief, simple language and suggest a single fix. I am using the tidyverse library: could not find function '|&gt;'"</span>,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"llama-3.1-8b-instant"</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Error in Groq API call: </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>debug_response</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>debug_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask_groq</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="st">"Explain the following R error message using brief, simple language and suggest a single fix. I am using the tidyverse library: could not find function '|&gt;'"</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"qwen/qwen3.8-27b"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(debug_response)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>NULL</code></pre>
+<pre><code>**Explanation:**
+Your R version is too old. The pipe operator (`|&gt;`) was introduced in R 4.1.0.
+
+**Fix:**
+Update R to version 4.1.0 or newer.</code></pre>
 </div>
 </div>
 <p>The trouble is that if you run that several times, it will give you slightly different answers. Not fact machines. But you should be able to try some of the suggested solutions and see if any of them work. An even better use could be to pass in working code that you’re not fully understanding and ask the LLM to explain it to you.</p>
@@ -455,16 +444,206 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 data-number="25.2.3" class="anchored" data-anchor-id="brainstorming-about-strategies-for-data-analysis-and-visualization"><span class="header-section-number">25.2.3</span> Brainstorming about Strategies for Data Analysis and Visualization</h3>
 <p>Let’s say that you have some data that you want to interview, but aren’t sure how to proceed. LLMs can provide some direction, but you may not want to follow their directions exactly. You shouldn’t accept their judgments uncritically; you’ll still need to think for yourself. Here’s an example of how that might go:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>idea_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask</span>(</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="st">"I have a CSV file of daily data on campus police incidents, including the type of incident, building location and time. Using R and the tidyverse, suggest some ways that I could find patterns in the data. Use the new-style pipe operator (|&gt;) in any code examples"</span>,</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"llama-3.1-8b-instant"</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Error in Groq API call: </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>idea_response</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>idea_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask_groq</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt =</span> <span class="st">"I have a CSV file of game-by-game statistics for every NCAA Division I women's basketball team, including the date, opponent, home or away, points scored and allowed, rebounds, turnovers and 3-point attempts. Using R and the tidyverse, suggest some ways that I could find patterns in the data. Use the new-style pipe operator (|&gt;) in any code examples"</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"qwen/qwen3.8-27b"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(idea_response)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>NULL</code></pre>
+<pre><code>Here are several ways to find patterns in your NCAA Division I women's basketball data using R and the tidyverse, utilizing the new-style pipe operator (`|&gt;`).
+
+### 1. Data Preparation and Cleaning
+First, ensure your data is in a tidy format. Each row should represent one game, with columns for `date`, `team`, `opponent`, `location` (home/away), `points_scored`, `points_allowed`, `rebounds`, `turnovers`, and `three_point_attempts`.
+
+```r
+library(tidyverse)
+
+# Load data
+games &lt;- read_csv("ncaa_womens_basketball.csv")
+
+# Ensure date is in Date format
+games &lt;- games |&gt;
+  mutate(date = as.Date(date))
+
+# Create a margin of victory (positive = win, negative = loss)
+games &lt;- games |&gt;
+  mutate(margin = points_scored - points_allowed)
+```
+
+### 2. Home vs. Away Performance
+Analyze whether teams perform significantly better at home.
+
+```r
+home_away_patterns &lt;- games |&gt;
+  group_by(location) |&gt;
+  summarise(
+    avg_margin = mean(margin),
+    win_rate = mean(margin &gt; 0),
+    avg_points_scored = mean(points_scored),
+    avg_points_allowed = mean(points_allowed),
+    .groups = "drop"
+  ) |&gt;
+  arrange(location)
+
+print(home_away_patterns)
+```
+
+### 3. Correlation Between Stats and Winning
+Identify which statistical categories are most strongly correlated with winning.
+
+```r
+correlations &lt;- games |&gt;
+  select(points_scored, points_allowed, rebounds, turnovers, three_point_attempts, margin) |&gt;
+  cor()
+
+# Focus on correlation with margin
+margin_correlations &lt;- correlations[,"margin"] |&gt;
+  as.data.frame() |&gt;
+  rownames_to_column("stat") |&gt;
+  filter(stat != "margin") |&gt;
+  arrange(desc(abs(margin)))
+
+print(margin_correlations)
+```
+
+### 4. Team-Specific Trends: Consistency and Volatility
+Calculate the standard deviation of margins for each team to identify consistent vs. volatile teams.
+
+```r
+team_consistency &lt;- games |&gt;
+  group_by(team) |&gt;
+  summarise(
+    games_played = n(),
+    avg_margin = mean(margin),
+    margin_sd = sd(margin),
+    win_rate = mean(margin &gt; 0),
+    .groups = "drop"
+  ) |&gt;
+  filter(games_played &gt;= 10) |&gt;
+  arrange(desc(avg_margin))
+
+# Identify teams with high consistency (low SD) and high win rate
+consistent_winners &lt;- team_consistency |&gt;
+  filter(margin_sd &lt; 10, win_rate &gt; 0.7)
+
+print(consistent_winners)
+```
+
+### 5. Turnover Impact
+Analyze how turnovers affect the margin of victory.
+
+```r
+turnover_impact &lt;- games |&gt;
+  group_by(turnover_bin = cut(turnovers, breaks = c(0, 8, 12, 16, 20), labels = c("Low", "Medium", "High", "Very High"))) |&gt;
+  summarise(
+    avg_margin = mean(margin),
+    win_rate = mean(margin &gt; 0),
+    n = n(),
+    .groups = "drop"
+  ) |&gt;
+  arrange(turnover_bin)
+
+print(turnover_impact)
+```
+
+### 6. Three-Point Shooting Efficiency
+Examine the relationship between 3-point attempts and points scored, and whether it correlates with winning.
+
+```r
+three_point_analysis &lt;- games |&gt;
+  mutate(three_point_efficiency = points_scored / three_point_attempts) |&gt;
+  group_by(team) |&gt;
+  summarise(
+    avg_three_attempts = mean(three_point_attempts),
+    avg_three_efficiency = mean(three_point_efficiency),
+    avg_margin = mean(margin),
+    .groups = "drop"
+  ) |&gt;
+  filter(avg_three_attempts &gt; 0) |&gt;
+  arrange(desc(avg_margin))
+
+# Correlation between 3-point efficiency and margin
+three_point_correlation &lt;- games |&gt;
+  filter(three_point_attempts &gt; 0) |&gt;
+  summarise(
+    correlation = cor(three_point_attempts, margin)
+  )
+
+print(three_point_correlation)
+```
+
+### 7. Time-Series Patterns: Season Progression
+Analyze how team performance changes over the course of the season.
+
+```r
+# Assign a game number to each team's games
+games_with_sequence &lt;- games |&gt;
+  group_by(team) |&gt;
+  mutate(game_number = row_number()) |&gt;
+  ungroup()
+
+# Bin games into early, mid, and late season
+games_with_sequence &lt;- games_with_sequence |&gt;
+  mutate(season_phase = case_when(
+    game_number &lt;= 10 ~ "Early",
+    game_number &lt;= 20 ~ "Mid",
+    TRUE ~ "Late"
+  ))
+
+season_trends &lt;- games_with_sequence |&gt;
+  group_by(season_phase) |&gt;
+  summarise(
+    avg_margin = mean(margin),
+    avg_points_scored = mean(points_scored),
+    avg_points_allowed = mean(points_allowed),
+    .groups = "drop"
+  ) |&gt;
+  arrange(season_phase)
+
+print(season_trends)
+```
+
+### 8. Visualization
+Use `ggplot2` to visualize key patterns.
+
+```r
+# Plot 1: Home vs. Away Margin Distribution
+ggplot(games, aes(x = location, y = margin, fill = location)) +
+  geom_boxplot() +
+  labs(title = "Margin of Victory by Location",
+       x = "Location",
+       y = "Margin of Victory") +
+  theme_minimal()
+
+# Plot 2: Correlation between Turnovers and Margin
+ggplot(games, aes(x = turnovers, y = margin)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Turnovers vs. Margin of Victory",
+       x = "Turnovers",
+       y = "Margin of Victory") +
+  theme_minimal()
+
+# Plot 3: Team Consistency (Avg Margin vs. SD of Margin)
+ggplot(team_consistency, aes(x = avg_margin, y = margin_sd, color = win_rate)) +
+  geom_point() +
+  scale_color_gradient(low = "red", high = "green") +
+  labs(title = "Team Consistency: Avg Margin vs. Volatility",
+       x = "Average Margin",
+       y = "Standard Deviation of Margin",
+       color = "Win Rate") +
+  theme_minimal()
+```
+
+### Key Patterns to Look For:
+1. **Home Court Advantage**: Is the average margin significantly higher at home?
+2. **Turnover Penalty**: Do teams with higher turnovers have lower win rates?
+3. **Three-Point Efficiency**: Is higher 3-point efficiency correlated with higher margins?
+4. **Season Progression**: Do teams improve or decline over the season?
+5. **Consistency**: Are there teams with low variance in margins (consistent performers)?
+
+These analyses will help you identify actionable insights and patterns in the data.</code></pre>
 </div>
 </div>
 <p>Note that the column names may not match your data; the LLM is making predictions about your data, so you could provide the column names.</p>

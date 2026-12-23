@@ -360,7 +360,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pressers <span class="sc">|&gt;</span> <span class="fu">count</span>(season, event)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 16 x 3
+<pre><code># A tibble: 16 × 3
    season  event                  n
    &lt;chr&gt;   &lt;chr&gt;              &lt;int&gt;
  1 2017-18 Big Ten Tournament   254
@@ -404,7 +404,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>unique_words</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3,957,303 x 7
+<pre><code># A tibble: 3,956,990 × 7
    team         speaker                role   season  date       result word    
    &lt;chr&gt;        &lt;chr&gt;                  &lt;chr&gt;  &lt;chr&gt;   &lt;date&gt;     &lt;chr&gt;  &lt;chr&gt;   
  1 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      i       
@@ -412,12 +412,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  3 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      the     
  4 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      big     
  5 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      ten     
- 6 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      confere~
+ 6 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      confere…
  7 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      is      
  8 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      one     
  9 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      of      
 10 Northwestern Pallas Kunaiyi-Akpanah player 2017-18 2018-02-28 W      the     
-# i 3,957,293 more rows</code></pre>
+# ℹ 3,956,980 more rows</code></pre>
 </div>
 </div>
 <p>Now we can look at the top words in this dataset. Let’s limit ourselves to making a plot of the top 25 words, and we’ll use the function <code>count</code> to do the counting:</p>
@@ -479,20 +479,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Joining with `by = join_by(word)`</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 50 x 3
+<pre><code># A tibble: 50 × 3
    word        n percent
    &lt;chr&gt;   &lt;int&gt;   &lt;dbl&gt;
  1 hard     6411   0.853
  2 job      4923   0.655
  3 excited  3981   0.530
- 4 proud    3972   0.529
+ 4 proud    3972   0.528
  5 defense  3658   0.487
  6 shots    3648   0.485
  7 program  3496   0.465
- 8 love     3409   0.454
+ 8 love     3409   0.453
  9 fun      3245   0.432
 10 court    3154   0.420
-# i 40 more rows</code></pre>
+# ℹ 40 more rows</code></pre>
 </div>
 </div>
 <p>Those seem like more relevant unique words: “hard,” “proud,” “excited,” “defense,” “tough.” That’s the vocabulary of a coach describing effort and a player thanking her teammates.</p>
@@ -513,7 +513,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Joining with `by = join_by(word)`</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 62 x 3
+<pre><code># A tibble: 62 × 3
    team        word             n
    &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt;
  1 Connecticut hard           279
@@ -526,7 +526,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Connecticut court          150
  9 Connecticut uconn          147
 10 Connecticut easy           146
-# i 52 more rows</code></pre>
+# ℹ 52 more rows</code></pre>
 </div>
 </div>
 <p>Raw counts are fine, but they’re biased toward common words. A more journalistically interesting question is: <strong>what words are distinctive to each team?</strong> That’s what TF-IDF (term frequency-inverse document frequency) measures. A word scores high if it’s frequent in one document (here, one team’s press conferences) but rare in the others.</p>
@@ -545,7 +545,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(tf_idf, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 64 x 6
+<pre><code># A tibble: 64 × 6
    team        word            n       tf   idf   tf_idf
    &lt;chr&gt;       &lt;chr&gt;       &lt;int&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
  1 Connecticut paige         209 0.00610  0.405 0.00247 
@@ -553,12 +553,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  3 Connecticut dorka          29 0.000846 1.79  0.00152 
  4 Connecticut lou            29 0.000846 1.79  0.00152 
  5 Connecticut nika           40 0.00117  1.10  0.00128 
- 6 Connecticut aubrey         24 0.000701 1.79  0.00126 
+ 6 Connecticut aubrey         24 0.000700 1.79  0.00125 
  7 Connecticut azzi           62 0.00181  0.693 0.00125 
  8 Connecticut aaliyah        57 0.00166  0.693 0.00115 
  9 Connecticut connecticut    97 0.00283  0.405 0.00115 
 10 Connecticut liv            31 0.000905 1.10  0.000994
-# i 54 more rows</code></pre>
+# ℹ 54 more rows</code></pre>
 </div>
 </div>
 <p>Those are mostly first names and nicknames: “paige” and “azzi” for UConn, “raven” and “zia” for South Carolina, “flau’jae” for LSU. That makes sense – the thing most unique to a team is who is on it – and it’s a good reminder that TF-IDF finds what’s <em>different</em>, which is not always what’s <em>interesting</em>. A reporter who wanted themes rather than names would need to add a list of player names to the stop words, which we could build from the roster data.</p>
@@ -590,7 +590,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(n, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 64 x 3
+<pre><code># A tibble: 64 × 3
    team        bigram                     n
    &lt;chr&gt;       &lt;chr&gt;                  &lt;int&gt;
  1 Connecticut national championship    126
@@ -603,7 +603,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Connecticut final fours               21
  9 Connecticut national championships    15
 10 Connecticut fourth quarter            14
-# i 54 more rows</code></pre>
+# ℹ 54 more rows</code></pre>
 </div>
 </div>
 <p>Bigrams give us more nuanced results than single words – we can see phrases that capture framing and context that individual words miss, like the name of an arena or a full player name.</p>
@@ -626,7 +626,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(tf_idf, <span class="at">n =</span> <span class="dv">15</span>) <span class="sc">|&gt;</span></span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 33 x 6
+<pre><code># A tibble: 33 × 6
    speaker     word          n       tf   idf   tf_idf
    &lt;chr&gt;       &lt;chr&gt;     &lt;int&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
  1 Dawn Staley raven        79 0.00336  0.693 0.00233 
@@ -637,9 +637,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  6 Dawn Staley paint        25 0.00106  0.693 0.000738
  7 Dawn Staley sacrifice    24 0.00102  0.693 0.000708
  8 Dawn Staley core         21 0.000894 0.693 0.000620
- 9 Dawn Staley hotel        20 0.000852 0.693 0.000590
-10 Dawn Staley joyce        20 0.000852 0.693 0.000590
-# i 23 more rows</code></pre>
+ 9 Dawn Staley hotel        20 0.000851 0.693 0.000590
+10 Dawn Staley joyce        20 0.000851 0.693 0.000590
+# ℹ 23 more rows</code></pre>
 </div>
 </div>
 <p>Some of that is names again, but not all of it. Staley’s list includes words like “habits,” “elite” and “sacrifice,” and also “black,” which comes from how often she talked about opportunities for Black coaches. Auriemma’s includes “Notre Dame” – UConn’s old rival – and “regionals.” Each of those is a thread a reporter could pull by going back to the full answers.</p>
@@ -668,20 +668,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">per_10k_words =</span> <span class="fu">round</span>(money_mentions <span class="sc">/</span> total_words <span class="sc">*</span> <span class="dv">10000</span>, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(per_10k_words))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 48 x 4
+<pre><code># A tibble: 48 × 4
    team              money_mentions total_words per_10k_words
    &lt;chr&gt;                      &lt;int&gt;       &lt;int&gt;         &lt;dbl&gt;
- 1 Texas Christian               88       44533          19.8
- 2 Louisiana State              171      113354          15.1
- 3 South Carolina               213      192697          11.1
- 4 Louisville                   137      148764           9.2
- 5 Georgia                       21       22983           9.1
- 6 Mississippi State             24       26793           9  
- 7 North Carolina                67       78799           8.5
- 8 Arizona                       42       50904           8.3
- 9 Virginia Tech                 50       62574           8  
-10 Vanderbilt                    29       36478           7.9
-# i 38 more rows</code></pre>
+ 1 Texas Christian               88       44525          19.8
+ 2 Louisiana State              171      113345          15.1
+ 3 South Carolina               213      192686          11.1
+ 4 Louisville                   137      148752           9.2
+ 5 Georgia                       21       22981           9.1
+ 6 Mississippi State             24       26788           9  
+ 7 North Carolina                67       78791           8.5
+ 8 Arizona                       42       50902           8.3
+ 9 Vanderbilt                    29       36474           8  
+10 Virginia Tech                 50       62571           8  
+# ℹ 38 more rows</code></pre>
 </div>
 </div>
 <p>TCU and LSU top the list. That’s worth a closer look: LSU’s roster included two of the best-known NIL earners in the sport, and TCU rebuilt its roster almost entirely through the transfer portal.</p>
@@ -720,7 +720,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(season, role, per_10k_words) <span class="sc">|&gt;</span></span>
 <span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> role, <span class="at">values_from =</span> per_10k_words)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 8 x 4
+<pre><code># A tibble: 8 × 4
   season  coach player other
   &lt;chr&gt;   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
 1 2017-18   0.2   NA    NA  
@@ -750,7 +750,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(n, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 50 x 3
+<pre><code># A tibble: 50 × 3
    role  bigram                n
    &lt;chr&gt; &lt;chr&gt;             &lt;int&gt;
  1 coach transfer portal     154
@@ -763,7 +763,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 coach grad transfers        6
  9 coach nil money             6
 10 coach portal nil            6
-# i 40 more rows</code></pre>
+# ℹ 40 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -781,7 +781,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(bigram, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">top_n</span>(<span class="dv">25</span>, n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 27 x 2
+<pre><code># A tibble: 27 × 2
    bigram            n
    &lt;chr&gt;         &lt;int&gt;
  1 pay attention    99
@@ -794,7 +794,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 us pay           31
  9 the house        23
 10 house and        21
-# i 17 more rows</code></pre>
+# ℹ 17 more rows</code></pre>
 </div>
 </div>
 <p>“Pay attention” is the most common “pay” phrase by far, and “my house” and “packed house” outnumber anything about a settlement. That means the team rankings above are inflated by words that have nothing to do with money. Before reporting that a team “talks about money” more than others, you’d want to remove those words, or count only specific phrases.</p>
@@ -844,7 +844,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(n, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 61 x 4
+<pre><code># A tibble: 61 × 4
    team        word        sentiment     n
    &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;     &lt;int&gt;
  1 Connecticut hard        negative    279
@@ -857,7 +857,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Connecticut offensively negative     42
  9 Connecticut crazy       negative     41
 10 Connecticut missed      negative     41
-# i 51 more rows</code></pre>
+# ℹ 51 more rows</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>presser_sentiment <span class="sc">|&gt;</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(sentiment <span class="sc">==</span> <span class="st">"positive"</span>) <span class="sc">|&gt;</span></span>
@@ -865,7 +865,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(n, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 60 x 4
+<pre><code># A tibble: 60 × 4
    team        word   sentiment     n
    &lt;chr&gt;       &lt;chr&gt;  &lt;chr&gt;     &lt;int&gt;
  1 Connecticut like   positive   1290
@@ -878,7 +878,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Connecticut best   positive    295
  9 Connecticut pretty positive    186
 10 Connecticut easy   positive    146
-# i 50 more rows</code></pre>
+# ℹ 50 more rows</code></pre>
 </div>
 </div>
 <p>Be careful with the top negative words – basketball language uses words like “hard,” “aggressive,” “defensive” and “offensive” in ways that a generic lexicon can’t distinguish from, say, a news article. “Offensive” is negative in bing because it usually means insulting; in a press conference it almost always means scoring. “We played hard” is praise.</p>
@@ -891,7 +891,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> sentiment, <span class="at">values_from =</span> n) <span class="sc">|&gt;</span></span>
 <span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct_positive =</span> <span class="fu">round</span>(positive <span class="sc">/</span> (positive <span class="sc">+</span> negative) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 5
+<pre><code># A tibble: 6 × 5
   role   result negative positive pct_positive
   &lt;chr&gt;  &lt;chr&gt;     &lt;int&gt;    &lt;int&gt;        &lt;dbl&gt;
 1 coach  L          8305    25181         75.2

@@ -350,13 +350,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/wbbstats25.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 362 Columns: 34
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (2): School, Season
 dbl (32): Rank, Games, OverallWins, OverallLosses, WinPct, OverallSRS, Overa...
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
 <p>Let’s add a column called <code>points_per_game</code> to calculate how many points each team scored per game. The code to calculate a rate is pretty simple. Remember, with <code>summarize</code>, we used <code>n()</code> to count things. With <code>mutate</code>, we use very similar syntax to calculate a new value – a new column of data – using other values in our dataset.</p>
@@ -387,26 +387,26 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>team_stats <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(points_per_game)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 362 x 35
+<pre><code># A tibble: 362 × 35
     Rank School     Games OverallWins OverallLosses WinPct OverallSRS OverallSOS
    &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
- 1   168 Massachus~    28           3            25  0.107     -22.1       -7.12
- 2     6 Alabama S~    30           6            24  0.2       -27.8       -4.21
- 3   115 Houston C~    29           6            23  0.207     -19.1       -2.91
- 4   274 South Car~    31           2            29  0.065     -31.7      -10.5 
- 5    37 Cal State~    30           2            28  0.067     -23.4       -5.99
- 6   214 Northeast~    28           3            25  0.107     -26.6       -8.83
+ 1   168 Massachus…    28           3            25  0.107     -22.1       -7.12
+ 2     6 Alabama S…    30           6            24  0.2       -27.8       -4.21
+ 3   115 Houston C…    29           6            23  0.207     -19.1       -2.91
+ 4   274 South Car…    31           2            29  0.065     -31.7      -10.5 
+ 5    37 Cal State…    30           2            28  0.067     -23.4       -5.99
+ 6   214 Northeast…    28           3            25  0.107     -26.6       -8.83
  7   360 Xavier        31           7            24  0.226      -5.64       5.68
  8   171 Mercer        30           8            22  0.267     -17.3       -5.69
  9    62 Cornell       27           7            20  0.259      -9.54      -2.32
-10   198 New Hamps~    30          10            20  0.333     -15.2       -7.85
-# i 352 more rows
-# i 27 more variables: ConferenceWins &lt;dbl&gt;, ConferenceLosses &lt;dbl&gt;,
+10   198 New Hamps…    30          10            20  0.333     -15.2       -7.85
+# ℹ 352 more rows
+# ℹ 27 more variables: ConferenceWins &lt;dbl&gt;, ConferenceLosses &lt;dbl&gt;,
 #   HomeWins &lt;dbl&gt;, HomeLosses &lt;dbl&gt;, AwayWins &lt;dbl&gt;, AwayLosses &lt;dbl&gt;,
 #   ForPoints &lt;dbl&gt;, OppPoints &lt;dbl&gt;, Minutes &lt;dbl&gt;, FieldGoalsMade &lt;dbl&gt;,
 #   FieldGoalsAttempted &lt;dbl&gt;, FieldGoalPCT &lt;dbl&gt;, ThreePointMade &lt;dbl&gt;,
 #   ThreePointAttempts &lt;dbl&gt;, ThreePointPct &lt;dbl&gt;, FreeThrowsMade &lt;dbl&gt;,
-#   FreeThrowsAttempted &lt;dbl&gt;, FreeThrowPCT &lt;dbl&gt;, OffensiveRebounds &lt;dbl&gt;, ...</code></pre>
+#   FreeThrowsAttempted &lt;dbl&gt;, FreeThrowPCT &lt;dbl&gt;, OffensiveRebounds &lt;dbl&gt;, …</code></pre>
 </div>
 </div>
 <p>Massachusetts-Lowell scored the fewest points per game in Division I, 47.3 – nearly 40 points a game fewer than Florida State. Using <code>mutate()</code> allows us to create a comparison that’s fair to teams that played different numbers of games.</p>
@@ -431,32 +431,32 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sports_expenses <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_sports_expenditures.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 306 Columns: 14
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (12): expenditure_date, payee_name, address, payee_type, committee_name,...
 dbl  (1): amount
 lgl  (1): expense_toward
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sports_expenses</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 306 x 14
+<pre><code># A tibble: 306 × 14
    expenditure_date payee_name          address payee_type amount committee_name
    &lt;chr&gt;            &lt;chr&gt;               &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;         
- 1 3/9/2022         Time Out For Sports 9716 B~ Business/~  963.  Geelhaar  Gle~
- 2 8/27/2021        St Michaels High S~ Seymou~ Business/~  500   Mautz  (John)~
- 3 9/14/2021        Delaware North Spo~ 555 Ru~ Business/~  501.  Olszewski  Jo~
- 4 11/12/2021       Oak Creek Country ~ 600 Bo~ Business/~ 1830   Amin  Mahasin~
- 5 7/1/2021         CHESAPEAKE HILLS G~ 11325 ~ Business/~ 5740.  McDowell  (Pa~
- 6 8/26/2021        Yorktown Sports     201 Ga~ Business/~ 1796.  Beulah  Curti~
- 7 9/16/2021        Yorktown Sports     201 Ga~ Business/~  156.  Beulah  Curti~
- 8 9/16/2021        Yorktown Sports     201 Ga~ Business/~  334.  Beulah  Curti~
- 9 6/28/2021        CHESAPEAKE HILLS G~ 11325 ~ Business/~   99.5 McDowell  (Pa~
-10 7/23/2021        Yorktowne Sports    201 Ga~ Business/~  526.  Karczeski  Mi~
-# i 296 more rows
-# i 8 more variables: expense_category &lt;chr&gt;, expense_purpose &lt;chr&gt;,
+ 1 3/9/2022         Time Out For Sports 9716 B… Business/…  963.  Geelhaar  Gle…
+ 2 8/27/2021        St Michaels High S… Seymou… Business/…  500   Mautz  (John)…
+ 3 9/14/2021        Delaware North Spo… 555 Ru… Business/…  501.  Olszewski  Jo…
+ 4 11/12/2021       Oak Creek Country … 600 Bo… Business/… 1830   Amin  Mahasin…
+ 5 7/1/2021         CHESAPEAKE HILLS G… 11325 … Business/… 5740.  McDowell  (Pa…
+ 6 8/26/2021        Yorktown Sports     201 Ga… Business/… 1796.  Beulah  Curti…
+ 7 9/16/2021        Yorktown Sports     201 Ga… Business/…  156.  Beulah  Curti…
+ 8 9/16/2021        Yorktown Sports     201 Ga… Business/…  334.  Beulah  Curti…
+ 9 6/28/2021        CHESAPEAKE HILLS G… 11325 … Business/…   99.5 McDowell  (Pa…
+10 7/23/2021        Yorktowne Sports    201 Ga… Business/…  526.  Karczeski  Mi…
+# ℹ 296 more rows
+# ℹ 8 more variables: expense_category &lt;chr&gt;, expense_purpose &lt;chr&gt;,
 #   expense_toward &lt;lgl&gt;, expense_method &lt;chr&gt;, vendor &lt;chr&gt;, fundtype &lt;chr&gt;,
 #   comments &lt;chr&gt;, x14 &lt;chr&gt;</code></pre>
 </div>
@@ -496,7 +496,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(amount)) <span class="sc">|&gt;</span></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 2
+<pre><code># A tibble: 6 × 2
   sport_type               total
   &lt;chr&gt;                    &lt;dbl&gt;
 1 Golf                   248860.

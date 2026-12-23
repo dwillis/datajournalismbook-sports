@@ -67,7 +67,7 @@ The script zips each folder's contents at the root of the zip. It leaves out mac
 
 ### Updating data
 
-Every derived file in `data/` has a script in `_prep/` that rebuilds it, and `data/sports_data.md` says which script makes which file. When you change a data file, update that document. If a pre-lab or lab uses its own copy of the file, copy it into that folder and rebuild its bundle. The "Still to collect" section of `data/sports_data.md` lists known gaps, such as a clean 2025-26 game log and the missing January 2024 wagering report.
+Most derived files in `data/` have a script in `_prep/` that rebuilds them, and `data/sports_data.md` says which script makes which file. Two don't: `md_sports_payments.csv` and `md_sports_expenditures.csv` are filtered subsets of larger state files, and `data/sports_data.md` describes how the rows were chosen. When you change a data file, update that document. If a pre-lab or lab uses its own copy of the file, copy it into that folder and rebuild its bundle. The "Still to collect" section of `data/sports_data.md` lists known gaps, such as a clean 2025-26 game log and the missing January 2024 wagering report.
 
 ## Credits and license
 

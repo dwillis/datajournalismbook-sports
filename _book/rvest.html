@@ -438,20 +438,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[1]]
-# A tibble: 33 x 3
+# A tibble: 33 × 3
    Date              Headline                                              Sport
    &lt;chr&gt;             &lt;chr&gt;                                                 &lt;chr&gt;
- 1 December 07, 2026 "No. 16 Terps Post 88-39 Victory Over Lehigh"         ""   
- 2 December 07, 2026 "Vote For This Week's Solomon Eye Terp Of The Week"   ""   
- 3 December 06, 2026 "No. 16 Maryland Returns Home to Host Lehigh Monday"  ""   
- 4 December 05, 2026 "No. 18 Terps Push No. 6 Connecticut in 81-72 Defeat" ""   
- 5 December 04, 2026 "A Different Perspective"                             ""   
- 6 December 03, 2026 "No. 18 Maryland Set For No. 6 UConn in Women's Cham~ ""   
- 7 December 02, 2026 "Agara Named Solomon Eye Terp of the Week"            ""   
- 8 Skip Ad           "Skip Ad"                                             "Ski~
- 9 December 01, 2026 "Jones\u2019 Career Day Lifts No. 18 Terps Over Ball~ ""   
-10 November 30, 2026 "Vote For This Week's Solomon Eye Terp of The Week"   ""   
-# i 23 more rows</code></pre>
+ 1 December 22, 2026 Addi Mack Named Solomon Eye Terp of the Week          ""   
+ 2 December 21, 2026 Vote For This Week's Solomon Eye Terp Of The Week     ""   
+ 3 December 18, 2026 No. 19 Terps Top UMBC, 83-54, Before Sold-Out Field … ""   
+ 4 December 17, 2026 The Frenzy of Field Trip Day                          ""   
+ 5 December 16, 2026 Trinity Jones Named Solomon Eye Terp of the Week      ""   
+ 6 December 15, 2026 No. 19 Terps to Host Field Trip Day Friday            ""   
+ 7 December 14, 2026 Vote For The Solomon Eye Terp Of The Week             ""   
+ 8 Skip Ad           Skip Ad                                               "Ski…
+ 9 December 13, 2026 Social Rewind: Terps Hold Mountaineers Scoreless For… ""   
+10 December 13, 2026 No. 16 Maryland Holds Mount St. Mary’s Scoreless in … ""   
+# ℹ 23 more rows</code></pre>
 </div>
 </div>
 <p>In the environment window at right, look at results. Note that it’s now a “list of 1”.</p>
@@ -471,20 +471,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 33 x 3
+<pre><code># A tibble: 33 × 3
    Date              Headline                                              Sport
    &lt;chr&gt;             &lt;chr&gt;                                                 &lt;chr&gt;
- 1 December 07, 2026 "No. 16 Terps Post 88-39 Victory Over Lehigh"         ""   
- 2 December 07, 2026 "Vote For This Week's Solomon Eye Terp Of The Week"   ""   
- 3 December 06, 2026 "No. 16 Maryland Returns Home to Host Lehigh Monday"  ""   
- 4 December 05, 2026 "No. 18 Terps Push No. 6 Connecticut in 81-72 Defeat" ""   
- 5 December 04, 2026 "A Different Perspective"                             ""   
- 6 December 03, 2026 "No. 18 Maryland Set For No. 6 UConn in Women's Cham~ ""   
- 7 December 02, 2026 "Agara Named Solomon Eye Terp of the Week"            ""   
- 8 Skip Ad           "Skip Ad"                                             "Ski~
- 9 December 01, 2026 "Jones\u2019 Career Day Lifts No. 18 Terps Over Ball~ ""   
-10 November 30, 2026 "Vote For This Week's Solomon Eye Terp of The Week"   ""   
-# i 23 more rows</code></pre>
+ 1 December 22, 2026 Addi Mack Named Solomon Eye Terp of the Week          ""   
+ 2 December 21, 2026 Vote For This Week's Solomon Eye Terp Of The Week     ""   
+ 3 December 18, 2026 No. 19 Terps Top UMBC, 83-54, Before Sold-Out Field … ""   
+ 4 December 17, 2026 The Frenzy of Field Trip Day                          ""   
+ 5 December 16, 2026 Trinity Jones Named Solomon Eye Terp of the Week      ""   
+ 6 December 15, 2026 No. 19 Terps to Host Field Trip Day Friday            ""   
+ 7 December 14, 2026 Vote For The Solomon Eye Terp Of The Week             ""   
+ 8 Skip Ad           Skip Ad                                               "Ski…
+ 9 December 13, 2026 Social Rewind: Terps Hold Mountaineers Scoreless For… ""   
+10 December 13, 2026 No. 16 Maryland Holds Mount St. Mary’s Scoreless in … ""   
+# ℹ 23 more rows</code></pre>
 </div>
 </div>
 <p>We now have a proper dataframe, albeit with capitalized column names, a date column that’s really text and a <code>sport</code> column that is empty.</p>
@@ -503,83 +503,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">title =</span> headline) <span class="sc">|&gt;</span></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">mdy</span>(date))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00C4&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00D6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00DC&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00E4&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00F6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00FC&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00DF&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00C6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00E6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00D8&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00F8&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00C5&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00E5&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
 <pre><code>Warning: There was 1 warning in `mutate()`.
-i In argument: `date = mdy(date)`.
+ℹ In argument: `date = mdy(date)`.
 Caused by warning:
 !  1 failed to parse.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># show the dataframe</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># show the dataframe</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 33 x 2
+<pre><code># A tibble: 33 × 2
    date       title                                                             
    &lt;date&gt;     &lt;chr&gt;                                                             
- 1 2026-12-07 "No. 16 Terps Post 88-39 Victory Over Lehigh"                     
- 2 2026-12-07 "Vote For This Week's Solomon Eye Terp Of The Week"               
- 3 2026-12-06 "No. 16 Maryland Returns Home to Host Lehigh Monday"              
- 4 2026-12-05 "No. 18 Terps Push No. 6 Connecticut in 81-72 Defeat"             
- 5 2026-12-04 "A Different Perspective"                                         
- 6 2026-12-03 "No. 18 Maryland Set For No. 6 UConn in Women's Champions Classic"
- 7 2026-12-02 "Agara Named Solomon Eye Terp of the Week"                        
- 8 NA         "Skip Ad"                                                         
- 9 2026-12-01 "Jones\u2019 Career Day Lifts No. 18 Terps Over Ball State, 77-65"
-10 2026-11-30 "Vote For This Week's Solomon Eye Terp of The Week"               
-# i 23 more rows</code></pre>
+ 1 2026-12-22 Addi Mack Named Solomon Eye Terp of the Week                      
+ 2 2026-12-21 Vote For This Week's Solomon Eye Terp Of The Week                 
+ 3 2026-12-18 No. 19 Terps Top UMBC, 83-54, Before Sold-Out Field Trip Day Crowd
+ 4 2026-12-17 The Frenzy of Field Trip Day                                      
+ 5 2026-12-16 Trinity Jones Named Solomon Eye Terp of the Week                  
+ 6 2026-12-15 No. 19 Terps to Host Field Trip Day Friday                        
+ 7 2026-12-14 Vote For The Solomon Eye Terp Of The Week                         
+ 8 NA         Skip Ad                                                           
+ 9 2026-12-13 Social Rewind: Terps Hold Mountaineers Scoreless For a Half       
+10 2026-12-13 No. 16 Maryland Holds Mount St. Mary’s Scoreless in First Half of…
+# ℹ 23 more rows</code></pre>
 </div>
 </div>
 <p>And there we go. We now have a nice tidy dataframe of Maryland women’s basketball news. Look closely at the titles, though: not every story is about women’s basketball. Athletic departments post some stories, like votes for an athlete of the week, to every sport’s archive. That’s the kind of thing you only notice by looking at the data you scraped.</p>
 <p>What about HTML that doesn’t have a table? Well, that’s where things get a bit more complicated, and rely on your ability to read HTML and identify particular elements of it.</p>
 <p>Let’s consider the news page of the Maryland Public Secondary Schools Athletic Association, which runs high school sports in the state: https://www.mpssaa.org/news/. Let’s save that URL as a variable as we did above:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>mpssaa_url <span class="ot">&lt;-</span> <span class="st">"https://www.mpssaa.org/news/"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mpssaa_url <span class="ot">&lt;-</span> <span class="st">"https://www.mpssaa.org/news/"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The next step is similar to before, too, except this time we’re not going to call <code>html_table()</code> because there are no tables here that we want. In order to find what we want, we’ll need to right-click on the first headline and choose “Inspect”.</p>
 <p>You’ll see that each story is in its own <code>&lt;article&gt;</code> block, and the headline is a link inside an <code>&lt;h3&gt;</code> tag. HTML elements like these help organize the code and make it easier to maintain. But they also help with scraping, because we can zero in on the elements we want. Let’s start by reading it in:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>mpssaa_results <span class="ot">&lt;-</span> mpssaa_url <span class="sc">|&gt;</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_html</span>()</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># show the result</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>mpssaa_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>mpssaa_results <span class="ot">&lt;-</span> mpssaa_url <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_html</span>()</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># show the result</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>mpssaa_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{html_document}
 &lt;html class="no-js" lang="en"&gt;
@@ -589,12 +550,12 @@ Caused by warning:
 </div>
 <p>Once again we get a list of two as our result. In this case, we don’t want to isolate the first item in our list. Instead, we want to try to locate all of the <code>h3</code> tags inside this HTML. Since the <code>h3</code> tag is an HTML element, we use the function <code>html_elements()</code> to get them. If we only wanted a single element, we’d use <code>html_element()</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{xml_nodeset (13)}
- [1] &lt;h3 class="suggestion-title"&gt;\n\t\t\t\t\t\t&lt;svg xmlns="http://www.w3.org ...
- [2] &lt;h3 class="suggestion-title"&gt;\n\t\t\t\t\t\t&lt;svg xmlns="http://www.w3.org ...
- [3] &lt;h3 class="suggestion-title"&gt;\n\t\t\t\t\t\t&lt;svg xmlns="http://www.w3.org ...
+ [1] &lt;h3 class="suggestion-title"&gt;\n\t\t\t\t\t\t&lt;svg fill="none" height="16"  ...
+ [2] &lt;h3 class="suggestion-title"&gt;\n\t\t\t\t\t\t&lt;svg fill="none" height="16"  ...
+ [3] &lt;h3 class="suggestion-title"&gt;\n\t\t\t\t\t\t&lt;svg fill="none" height="16"  ...
  [4] &lt;h3&gt;No results found&lt;/h3&gt;
  [5] &lt;h3 class="archive-card-title"&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;a href="https://ww ...
  [6] &lt;h3 class="archive-card-title"&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;a href="https://ww ...
@@ -609,14 +570,14 @@ Caused by warning:
 </div>
 <p>Good news and bad news here: we have all of the <code>h3</code> tags, but we have more of them than there are stories, and it’s hard to see if we have the right ones. Let’s see what we’re dealing with and just look at the text <em>inside</em> the <code>h3</code> tags. To do that, we add <code>html_text()</code> to the end of the last code block:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3'</span>) <span class="sc">|&gt;</span> <span class="fu">html_text</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3'</span>) <span class="sc">|&gt;</span> <span class="fu">html_text</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "\n\t\t\t\t\t\t\t\t\t\t\t\tRecent Searches\n\t\t\t\t\t"                                                               
- [2] "\n\t\t\t\t\t\t\t\t\t\t\t\tFall Sports\t\t\t\t\t"                                                                     
+ [2] "\n\t\t\t\t\t\t\t\t\t\t\t\tWinter Sports\t\t\t\t\t"                                                                   
  [3] "\n\t\t\t\t\t\t\t\t\t\t\t\tQuick Access\n\t\t\t\t\t"                                                                  
  [4] "No results found"                                                                                                    
- [5] "\n\t\t\t\t\t\t\t\t\t\tMPSSAA Official Statement on the Class 3A State Championship Football Game\n\t\t\t\t\t\t\t\t\t"
- [6] "\n\t\t\t\t\t\t\t\t\t\tFootball Teams Battle for Gold At Naval Academy\n\t\t\t\t\t\t\t\t\t"                           
+ [5] "\n\t\t\t\t\t\t\t\t\t\tFootball Teams Battle for Gold At Naval Academy\n\t\t\t\t\t\t\t\t\t"                           
+ [6] "\n\t\t\t\t\t\t\t\t\t\tMPSSAA Official Statement on the Class 3A State Championship Football Game\n\t\t\t\t\t\t\t\t\t"
  [7] "\n\t\t\t\t\t\t\t\t\t\tNovember Crew of the Month\n\t\t\t\t\t\t\t\t\t"                                                
  [8] "\n\t\t\t\t\t\t\t\t\t\t23 State Champions To Be Crowned in 8 Days\n\t\t\t\t\t\t\t\t\t"                                
  [9] "\n\t\t\t\t\t\t\t\t\t\tClassification Recommendations for 2027-2029\n\t\t\t\t\t\t\t\t\t"                              
@@ -628,50 +589,50 @@ Caused by warning:
 </div>
 <p>Ok, so now we can see the headlines. But they are mixed in with other headings from the page, they’re surrounded by extra spaces and line breaks, and this <em>still</em> isn’t a dataframe. Let’s solve the last problem first with the <code>as_tibble()</code> function:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3'</span>) <span class="sc">|&gt;</span> <span class="fu">html_text</span>() <span class="sc">|&gt;</span> <span class="fu">as_tibble</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3'</span>) <span class="sc">|&gt;</span> <span class="fu">html_text</span>() <span class="sc">|&gt;</span> <span class="fu">as_tibble</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now we’re getting closer. The story headlines have a specific HTML class tied to the <code>h3</code> tag - in this case “archive-card-title”. We can isolate those, and use <code>html_text2()</code>, which trims the extra whitespace the way a browser would:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3.archive-card-title'</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>() <span class="sc">|&gt;</span> <span class="fu">as_tibble</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3.archive-card-title'</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>() <span class="sc">|&gt;</span> <span class="fu">as_tibble</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Ok, this is <em>better</em>, but it’s still not great. The column is called <code>value</code>, and we don’t know when each story was posted or what sport it’s about. The page doesn’t show either one – but the link to each story does. The links look like <code>https://www.mpssaa.org/2026/football/football-teams-battle-for-gold-at-navy/</code>: a year, a sport and a short version of the title. Let’s grab the link inside each headline with <code>html_attr()</code>, which gets the value of an attribute like <code>href</code> instead of the text:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>headlines <span class="ot">&lt;-</span> mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3.archive-card-title'</span>)</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> headlines <span class="sc">|&gt;</span> <span class="fu">html_text2</span>(),</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">url =</span> headlines <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">'a'</span>) <span class="sc">|&gt;</span> <span class="fu">html_attr</span>(<span class="st">'href'</span>)</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>headlines <span class="ot">&lt;-</span> mpssaa_results <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">'h3.archive-card-title'</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> headlines <span class="sc">|&gt;</span> <span class="fu">html_text2</span>(),</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">url =</span> headlines <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">'a'</span>) <span class="sc">|&gt;</span> <span class="fu">html_attr</span>(<span class="st">'href'</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now we can pull the year and sport out of the url using the <code>separate()</code> function, which does what you think it does and gives us a chance to name the new columns. We’ll remove the start of the url first, so all that’s left is the part we want:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> releases <span class="sc">|&gt;</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">path =</span> <span class="fu">str_remove</span>(url, <span class="st">"https://www.mpssaa.org/"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate</span>(path, <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'sport'</span>, <span class="st">'slug'</span>), <span class="at">sep =</span> <span class="st">"/"</span>, <span class="at">extra =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> releases <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">path =</span> <span class="fu">str_remove</span>(url, <span class="st">"https://www.mpssaa.org/"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate</span>(path, <span class="fu">c</span>(<span class="st">'year'</span>, <span class="st">'sport'</span>, <span class="st">'slug'</span>), <span class="at">sep =</span> <span class="st">"/"</span>, <span class="at">extra =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>That worked, but look closely at the results: not every url has a sport in it. For a story like “November Crew of the Month,” the url is just a year and a title, so <code>separate()</code> put the title in the <code>sport</code> column and left <code>slug</code> empty. Let’s fix that - when <code>slug</code> is empty, the story doesn’t have a sport - and make <code>year</code> a number.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> releases <span class="sc">|&gt;</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">sport =</span> <span class="fu">if_else</span>(slug <span class="sc">==</span> <span class="st">""</span>, <span class="cn">NA_character_</span>, sport),</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">year =</span> <span class="fu">as.numeric</span>(year)</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, sport, title, url)</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>releases</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>releases <span class="ot">&lt;-</span> releases <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">sport =</span> <span class="fu">if_else</span>(slug <span class="sc">==</span> <span class="st">""</span>, <span class="cn">NA_character_</span>, sport),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">year =</span> <span class="fu">as.numeric</span>(year)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, sport, title, url)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>releases</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 9 x 4
+<pre><code># A tibble: 9 × 4
    year sport               title                                          url  
   &lt;dbl&gt; &lt;chr&gt;               &lt;chr&gt;                                          &lt;chr&gt;
-1  2026 &lt;NA&gt;                MPSSAA Official Statement on the Class 3A Sta~ http~
-2  2026 football            Football Teams Battle for Gold At Naval Acade~ http~
-3  2026 &lt;NA&gt;                November Crew of the Month                     http~
-4  2026 &lt;NA&gt;                23 State Champions To Be Crowned in 8 Days     http~
-5  2026 &lt;NA&gt;                Classification Recommendations for 2027-2029   http~
-6  2026 cross-country       Cross Country State Champions Crowned          http~
-7  2026 volleyball          Volleyball State Championship Results          http~
-8  2026 girls-flag-football Girls Flag Football State Champions Crowned    http~
-9  2026 golf                2026 Golf Champions Crowned                    http~</code></pre>
+1  2026 football            Football Teams Battle for Gold At Naval Acade… http…
+2  2026 &lt;NA&gt;                MPSSAA Official Statement on the Class 3A Sta… http…
+3  2026 &lt;NA&gt;                November Crew of the Month                     http…
+4  2026 &lt;NA&gt;                23 State Champions To Be Crowned in 8 Days     http…
+5  2026 &lt;NA&gt;                Classification Recommendations for 2027-2029   http…
+6  2026 cross-country       Cross Country State Champions Crowned          http…
+7  2026 volleyball          Volleyball State Championship Results          http…
+8  2026 girls-flag-football Girls Flag Football State Champions Crowned    http…
+9  2026 golf                2026 Golf Champions Crowned                    http…</code></pre>
 </div>
 </div>
 <p>And now you have the data.</p>

@@ -391,20 +391,20 @@ e.g.:
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 392488 Columns: 8
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (4): Agency Name, Vendor Name, Date, Category
 dbl (4): Fiscal Year, Vendor Zip, Amount, Fiscal Period
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
 <p>Pay attention to the red warning that signals “one or more parsing issues.” It advises us to run the problems() function to see what went wrong. Let’s do that.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">problems</span>(payments)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 370 x 5
+<pre><code># A tibble: 370 × 5
      row   col expected actual file 
    &lt;int&gt; &lt;int&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;
  1  9568     4 a double L4Z4B  ""   
@@ -417,7 +417,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 15844     4 a double T1Y    ""   
  9 15877     4 a double R2C    ""   
 10 15973     4 a double L4L34  ""   
-# i 360 more rows</code></pre>
+# ℹ 360 more rows</code></pre>
 </div>
 </div>
 <p>It produces a table of all the parsing problems. It has 370 rows, which means we have some problems but not a huge number considering we have more than 392,000 rows. In almost every case here, the <code>readr</code> library has guessed that a given column was of a “double” data type – a number. It did it based on very limited information – only 10 rows. So, when it hit a value that looked like a date, or a character string, it didn’t know what to do. So it just didn’t read in that value correctly.</p>
@@ -427,13 +427,13 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="cell-output cell-output-stderr">
 <pre><code>Multiple files in zip: reading 'State_of_Maryland_Payments_Data__FY2008_to_FY2024_20260122.csv'
 Rows: 392488 Columns: 8
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (5): Agency Name, Vendor Name, Vendor Zip, Date, Category
 dbl (3): Fiscal Year, Amount, Fiscal Period
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
 <p>No parsing errors this time! You can see what the columns are using the <code>glimpse</code> function:</p>
@@ -442,14 +442,14 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 392,488
 Columns: 8
-$ `Fiscal Year`   &lt;dbl&gt; 2008, 2008, 2008, 2008, 2008, 2008, 2008, 2008, 2008, ~
-$ `Agency Name`   &lt;chr&gt; "AID TO UNIVERSITY OF MD MEDICAL SYSTEM", "BALTIMORE C~
-$ `Vendor Name`   &lt;chr&gt; "U M M S", "3M PHJ3884", "4 IMPRINT", "A J STATIONERS"~
-$ `Vendor Zip`    &lt;chr&gt; "21273", "15250", "53201", "21226", "21228", "21210", ~
-$ Amount          &lt;dbl&gt; 9701191.00, 6212.00, 8312.96, 21810.09, 30195.57, 1002~
-$ `Fiscal Period` &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ~
-$ Date            &lt;chr&gt; "2008 Jan 01 12:00:00 AM", "2008 Jan 01 12:00:00 AM", ~
-$ Category        &lt;chr&gt; "Vendor Payment", "Vendor Payment", "Vendor Payment", ~</code></pre>
+$ `Fiscal Year`   &lt;dbl&gt; 2008, 2008, 2008, 2008, 2008, 2008, 2008, 2008, 2008, …
+$ `Agency Name`   &lt;chr&gt; "AID TO UNIVERSITY OF MD MEDICAL SYSTEM", "BALTIMORE C…
+$ `Vendor Name`   &lt;chr&gt; "U M M S", "3M PHJ3884", "4 IMPRINT", "A J STATIONERS"…
+$ `Vendor Zip`    &lt;chr&gt; "21273", "15250", "53201", "21226", "21228", "21210", …
+$ Amount          &lt;dbl&gt; 9701191.00, 6212.00, 8312.96, 21810.09, 30195.57, 1002…
+$ `Fiscal Period` &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
+$ Date            &lt;chr&gt; "2008 Jan 01 12:00:00 AM", "2008 Jan 01 12:00:00 AM", …
+$ Category        &lt;chr&gt; "Vendor Payment", "Vendor Payment", "Vendor Payment", …</code></pre>
 </div>
 </div>
 <p>Things that should be characters – like agency name, vendor name – are characters (chr). Things that should be numbers (dbl) – like amount and fiscal year – are numbers. We’ve seen before that sometimes dates aren’t defined as date datatypes by R - we can fix that using <code>lubridate</code>.</p>
@@ -467,7 +467,7 @@ $ Category        &lt;chr&gt; "Vendor Payment", "Vendor Payment", "Vendor Paymen
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(count))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 560 x 2
+<pre><code># A tibble: 560 × 2
    `Vendor Zip` count
    &lt;chr&gt;        &lt;int&gt;
  1 2241          2047
@@ -480,7 +480,7 @@ $ Category        &lt;chr&gt; "Vendor Payment", "Vendor Payment", "Vendor Paymen
  8 7101           191
  9 1441           133
 10 7102           112
-# i 550 more rows</code></pre>
+# ℹ 550 more rows</code></pre>
 </div>
 </div>
 <p>So, yes, we definitely have some zip codes that are less than 5 characters long, which is not good, particularly because we don’t have any other geographical information (such as a state) that would tell us whether we’re missing a leading zero or some other character. Zip codes in New England and New Jersey start with zero, and if they were ever stored as numbers, that zero disappeared. And some of these aren’t U.S. zip codes at all: values like “H4S” and “N2G” are the start of Canadian postal codes, because some state vendors are in Canada.</p>
@@ -498,7 +498,7 @@ $ Category        &lt;chr&gt; "Vendor Payment", "Vendor Payment", "Vendor Paymen
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total_amount))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 3
+<pre><code># A tibble: 6 × 3
   `Vendor Name`                         count total_amount
   &lt;chr&gt;                                 &lt;int&gt;        &lt;dbl&gt;
 1 BALTIMORE RAVENS LP                      38     7284928.
@@ -518,14 +518,14 @@ $ Category        &lt;chr&gt; "Vendor Payment", "Vendor Payment", "Vendor Paymen
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>md_grants_loans <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/State_of_Maryland_Grant_and_Loan_Data__FY2009_to_FY2024_20260122.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 21226 Columns: 9
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (6): Grantor, Grantee, Zip Code, Description, Category, Date
 dbl (2): Fiscal Year, Fiscal Period
 num (1): Amount
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
 <p>Each row represents a recipient of state grant or loan, along with information about their location and the state agency that provided the money. When we talk about gaps, often they indicate the administrative rules. Here’s an example: let’s count the number of payments in each category (Grant or Loan) by year in this dataset:</p>
@@ -536,14 +536,14 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="st">`</span><span class="at">Fiscal Year</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
-i Summaries were computed grouped by Fiscal Year and Category.
-i Output is grouped by Fiscal Year.
-i Use `summarise(.groups = "drop_last")` to silence this message.
-i Use `summarise(.by = c(Fiscal Year, Category))` for per-operation grouping
+ℹ Summaries were computed grouped by Fiscal Year and Category.
+ℹ Output is grouped by Fiscal Year.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(Fiscal Year, Category))` for per-operation grouping
   (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 37 x 3
+<pre><code># A tibble: 37 × 3
 # Groups:   Fiscal Year [16]
    `Fiscal Year` Category count
            &lt;dbl&gt; &lt;chr&gt;    &lt;int&gt;
@@ -557,7 +557,7 @@ i Use `summarise(.by = c(Fiscal Year, Category))` for per-operation grouping
  8          2012 Grant     1100
  9          2012 Loan        58
 10          2013 Grant      986
-# i 27 more rows</code></pre>
+# ℹ 27 more rows</code></pre>
 </div>
 </div>
 <p>We can see a couple of issues here: first, there is no loan data for FY 2009. That’s mentioned in <a href="https://opendata.maryland.gov/Budget/State-of-Maryland-Grant-and-Loan-Data-FY2009-to-FY/absk-avps">the source page for the data</a>. It’s good to be aware of all gaps in data, but they don’t always represent a problem. Second, and more problematic, there are a few records where the Category is NA - that data is missing. There also are some inconsistent values - there are 50 records in FY2013 with the category of “L” (probably loans) and one in FY 2017 that is listed as “Contract”.</p>
@@ -568,7 +568,7 @@ i Use `summarise(.by = c(Fiscal Year, Category))` for per-operation grouping
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="st">`</span><span class="at">Fiscal Year</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">count =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 x 2
+<pre><code># A tibble: 4 × 2
   `Fiscal Year` count
           &lt;dbl&gt; &lt;int&gt;
 1          2021     2
@@ -586,21 +586,21 @@ i Use `summarise(.by = c(Fiscal Year, Category))` for per-operation grouping
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>md_grants_loans <span class="sc">|&gt;</span> </span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(Amount)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 21,226 x 9
+<pre><code># A tibble: 21,226 × 9
    Grantor          Grantee `Zip Code` `Fiscal Year` Amount Description Category
    &lt;chr&gt;            &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;  &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;   
- 1 Department of N~ Land P~ 21285               2009   60   Catherine ~ Grant   
- 2 Maryland Depart~ UNITED~ 21031               2012   96.0 FOOD SERVI~ Grant   
- 3 Conservation Re~ Easter~ 21601               2018  186.  Rolling Vi~ Grant   
- 4 Maryland Depart~ FAMILY~ 20877               2013  304   RTTT - EAR~ Grant   
- 5 Maryland Depart~ Washin~ 21740               2017  361   Hold Harml~ Grant   
- 6 Maryland Depart~ THE CH~ 21215-3211          2012  362.  FOOD SERVI~ Grant   
- 7 Maryland Depart~ ARCHDI~ 21227               2012  379.  MARYLAND M~ Grant   
- 8 Maryland Depart~ HUMAN ~ 21158               2013  387   CASH FOR C~ Grant   
- 9 Department of N~ The Co~ 22209               2012  402.  R Creighto~ Grant   
-10 Governor's Offi~ Court ~ 21204               2018  411.  Children's~ Grant   
-# i 21,216 more rows
-# i 2 more variables: `Fiscal Period` &lt;dbl&gt;, Date &lt;chr&gt;</code></pre>
+ 1 Department of N… Land P… 21285               2009   60   Catherine … Grant   
+ 2 Maryland Depart… UNITED… 21031               2012   96.0 FOOD SERVI… Grant   
+ 3 Conservation Re… Easter… 21601               2018  186.  Rolling Vi… Grant   
+ 4 Maryland Depart… FAMILY… 20877               2013  304   RTTT - EAR… Grant   
+ 5 Maryland Depart… Washin… 21740               2017  361   Hold Harml… Grant   
+ 6 Maryland Depart… THE CH… 21215-3211          2012  362.  FOOD SERVI… Grant   
+ 7 Maryland Depart… ARCHDI… 21227               2012  379.  MARYLAND M… Grant   
+ 8 Maryland Depart… HUMAN … 21158               2013  387   CASH FOR C… Grant   
+ 9 Department of N… The Co… 22209               2012  402.  R Creighto… Grant   
+10 Governor's Offi… Court … 21204               2018  411.  Children's… Grant   
+# ℹ 21,216 more rows
+# ℹ 2 more variables: `Fiscal Period` &lt;dbl&gt;, Date &lt;chr&gt;</code></pre>
 </div>
 </div>
 <p>There are two grants for less than $100, which might not be problematic at all, but given that just two of 19,000 are for very small amounts you might wonder if there are suggested amounts for applicants and how tiny ones get evaluated compared to very large requests. As journalists, we should be skeptical of information put in front of us and ask why or what it says about the data itself.</p>

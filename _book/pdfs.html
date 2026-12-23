@@ -371,92 +371,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-stderr">
 <pre><code>New names:
 Rows: 162 Columns: 7
--- Column specification
--------------------------------------------------------- Delimiter: "," chr
+── Column specification
+──────────────────────────────────────────────────────── Delimiter: "," chr
 (7): Year, Class, Team Champion, Coach...4, 2nd Place, Coach...6, Site
-i Use `spec()` to retrieve the full column specification for this data. i
+ℹ Use `spec()` to retrieve the full column specification for this data. ℹ
 Specify the column types or set `show_col_types = FALSE` to quiet this message.
-* `Coach` -&gt; `Coach...4`
-* `Coach` -&gt; `Coach...6`</code></pre>
+• `Coach` -&gt; `Coach...4`
+• `Coach` -&gt; `Coach...6`</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00C4&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00D6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00DC&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00E4&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00F6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00FC&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00DF&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00C6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00E6&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00D8&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00F8&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00C5&gt;' to native encoding</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in FUN(X[[i]], ...): unable to translate '&lt;U+00E5&gt;' to native encoding</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>track</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>track</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 162 x 7
-   year  class team_champion               coach_4      x2nd_place coach_6 site 
-   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;                       &lt;chr&gt;        &lt;chr&gt;      &lt;chr&gt;   &lt;chr&gt;
- 1 1977  AA    "Severna Park\u201440.33"   Dick Barto   "Crosslan~ Lindsa~ Nava~
- 2 1977  ABC   "Central-PG\u201451"        Ed Bowie     "Walter J~ Al Bel~ Nava~
- 3 1978  AA    "Crossland\u201489"         Larry Layman "Severna ~ Don Gr~ Nava~
- 4 1978  ABC   "Eleanor Roosevelt\u201462" Ralph White  "Central-~ Dennis~ Nava~
- 5 1979  AA    "Crossland\u201444"         Larry Layman "Dulaney\~ Kathy ~ Nava~
- 6 1979  ABC   "Eleanor Roosevelt\u201463" Ralph White  "Central-~ Dennis~ Tows~
- 7 1980  AA    "Crossland\u201455"         Larry Layman "Eleanor ~ Sandra~ Nava~
- 8 1980  A     "B-CC\u201468"              Kerry Ward   "Central-~ Ed Bow~ Tows~
- 9 1980  B-C   "Frederick\u201481"         Jack Griffin "Hereford~ Elma F~ Balt~
-10 1981  AA    "Friendly\u201456"          John Gretz   "Bladensb~ Tom Ro~ Nava~
-# i 152 more rows</code></pre>
+<pre><code># A tibble: 162 × 7
+   year  class team_champion        coach_4      x2nd_place        coach_6 site 
+   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;                &lt;chr&gt;        &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;
+ 1 1977  AA    Severna Park—40.33   Dick Barto   Crossland—33      Lindsa… Nava…
+ 2 1977  ABC   Central-PG—51        Ed Bowie     Walter Johnson—35 Al Bel… Nava…
+ 3 1978  AA    Crossland—89         Larry Layman Severna Park—33   Don Gr… Nava…
+ 4 1978  ABC   Eleanor Roosevelt—62 Ralph White  Central-PG—48     Dennis… Nava…
+ 5 1979  AA    Crossland—44         Larry Layman Dulaney—38        Kathy … Nava…
+ 6 1979  ABC   Eleanor Roosevelt—63 Ralph White  Central-PG—56     Dennis… Tows…
+ 7 1980  AA    Crossland—55         Larry Layman Eleanor Roosevel… Sandra… Nava…
+ 8 1980  A     B-CC—68              Kerry Ward   Central-PG—55.5   Ed Bow… Tows…
+ 9 1980  B-C   Frederick—81         Jack Griffin Hereford—49       Elma F… Balt…
+10 1981  AA    Friendly—56          John Gretz   Bladensburg—50    Tom Ro… Nava…
+# ℹ 152 more rows</code></pre>
 </div>
 </div>
 <p>Pretty good! Two things to notice. First, the PDF has two columns called “Coach” – one for the champion and one for the runner-up – and <code>read_csv()</code> won’t allow two columns with the same name, so it numbered them. After <code>clean_names()</code>, they are <code>coach_4</code> and <code>coach_6</code>, which you’d probably want to rename. Second, because Tabula found a table on each of the four pages, the header row shows up four times: once at the top, where R used it for column names, and three more times as data. That’s also why <code>year</code> is a character column: it contains the word “Year” three times. Let’s filter those out:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>track <span class="ot">&lt;-</span> track <span class="sc">|&gt;</span> </span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">!=</span> <span class="st">"Year"</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>track</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>track <span class="ot">&lt;-</span> track <span class="sc">|&gt;</span> </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">!=</span> <span class="st">"Year"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>track</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 157 x 7
-   year  class team_champion               coach_4      x2nd_place coach_6 site 
-   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;                       &lt;chr&gt;        &lt;chr&gt;      &lt;chr&gt;   &lt;chr&gt;
- 1 1977  AA    "Severna Park\u201440.33"   Dick Barto   "Crosslan~ Lindsa~ Nava~
- 2 1977  ABC   "Central-PG\u201451"        Ed Bowie     "Walter J~ Al Bel~ Nava~
- 3 1978  AA    "Crossland\u201489"         Larry Layman "Severna ~ Don Gr~ Nava~
- 4 1978  ABC   "Eleanor Roosevelt\u201462" Ralph White  "Central-~ Dennis~ Nava~
- 5 1979  AA    "Crossland\u201444"         Larry Layman "Dulaney\~ Kathy ~ Nava~
- 6 1979  ABC   "Eleanor Roosevelt\u201463" Ralph White  "Central-~ Dennis~ Tows~
- 7 1980  AA    "Crossland\u201455"         Larry Layman "Eleanor ~ Sandra~ Nava~
- 8 1980  A     "B-CC\u201468"              Kerry Ward   "Central-~ Ed Bow~ Tows~
- 9 1980  B-C   "Frederick\u201481"         Jack Griffin "Hereford~ Elma F~ Balt~
-10 1981  AA    "Friendly\u201456"          John Gretz   "Bladensb~ Tom Ro~ Nava~
-# i 147 more rows</code></pre>
+<pre><code># A tibble: 157 × 7
+   year  class team_champion        coach_4      x2nd_place        coach_6 site 
+   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;                &lt;chr&gt;        &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;
+ 1 1977  AA    Severna Park—40.33   Dick Barto   Crossland—33      Lindsa… Nava…
+ 2 1977  ABC   Central-PG—51        Ed Bowie     Walter Johnson—35 Al Bel… Nava…
+ 3 1978  AA    Crossland—89         Larry Layman Severna Park—33   Don Gr… Nava…
+ 4 1978  ABC   Eleanor Roosevelt—62 Ralph White  Central-PG—48     Dennis… Nava…
+ 5 1979  AA    Crossland—44         Larry Layman Dulaney—38        Kathy … Nava…
+ 6 1979  ABC   Eleanor Roosevelt—63 Ralph White  Central-PG—56     Dennis… Tows…
+ 7 1980  AA    Crossland—55         Larry Layman Eleanor Roosevel… Sandra… Nava…
+ 8 1980  A     B-CC—68              Kerry Ward   Central-PG—55.5   Ed Bow… Tows…
+ 9 1980  B-C   Frederick—81         Jack Griffin Hereford—49       Elma F… Balt…
+10 1981  AA    Friendly—56          John Gretz   Bladensburg—50    Tom Ro… Nava…
+# ℹ 147 more rows</code></pre>
 </div>
 </div>
 <p>Boom - we’re nearly good to go. If you look closely, there are still a couple of things to deal with: there’s a row for 2021 that is really a note saying the season was cancelled, and every champion and runner-up has its point total attached (“Crossland—89”). And one more subtle thing: in 2025, Urbana and Woodlawn tied for the 4A title, and Woodlawn’s name was on its own line in the PDF, with no year (the same thing happened with a tie for second place in 2015). Our filter dropped those lines without telling us, because <code>year</code> was blank. <strong>Always check what your filters remove.</strong></p>
@@ -487,33 +448,33 @@ Specify the column types or set `show_col_types = FALSE` to quiet this message.
 <p>Now you can hit the green “Preview &amp; Export Extracted Data” button on the top right. Using the “Stream” method, you should see five columns: the year, then one for each class.</p>
 <p>You can now export that extracted table to a CSV file using the “Export” button. And then we can read it into R and clean up the column names:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/tabula-mpssaa_girls_basketball_champions_1996_2025.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/tabula-mpssaa_girls_basketball_champions_1996_2025.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 58 Columns: 5
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (4): Arundel 57-49, R. Montgomery 69-60 OT, Linganore 61-54, Brunswick 5...
 dbl (1): 1996
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 58 x 5
+<pre><code># A tibble: 58 × 5
    x1996 arundel_57_49  r_montgomery_69_60_ot linganore_61_54 brunswick_58_47   
    &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;                 &lt;chr&gt;           &lt;chr&gt;             
  1    NA Lee Rogers     Watson Prather, Jr.   Brian Matthews  Bill Martin       
- 2  1997 Largo 66-41    Linganore 61-42       Wheaton 59-47   Francis Scott Key~
+ 2  1997 Largo 66-41    Linganore 61-42       Wheaton 59-47   Francis Scott Key…
  3    NA Robert Blair   Brian Matthews        Walt Dupee      Alice Smith       
- 4  1998 Suitland 66-61 Wheaton 62-39         Towson 48-37    Oakland Mills 38-~
+ 4  1998 Suitland 66-61 Wheaton 62-39         Towson 48-37    Oakland Mills 38-…
  5    NA Stephany Nolan Walt Dupee            Beverly Snyder  Teresa Waters     
  6  1999 Suitland 53-28 DuVal 73-38           Parkside 60-59  Glenelg 70-57     
  7    NA Stephany Nolan Walter Clark          Warren White    Ciaran Lesikar    
  8  2000 Arundel 61-55  DuVal 41-33           Dunbar 53-36    Allegany 45-36    
  9    NA Lee Rogers     Walter Clark          Wardell Selby   Scott Bauer       
 10  2001 Suitland 61-57 Paint Branch 61-42    Dunbar 63-36    Glenelg 45-42     
-# i 48 more rows</code></pre>
+# ℹ 48 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -521,89 +482,89 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <h2 data-number="17.3" class="anchored" data-anchor-id="cleaning-up-the-data-in-r"><span class="header-section-number">17.3</span> Cleaning up the data in R</h2>
 <p>The good news is that we have data we don’t have to retype. The bad news is, we have a few things to fix, starting with the fact that the headers shouldn’t be headers: R took the 1996 row and turned it into column names, like <code>arundel_57_49</code>. Let’s start by re-importing it and specifying that the first row doesn’t have column headers:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/tabula-mpssaa_girls_basketball_champions_1996_2025.csv"</span>, <span class="at">col_names =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/tabula-mpssaa_girls_basketball_champions_1996_2025.csv"</span>, <span class="at">col_names =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 59 Columns: 5
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (4): X2, X3, X4, X5
 dbl (1): X1
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 59 x 5
+<pre><code># A tibble: 59 × 5
       x1 x2             x3                     x4              x5               
    &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;                  &lt;chr&gt;           &lt;chr&gt;            
  1  1996 Arundel 57-49  R. Montgomery 69-60 OT Linganore 61-54 Brunswick 58-47  
  2    NA Lee Rogers     Watson Prather, Jr.    Brian Matthews  Bill Martin      
- 3  1997 Largo 66-41    Linganore 61-42        Wheaton 59-47   Francis Scott Ke~
+ 3  1997 Largo 66-41    Linganore 61-42        Wheaton 59-47   Francis Scott Ke…
  4    NA Robert Blair   Brian Matthews         Walt Dupee      Alice Smith      
- 5  1998 Suitland 66-61 Wheaton 62-39          Towson 48-37    Oakland Mills 38~
+ 5  1998 Suitland 66-61 Wheaton 62-39          Towson 48-37    Oakland Mills 38…
  6    NA Stephany Nolan Walt Dupee             Beverly Snyder  Teresa Waters    
  7  1999 Suitland 53-28 DuVal 73-38            Parkside 60-59  Glenelg 70-57    
  8    NA Stephany Nolan Walter Clark           Warren White    Ciaran Lesikar   
  9  2000 Arundel 61-55  DuVal 41-33            Dunbar 53-36    Allegany 45-36   
 10    NA Lee Rogers     Walter Clark           Wardell Selby   Scott Bauer      
-# i 49 more rows</code></pre>
+# ℹ 49 more rows</code></pre>
 </div>
 </div>
 <p>Ok, now we have all the data. But we need actual headers. Let’s add those using <code>rename()</code>, keeping in mind that the new name comes <em>first</em>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/tabula-mpssaa_girls_basketball_champions_1996_2025.csv"</span>, <span class="at">col_names =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">year =</span> x1, <span class="at">class_4a =</span> x2, <span class="at">class_3a =</span> x3, <span class="at">class_2a =</span> x4, <span class="at">class_1a =</span> x5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/tabula-mpssaa_girls_basketball_champions_1996_2025.csv"</span>, <span class="at">col_names =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">year =</span> x1, <span class="at">class_4a =</span> x2, <span class="at">class_3a =</span> x3, <span class="at">class_2a =</span> x4, <span class="at">class_1a =</span> x5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 59 Columns: 5
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (4): X2, X3, X4, X5
 dbl (1): X1
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 59 x 5
+<pre><code># A tibble: 59 × 5
     year class_4a       class_3a               class_2a        class_1a         
    &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;                  &lt;chr&gt;           &lt;chr&gt;            
  1  1996 Arundel 57-49  R. Montgomery 69-60 OT Linganore 61-54 Brunswick 58-47  
  2    NA Lee Rogers     Watson Prather, Jr.    Brian Matthews  Bill Martin      
- 3  1997 Largo 66-41    Linganore 61-42        Wheaton 59-47   Francis Scott Ke~
+ 3  1997 Largo 66-41    Linganore 61-42        Wheaton 59-47   Francis Scott Ke…
  4    NA Robert Blair   Brian Matthews         Walt Dupee      Alice Smith      
- 5  1998 Suitland 66-61 Wheaton 62-39          Towson 48-37    Oakland Mills 38~
+ 5  1998 Suitland 66-61 Wheaton 62-39          Towson 48-37    Oakland Mills 38…
  6    NA Stephany Nolan Walt Dupee             Beverly Snyder  Teresa Waters    
  7  1999 Suitland 53-28 DuVal 73-38            Parkside 60-59  Glenelg 70-57    
  8    NA Stephany Nolan Walter Clark           Warren White    Ciaran Lesikar   
  9  2000 Arundel 61-55  DuVal 41-33            Dunbar 53-36    Allegany 45-36   
 10    NA Lee Rogers     Walter Clark           Wardell Selby   Scott Bauer      
-# i 49 more rows</code></pre>
+# ℹ 49 more rows</code></pre>
 </div>
 </div>
 <p>Every other row is a coach, and the 2020 and 2021 rows are notes about the pandemic, not champions. For this chapter, we want the champions, so we need a filter that keeps only the rows we want. What do champion rows have that coach rows and notes don’t? A score: digits, a hyphen and more digits. We can use <code>str_detect()</code> with a regular expression to say exactly that, where “\d+” means “one or more digits”:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> </span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(class_4a, <span class="st">"</span><span class="sc">\\</span><span class="st">d+-</span><span class="sc">\\</span><span class="st">d+"</span>))</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>bb_champions <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> </span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(class_4a, <span class="st">"</span><span class="sc">\\</span><span class="st">d+-</span><span class="sc">\\</span><span class="st">d+"</span>))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>bb_champions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 28 x 5
+<pre><code># A tibble: 28 × 5
     year class_4a                class_3a               class_2a        class_1a
    &lt;dbl&gt; &lt;chr&gt;                   &lt;chr&gt;                  &lt;chr&gt;           &lt;chr&gt;   
- 1  1996 Arundel 57-49           R. Montgomery 69-60 OT Linganore 61-54 Brunswi~
- 2  1997 Largo 66-41             Linganore 61-42        Wheaton 59-47   Francis~
- 3  1998 Suitland 66-61          Wheaton 62-39          Towson 48-37    Oakland~
- 4  1999 Suitland 53-28          DuVal 73-38            Parkside 60-59  Glenelg~
- 5  2000 Arundel 61-55           DuVal 41-33            Dunbar 53-36    Allegan~
- 6  2001 Suitland 61-57          Paint Branch 61-42     Dunbar 63-36    Glenelg~
- 7  2002 Churchill 68-49         Gwynn Park 59-43       DuVal 56-46     Dunbar ~
- 8  2003 Churchill 62-38         Gwynn Park 46-39       Walkersville 4~ Dunbar ~
- 9  2004 Arundel 87-64           Gwynn Park 60-57       Potomac 62-37   Souther~
-10  2005 Eleanor Roosevelt 54-37 Milford Mill 57-48     Potomac 52-43   Southsi~
-# i 18 more rows</code></pre>
+ 1  1996 Arundel 57-49           R. Montgomery 69-60 OT Linganore 61-54 Brunswi…
+ 2  1997 Largo 66-41             Linganore 61-42        Wheaton 59-47   Francis…
+ 3  1998 Suitland 66-61          Wheaton 62-39          Towson 48-37    Oakland…
+ 4  1999 Suitland 53-28          DuVal 73-38            Parkside 60-59  Glenelg…
+ 5  2000 Arundel 61-55           DuVal 41-33            Dunbar 53-36    Allegan…
+ 6  2001 Suitland 61-57          Paint Branch 61-42     Dunbar 63-36    Glenelg…
+ 7  2002 Churchill 68-49         Gwynn Park 59-43       DuVal 56-46     Dunbar …
+ 8  2003 Churchill 62-38         Gwynn Park 46-39       Walkersville 4… Dunbar …
+ 9  2004 Arundel 87-64           Gwynn Park 60-57       Potomac 62-37   Souther…
+10  2005 Eleanor Roosevelt 54-37 Milford Mill 57-48     Potomac 52-43   Southsi…
+# ℹ 18 more rows</code></pre>
 </div>
 </div>
 <p>That leaves 28 rows: 30 seasons, minus the two cancelled ones.</p>
@@ -612,18 +573,18 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <p>We have four sets of champions here, one for each class. That’s a “wide” layout that’s easy for people to read, but it makes it hard to answer questions like “which school won the most titles?”, because the answer could be in any of four columns. What we want is one row per champion, with a column saying which class it won.</p>
 <p>Let’s split the four classes apart and then recombine them vertically. We’ll do that using <code>select()</code> to grab the columns we want (and rename them at the same time, so they all have the same name), <code>mutate()</code> to add a column for the class, and then <code>bind_rows()</code> to stack them vertically (we’ll learn more about <code>bind_rows()</code> soon). We also make sure that the year is numeric.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>class_4a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_4a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"4A"</span>)</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>class_3a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_3a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"3A"</span>)</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>class_2a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_2a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"2A"</span>)</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>class_1a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_1a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"1A"</span>)</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(class_4a, class_3a, class_2a, class_1a) <span class="sc">|&gt;</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.numeric</span>(year))</span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="co"># View the result</span></span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>bb_champions_combined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>class_4a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_4a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"4A"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>class_3a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_3a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"3A"</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>class_2a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_2a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"2A"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>class_1a <span class="ot">&lt;-</span> bb_champions <span class="sc">|&gt;</span> <span class="fu">select</span>(year, <span class="at">champion =</span> class_1a) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">class =</span> <span class="st">"1A"</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(class_4a, class_3a, class_2a, class_1a) <span class="sc">|&gt;</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.numeric</span>(year))</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="co"># View the result</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>bb_champions_combined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 112 x 3
+<pre><code># A tibble: 112 × 3
     year champion                class
    &lt;dbl&gt; &lt;chr&gt;                   &lt;chr&gt;
  1  1996 Arundel 57-49           4A   
@@ -636,20 +597,20 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8  2003 Churchill 62-38         4A   
  9  2004 Arundel 87-64           4A   
 10  2005 Eleanor Roosevelt 54-37 4A   
-# i 102 more rows</code></pre>
+# ℹ 102 more rows</code></pre>
 </div>
 </div>
 <p>Now we have 112 rows, one for each champion. But the school name and the score of the title game are still stuck together in the <code>champion</code> column, so we can’t count titles by school yet. Let’s pull them apart. The score is always digits, a hyphen and digits, sometimes followed by ” OT” for overtime. We’ll use <code>str_extract()</code> to pull out the part that matches that pattern into a new column, and <code>str_remove()</code> to take it out of the school name. Then <code>str_trim()</code> removes the space that’s left at the end.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="ot">&lt;-</span> bb_champions_combined <span class="sc">|&gt;</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">score =</span> <span class="fu">str_extract</span>(champion, <span class="st">"</span><span class="sc">\\</span><span class="st">d+-</span><span class="sc">\\</span><span class="st">d+( OT)?"</span>),</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">school =</span> <span class="fu">str_remove</span>(champion, <span class="st">"</span><span class="sc">\\</span><span class="st">d+-</span><span class="sc">\\</span><span class="st">d+( OT)?"</span>) <span class="sc">|&gt;</span> <span class="fu">str_trim</span>()</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>bb_champions_combined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="ot">&lt;-</span> bb_champions_combined <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">score =</span> <span class="fu">str_extract</span>(champion, <span class="st">"</span><span class="sc">\\</span><span class="st">d+-</span><span class="sc">\\</span><span class="st">d+( OT)?"</span>),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">school =</span> <span class="fu">str_remove</span>(champion, <span class="st">"</span><span class="sc">\\</span><span class="st">d+-</span><span class="sc">\\</span><span class="st">d+( OT)?"</span>) <span class="sc">|&gt;</span> <span class="fu">str_trim</span>()</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>bb_champions_combined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 112 x 5
+<pre><code># A tibble: 112 × 5
     year champion                class score school           
    &lt;dbl&gt; &lt;chr&gt;                   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;            
  1  1996 Arundel 57-49           4A    57-49 Arundel          
@@ -662,18 +623,18 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8  2003 Churchill 62-38         4A    62-38 Churchill        
  9  2004 Arundel 87-64           4A    87-64 Arundel          
 10  2005 Eleanor Roosevelt 54-37 4A    54-37 Eleanor Roosevelt
-# i 102 more rows</code></pre>
+# ℹ 102 more rows</code></pre>
 </div>
 </div>
 <p>We could stop here, but there are periods in some of the school names – “Baltimore Poly. Inst.”, “Charles H. Flowers”, “R. Montgomery” – and it’s better to remove them: it will make filtering and joining easier. Let’s use <code>str_remove_all()</code> to do that:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="ot">&lt;-</span> bb_champions_combined <span class="sc">|&gt;</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">school =</span> <span class="fu">str_remove_all</span>(school, <span class="st">"</span><span class="sc">\\</span><span class="st">."</span>))</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="sc">|&gt;</span> </span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(champion, <span class="st">"</span><span class="sc">\\</span><span class="st">."</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="ot">&lt;-</span> bb_champions_combined <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">school =</span> <span class="fu">str_remove_all</span>(school, <span class="st">"</span><span class="sc">\\</span><span class="st">."</span>))</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="sc">|&gt;</span> </span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(champion, <span class="st">"</span><span class="sc">\\</span><span class="st">."</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 x 5
+<pre><code># A tibble: 5 × 5
    year champion                    class score    school             
   &lt;dbl&gt; &lt;chr&gt;                       &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;              
 1  2019 Charles H. Flowers 57-42    4A    57-42    Charles H Flowers  
@@ -690,10 +651,10 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 </ol>
 <p>Now we can ask our question:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="sc">|&gt;</span> </span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(school, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>bb_champions_combined <span class="sc">|&gt;</span> </span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(school, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 58 x 2
+<pre><code># A tibble: 58 × 2
    school                n
    &lt;chr&gt;             &lt;int&gt;
  1 Eleanor Roosevelt     8
@@ -706,7 +667,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 Fallston              3
  9 Glenelg               3
 10 Gwynn Park            3
-# i 48 more rows</code></pre>
+# ℹ 48 more rows</code></pre>
 </div>
 </div>
 <p>Eleanor Roosevelt, in Greenbelt, has won the most girls basketball state titles since 1996. But look further down the list and you’ll find “Southern Garrett” and “Southern-Garrett” as separate schools. The record book isn’t consistent, either – which is something you now know how to fix.</p>

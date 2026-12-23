@@ -401,14 +401,14 @@ Attaching package: 'dplyr'</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>wbb_rosters <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/wbb_rosters_2025_26.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 15876 Columns: 32
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (26): team, season, jersey, name, position, height_clean, year, hometown...
 dbl  (5): ncaa_id, height_ft, height_in, total_inches, redshirt
 lgl  (1): hs_was_standardized
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
 <p>In this data set, each row represents a different player. Each column represents a different attribute of that player – her name, team, position, height, hometown and so on.</p>
@@ -421,38 +421,38 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 15,876
 Columns: 32
-$ team                     &lt;chr&gt; "Abilene Christian", "Abilene Christian", "Ab~
-$ ncaa_id                  &lt;dbl&gt; 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, ~
-$ season                   &lt;chr&gt; "2025-26", "2025-26", "2025-26", "2025-26", "~
-$ jersey                   &lt;chr&gt; "0", "1", "10", "11", "14", "15", "2", "21", ~
-$ name                     &lt;chr&gt; "Molly Daugherty", "Emma Daugherty", "Payton ~
-$ position                 &lt;chr&gt; "G", "F", "G", "G", "C", "G", "G", "G", "C", ~
-$ height_clean             &lt;chr&gt; "5'10\"", "6'1\"", "5'10\"", "5'5\"", "6'3\""~
-$ year                     &lt;chr&gt; "Fr.", "Fr.", "Jr.", "Fr.", "Jr.", "R-Jr.", "~
-$ hometown                 &lt;chr&gt; "Summerville", "Summerville", "Peaster", "Spr~
-$ homestate                &lt;chr&gt; "SC.", "SC.", "Texas", "Texas", "Okla", "Wash~
-$ high_school              &lt;chr&gt; "Summerville HS", "Summerville HS", "Peaster ~
-$ previous_school          &lt;chr&gt; NA, NA, NA, NA, NA, "College of Charleston", ~
-$ url                      &lt;chr&gt; "https://acusports.com/sports/womens-basketba~
-$ team_state               &lt;chr&gt; "TX", "TX", "TX", "TX", "TX", "TX", "TX", "TX~
-$ conference               &lt;chr&gt; "WAC", "WAC", "WAC", "WAC", "WAC", "WAC", "WA~
-$ division                 &lt;chr&gt; "I", "I", "I", "I", "I", "I", "I", "I", "I", ~
-$ height_ft                &lt;dbl&gt; 5, 6, 5, 5, 6, 5, 5, 5, 6, 6, 5, 6, 5, 5, 5, ~
-$ height_in                &lt;dbl&gt; 10, 1, 10, 5, 3, 6, 11, 10, 2, 0, 10, 4, 6, 5~
-$ total_inches             &lt;dbl&gt; 70, 73, 70, 65, 75, 66, 71, 70, 74, 72, 70, 7~
-$ primary_position         &lt;chr&gt; "GUARD", "FORWARD", "GUARD", "GUARD", "CENTER~
-$ secondary_position       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N~
-$ position_clean           &lt;chr&gt; "GUARD", "FORWARD", "GUARD", "GUARD", "CENTER~
-$ year_clean               &lt;chr&gt; "Freshman", "Freshman", "Junior", "Freshman",~
-$ redshirt                 &lt;dbl&gt; 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, ~
-$ hs_clean                 &lt;chr&gt; "Summerville HS", "Summerville HS", "Peaster ~
-$ hometown_clean           &lt;chr&gt; "SUMMERVILLE, SC", "SUMMERVILLE, SC", "PEASTE~
-$ state_clean              &lt;chr&gt; "SC", "SC", "TX", "TX", "OK", "WA", "NM", "TX~
-$ country_clean            &lt;chr&gt; "USA", "USA", "USA", "USA", "USA", "USA", "US~
-$ previous_school_clean    &lt;chr&gt; NA, NA, NA, NA, NA, "College of Charleston", ~
-$ high_school_standardized &lt;chr&gt; "Summerville HS", "Summerville HS", "Peaster ~
-$ hs_confidence            &lt;chr&gt; "unstandardized", "unstandardized", "unstanda~
-$ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, FALS~</code></pre>
+$ team                     &lt;chr&gt; "Abilene Christian", "Abilene Christian", "Ab…
+$ ncaa_id                  &lt;dbl&gt; 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, …
+$ season                   &lt;chr&gt; "2025-26", "2025-26", "2025-26", "2025-26", "…
+$ jersey                   &lt;chr&gt; "0", "1", "10", "11", "14", "15", "2", "21", …
+$ name                     &lt;chr&gt; "Molly Daugherty", "Emma Daugherty", "Payton …
+$ position                 &lt;chr&gt; "G", "F", "G", "G", "C", "G", "G", "G", "C", …
+$ height_clean             &lt;chr&gt; "5'10\"", "6'1\"", "5'10\"", "5'5\"", "6'3\""…
+$ year                     &lt;chr&gt; "Fr.", "Fr.", "Jr.", "Fr.", "Jr.", "R-Jr.", "…
+$ hometown                 &lt;chr&gt; "Summerville", "Summerville", "Peaster", "Spr…
+$ homestate                &lt;chr&gt; "SC.", "SC.", "Texas", "Texas", "Okla", "Wash…
+$ high_school              &lt;chr&gt; "Summerville HS", "Summerville HS", "Peaster …
+$ previous_school          &lt;chr&gt; NA, NA, NA, NA, NA, "College of Charleston", …
+$ url                      &lt;chr&gt; "https://acusports.com/sports/womens-basketba…
+$ team_state               &lt;chr&gt; "TX", "TX", "TX", "TX", "TX", "TX", "TX", "TX…
+$ conference               &lt;chr&gt; "WAC", "WAC", "WAC", "WAC", "WAC", "WAC", "WA…
+$ division                 &lt;chr&gt; "I", "I", "I", "I", "I", "I", "I", "I", "I", …
+$ height_ft                &lt;dbl&gt; 5, 6, 5, 5, 6, 5, 5, 5, 6, 6, 5, 6, 5, 5, 5, …
+$ height_in                &lt;dbl&gt; 10, 1, 10, 5, 3, 6, 11, 10, 2, 0, 10, 4, 6, 5…
+$ total_inches             &lt;dbl&gt; 70, 73, 70, 65, 75, 66, 71, 70, 74, 72, 70, 7…
+$ primary_position         &lt;chr&gt; "GUARD", "FORWARD", "GUARD", "GUARD", "CENTER…
+$ secondary_position       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ position_clean           &lt;chr&gt; "GUARD", "FORWARD", "GUARD", "GUARD", "CENTER…
+$ year_clean               &lt;chr&gt; "Freshman", "Freshman", "Junior", "Freshman",…
+$ redshirt                 &lt;dbl&gt; 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+$ hs_clean                 &lt;chr&gt; "Summerville HS", "Summerville HS", "Peaster …
+$ hometown_clean           &lt;chr&gt; "SUMMERVILLE, SC", "SUMMERVILLE, SC", "PEASTE…
+$ state_clean              &lt;chr&gt; "SC", "SC", "TX", "TX", "OK", "WA", "NM", "TX…
+$ country_clean            &lt;chr&gt; "USA", "USA", "USA", "USA", "USA", "USA", "US…
+$ previous_school_clean    &lt;chr&gt; NA, NA, NA, NA, NA, "College of Charleston", …
+$ high_school_standardized &lt;chr&gt; "Summerville HS", "Summerville HS", "Peaster …
+$ hs_confidence            &lt;chr&gt; "unstandardized", "unstandardized", "unstanda…
+$ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, FALS…</code></pre>
 </div>
 </div>
 <p>You’ll notice that some information appears twice. There’s a <code>year</code> column with values like “Fr.” and a <code>year_clean</code> column with values like “Freshman”; a <code>homestate</code> column with values like “SC.” and a <code>state_clean</code> column with “SC”. That’s because team websites don’t agree on how to write things down, so the people who built this dataset kept what each website said and added standardized versions next to it. We’ll spend a lot of time later in this book on how that kind of cleaning gets done. For now, when there’s a “clean” version of a column, that’s the one to use.</p>
@@ -460,22 +460,22 @@ $ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, 
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(wbb_rosters)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 32
+<pre><code># A tibble: 6 × 32
   team          ncaa_id season jersey name  position height_clean year  hometown
   &lt;chr&gt;           &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt; &lt;chr&gt;   
-1 Abilene Chri~       2 2025-~ 0      Moll~ G        "5'10\""     Fr.   Summerv~
-2 Abilene Chri~       2 2025-~ 1      Emma~ F        "6'1\""      Fr.   Summerv~
-3 Abilene Chri~       2 2025-~ 10     Payt~ G        "5'10\""     Jr.   Peaster 
-4 Abilene Chri~       2 2025-~ 11     Bree~ G        "5'5\""      Fr.   Spring  
-5 Abilene Chri~       2 2025-~ 14     Mere~ C        "6'3\""      Jr.   Bixby   
-6 Abilene Chri~       2 2025-~ 15     Jazm~ G        "5'6\""      R-Jr. Federal~
-# i 23 more variables: homestate &lt;chr&gt;, high_school &lt;chr&gt;,
+1 Abilene Chri…       2 2025-… 0      Moll… G        "5'10\""     Fr.   Summerv…
+2 Abilene Chri…       2 2025-… 1      Emma… F        "6'1\""      Fr.   Summerv…
+3 Abilene Chri…       2 2025-… 10     Payt… G        "5'10\""     Jr.   Peaster 
+4 Abilene Chri…       2 2025-… 11     Bree… G        "5'5\""      Fr.   Spring  
+5 Abilene Chri…       2 2025-… 14     Mere… C        "6'3\""      Jr.   Bixby   
+6 Abilene Chri…       2 2025-… 15     Jazm… G        "5'6\""      R-Jr. Federal…
+# ℹ 23 more variables: homestate &lt;chr&gt;, high_school &lt;chr&gt;,
 #   previous_school &lt;chr&gt;, url &lt;chr&gt;, team_state &lt;chr&gt;, conference &lt;chr&gt;,
 #   division &lt;chr&gt;, height_ft &lt;dbl&gt;, height_in &lt;dbl&gt;, total_inches &lt;dbl&gt;,
 #   primary_position &lt;chr&gt;, secondary_position &lt;chr&gt;, position_clean &lt;chr&gt;,
 #   year_clean &lt;chr&gt;, redshirt &lt;dbl&gt;, hs_clean &lt;chr&gt;, hometown_clean &lt;chr&gt;,
 #   state_clean &lt;chr&gt;, country_clean &lt;chr&gt;, previous_school_clean &lt;chr&gt;,
-#   high_school_standardized &lt;chr&gt;, hs_confidence &lt;chr&gt;, ...</code></pre>
+#   high_school_standardized &lt;chr&gt;, hs_confidence &lt;chr&gt;, …</code></pre>
 </div>
 </div>
 <p>We can also click on the data name in the R Studio environment window to explore it interactively.</p>
@@ -500,7 +500,7 @@ $ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, 
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">count =</span> <span class="fu">n</span>()</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 56 x 2
+<pre><code># A tibble: 56 × 2
    state_clean count
    &lt;chr&gt;       &lt;int&gt;
  1 AE              1
@@ -513,7 +513,7 @@ $ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, 
  8 CT            261
  9 DC             18
 10 DE             59
-# i 46 more rows</code></pre>
+# ℹ 46 more rows</code></pre>
 </div>
 </div>
 <p>So let’s walk through that.</p>
@@ -530,7 +530,7 @@ $ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, 
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(count))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 56 x 2
+<pre><code># A tibble: 56 × 2
    state_clean count
    &lt;chr&gt;       &lt;int&gt;
  1 &lt;NA&gt;         1512
@@ -543,7 +543,7 @@ $ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, 
  8 NJ            617
  9 MN            536
 10 MA            513
-# i 46 more rows</code></pre>
+# ℹ 46 more rows</code></pre>
 </div>
 </div>
 <p>The first thing you’ll notice is that the biggest group isn’t a state at all. It’s <code>NA</code>, which is how R displays a missing value. Before you write a sentence about this data, you need to know who those 1,512 players are. Some are players whose team website didn’t list a hometown. But most are international players – the dataset has a <code>country_clean</code> column, and Spain, Canada and Australia send hundreds of players to American college teams. An <code>NA</code> isn’t an error to ignore; it’s a question to ask.</p>
@@ -559,14 +559,14 @@ $ hs_was_standardized      &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, 
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(count))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
-i Summaries were computed grouped by state_clean and division.
-i Output is grouped by state_clean.
-i Use `summarise(.groups = "drop_last")` to silence this message.
-i Use `summarise(.by = c(state_clean, division))` for per-operation grouping
+ℹ Summaries were computed grouped by state_clean and division.
+ℹ Output is grouped by state_clean.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(state_clean, division))` for per-operation grouping
   (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 169 x 3
+<pre><code># A tibble: 169 × 3
 # Groups:   state_clean [56]
    state_clean division count
    &lt;chr&gt;       &lt;chr&gt;    &lt;int&gt;
@@ -580,7 +580,7 @@ i Use `summarise(.by = c(state_clean, division))` for per-operation grouping
  8 &lt;NA&gt;        II         361
  9 OH          III        328
 10 TX          III        324
-# i 159 more rows</code></pre>
+# ℹ 159 more rows</code></pre>
 </div>
 </div>
 <p>Now the picture looks different. The largest groups of players from New York, Pennsylvania, Massachusetts and New Jersey are playing in Division III, which has more teams than any other division and many of them in the Northeast. Texas has the most Division I players of any state.</p>
@@ -593,33 +593,33 @@ i Use `summarise(.by = c(state_clean, division))` for per-operation grouping
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>wbb_logs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/wbblogs25.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 11467 Columns: 60
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (10): Season, GameType, TeamFullName, Opponent, HomeAway, W_L, OT, URL,...
 dbl  (49): Game, TeamScore, OpponentScore, TeamFG, TeamFGA, TeamFGPCT, Team3...
 date  (1): Date
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(wbb_logs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 60
+<pre><code># A tibble: 6 × 60
   Season     Game Date       GameType       TeamFullName Opponent HomeAway W_L  
   &lt;chr&gt;     &lt;dbl&gt; &lt;date&gt;     &lt;chr&gt;          &lt;chr&gt;        &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;
-1 2024-2025     1 2024-11-04 REG (Non-Conf) Abilene Chr~ &lt;NA&gt;     &lt;NA&gt;     W    
-2 2024-2025     2 2024-11-08 REG (Non-Conf) Abilene Chr~ Florida~ @        W    
-3 2024-2025     3 2024-11-12 REG (Non-Conf) Abilene Chr~ Stephen~ &lt;NA&gt;     L    
-4 2024-2025     4 2024-11-16 REG (Non-Conf) Abilene Chr~ North T~ &lt;NA&gt;     L    
-5 2024-2025     5 2024-11-19 REG (Non-Conf) Abilene Chr~ Texas T~ @        L    
-6 2024-2025     6 2024-11-21 REG (Non-Conf) Abilene Chr~ Western~ &lt;NA&gt;     L    
-# i 52 more variables: TeamScore &lt;dbl&gt;, OpponentScore &lt;dbl&gt;, OT &lt;chr&gt;,
+1 2024-2025     1 2024-11-04 REG (Non-Conf) Abilene Chr… &lt;NA&gt;     &lt;NA&gt;     W    
+2 2024-2025     2 2024-11-08 REG (Non-Conf) Abilene Chr… Florida… @        W    
+3 2024-2025     3 2024-11-12 REG (Non-Conf) Abilene Chr… Stephen… &lt;NA&gt;     L    
+4 2024-2025     4 2024-11-16 REG (Non-Conf) Abilene Chr… North T… &lt;NA&gt;     L    
+5 2024-2025     5 2024-11-19 REG (Non-Conf) Abilene Chr… Texas T… @        L    
+6 2024-2025     6 2024-11-21 REG (Non-Conf) Abilene Chr… Western… &lt;NA&gt;     L    
+# ℹ 52 more variables: TeamScore &lt;dbl&gt;, OpponentScore &lt;dbl&gt;, OT &lt;chr&gt;,
 #   TeamFG &lt;dbl&gt;, TeamFGA &lt;dbl&gt;, TeamFGPCT &lt;dbl&gt;, Team3P &lt;dbl&gt;, Team3PA &lt;dbl&gt;,
 #   Team3PPCT &lt;dbl&gt;, Team2P &lt;dbl&gt;, Team2PA &lt;dbl&gt;, Team2PPCT &lt;dbl&gt;,
 #   EFGPCT &lt;dbl&gt;, TeamFT &lt;dbl&gt;, TeamFTA &lt;dbl&gt;, TeamFTPCT &lt;dbl&gt;,
 #   TeamOffRebounds &lt;dbl&gt;, TeamDefRebounds &lt;dbl&gt;, TeamTotalRebounds &lt;dbl&gt;,
 #   TeamAssists &lt;dbl&gt;, TeamSteals &lt;dbl&gt;, TeamBlocks &lt;dbl&gt;, TeamTurnovers &lt;dbl&gt;,
-#   TeamPersonalFouls &lt;dbl&gt;, OpponentFG &lt;dbl&gt;, OpponentFGA &lt;dbl&gt;, ...</code></pre>
+#   TeamPersonalFouls &lt;dbl&gt;, OpponentFG &lt;dbl&gt;, OpponentFGA &lt;dbl&gt;, …</code></pre>
 </div>
 </div>
 <p>Now let’s say we wanted to know the total number of points scored by the teams in each conference. For that, we could use the <code>sum()</code> function to add up all of the values in the column <code>TeamScore</code>. We group by <code>Conference</code> and put the column we want to total – <code>TeamScore</code> – inside the sum() function <code>sum(TeamScore)</code> and give it a name – <code>total_points</code> – like this:</p>
@@ -631,7 +631,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total_points))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 31 x 2
+<pre><code># A tibble: 31 × 2
    Conference   total_points
    &lt;chr&gt;               &lt;dbl&gt;
  1 Big Ten WBB         42836
@@ -644,7 +644,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 AAC WBB             27209
  9 CAA WBB             26901
 10 MAC WBB             25363
-# i 21 more rows</code></pre>
+# ℹ 21 more rows</code></pre>
 </div>
 </div>
 <p>The Big Ten is on top, but be careful about what that means. The Big Ten has 18 teams, and more teams play more games, so they score more total points. A conference with eight teams could have the best offenses in the country and still be near the bottom of this list. Totals are often more about size than anything else.</p>
@@ -660,7 +660,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_points))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 31 x 5
+<pre><code># A tibble: 31 × 5
    Conference   games total_points mean_points median_points
    &lt;chr&gt;        &lt;int&gt;        &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;
  1 SEC WBB        540        40915        75.8            75
@@ -673,7 +673,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 Sun Belt WBB   454        30846        67.9            67
  9 MWC WBB        362        24371        67.3            67
 10 OVC WBB        347        23166        66.8            66
-# i 21 more rows</code></pre>
+# ℹ 21 more rows</code></pre>
 </div>
 </div>
 <p>We see something interesting here. The SEC jumps to the top: its teams averaged nearly 76 points a game. The mean number of points is a bit higher than the median in most conferences, but the difference isn’t large. In some cases the mean gets skewed by larger or lower amounts. Examining both the median – which is less sensitive to extreme values – and the mean – which is more sensitive to extreme values – gives you a clearer picture of the composition of the data.</p>
@@ -691,20 +691,20 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_points))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 31 x 7
+<pre><code># A tibble: 31 × 7
    Conference games total_points mean_points median_points min_points max_points
    &lt;chr&gt;      &lt;int&gt;        &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
  1 SEC WBB      540        40915        75.8            75         26        139
- 2 Big Ten W~   585        42836        73.2            72         37        124
+ 2 Big Ten W…   585        42836        73.2            72         37        124
  3 ACC WBB      586        42313        72.2            72         31        119
  4 Big 12 WBB   526        37400        71.1            70         36        125
  5 Summit WBB   286        20028        70.0            69         37        124
  6 MVC WBB      404        28182        69.8            69         31        116
  7 A-Sun WBB    348        23819        68.4            68         35        146
- 8 Sun Belt ~   454        30846        67.9            67         31        117
+ 8 Sun Belt …   454        30846        67.9            67         31        117
  9 MWC WBB      362        24371        67.3            67         34        107
 10 OVC WBB      347        23166        66.8            66         37        120
-# i 21 more rows</code></pre>
+# ℹ 21 more rows</code></pre>
 </div>
 </div>
 <p>Some of those maximums are startling – one team in the ASUN scored 146 points in a game. It would be interesting to see what the highest-scoring games were. To do that, we can just use <code>arrange()</code> on the whole dataset, like this:</p>
@@ -712,26 +712,26 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>wbb_logs <span class="sc">|&gt;</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(TeamScore))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 11,467 x 60
+<pre><code># A tibble: 11,467 × 60
    Season     Game Date       GameType      TeamFullName Opponent HomeAway W_L  
    &lt;chr&gt;     &lt;dbl&gt; &lt;date&gt;     &lt;chr&gt;         &lt;chr&gt;        &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;
- 1 2024-2025     2 2024-11-06 REG (Non-Con~ North Flori~ &lt;NA&gt;     &lt;NA&gt;     W    
- 2 2024-2025     6 2024-11-29 REG (Non-Con~ Northern Co~ &lt;NA&gt;     &lt;NA&gt;     W    
- 3 2024-2025     8 2024-12-14 REG (Non-Con~ Tennessee V~ North C~ &lt;NA&gt;     W    
- 4 2024-2025    12 2024-12-30 REG (Non-Con~ Wagner Seah~ &lt;NA&gt;     &lt;NA&gt;     W    
- 5 2024-2025     1 2024-11-04 REG (Non-Con~ Florida Int~ &lt;NA&gt;     &lt;NA&gt;     W    
- 6 2024-2025     1 2024-11-04 REG (Non-Con~ Grambling T~ &lt;NA&gt;     &lt;NA&gt;     W    
- 7 2024-2025     9 2024-12-01 REG (Non-Con~ LSU Fightin~ North C~ &lt;NA&gt;     W    
- 8 2024-2025     2 2024-11-08 REG (Non-Con~ Auburn Tige~ &lt;NA&gt;     &lt;NA&gt;     W    
- 9 2024-2025    10 2024-12-06 REG (Non-Con~ Oklahoma St~ Alabama~ &lt;NA&gt;     W    
-10 2024-2025     1 2024-11-04 REG (Non-Con~ College of ~ &lt;NA&gt;     &lt;NA&gt;     W    
-# i 11,457 more rows
-# i 52 more variables: TeamScore &lt;dbl&gt;, OpponentScore &lt;dbl&gt;, OT &lt;chr&gt;,
+ 1 2024-2025     2 2024-11-06 REG (Non-Con… North Flori… &lt;NA&gt;     &lt;NA&gt;     W    
+ 2 2024-2025     6 2024-11-29 REG (Non-Con… Northern Co… &lt;NA&gt;     &lt;NA&gt;     W    
+ 3 2024-2025     8 2024-12-14 REG (Non-Con… Tennessee V… North C… &lt;NA&gt;     W    
+ 4 2024-2025    12 2024-12-30 REG (Non-Con… Wagner Seah… &lt;NA&gt;     &lt;NA&gt;     W    
+ 5 2024-2025     1 2024-11-04 REG (Non-Con… Florida Int… &lt;NA&gt;     &lt;NA&gt;     W    
+ 6 2024-2025     1 2024-11-04 REG (Non-Con… Grambling T… &lt;NA&gt;     &lt;NA&gt;     W    
+ 7 2024-2025     9 2024-12-01 REG (Non-Con… LSU Fightin… North C… &lt;NA&gt;     W    
+ 8 2024-2025     2 2024-11-08 REG (Non-Con… Auburn Tige… &lt;NA&gt;     &lt;NA&gt;     W    
+ 9 2024-2025    10 2024-12-06 REG (Non-Con… Oklahoma St… Alabama… &lt;NA&gt;     W    
+10 2024-2025     1 2024-11-04 REG (Non-Con… College of … &lt;NA&gt;     &lt;NA&gt;     W    
+# ℹ 11,457 more rows
+# ℹ 52 more variables: TeamScore &lt;dbl&gt;, OpponentScore &lt;dbl&gt;, OT &lt;chr&gt;,
 #   TeamFG &lt;dbl&gt;, TeamFGA &lt;dbl&gt;, TeamFGPCT &lt;dbl&gt;, Team3P &lt;dbl&gt;, Team3PA &lt;dbl&gt;,
 #   Team3PPCT &lt;dbl&gt;, Team2P &lt;dbl&gt;, Team2PA &lt;dbl&gt;, Team2PPCT &lt;dbl&gt;,
 #   EFGPCT &lt;dbl&gt;, TeamFT &lt;dbl&gt;, TeamFTA &lt;dbl&gt;, TeamFTPCT &lt;dbl&gt;,
 #   TeamOffRebounds &lt;dbl&gt;, TeamDefRebounds &lt;dbl&gt;, TeamTotalRebounds &lt;dbl&gt;,
-#   TeamAssists &lt;dbl&gt;, TeamSteals &lt;dbl&gt;, TeamBlocks &lt;dbl&gt;, ...</code></pre>
+#   TeamAssists &lt;dbl&gt;, TeamSteals &lt;dbl&gt;, TeamBlocks &lt;dbl&gt;, …</code></pre>
 </div>
 </div>
 <p>With 60 columns, the score is hard to see in that output. In the next chapter we’ll learn how to choose which columns to display using a function called <code>select()</code>, but here’s a preview that shows just the columns we care about:</p>
@@ -740,20 +740,20 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(TeamScore)) <span class="sc">|&gt;</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Date, Team, Opponent, TeamScore, OpponentScore)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 11,467 x 5
+<pre><code># A tibble: 11,467 × 5
    Date       Team                  Opponent             TeamScore OpponentScore
    &lt;date&gt;     &lt;chr&gt;                 &lt;chr&gt;                    &lt;dbl&gt;         &lt;dbl&gt;
  1 2024-11-06 North Florida         &lt;NA&gt;                       146            53
  2 2024-11-29 Northern Colorado     &lt;NA&gt;                       140            26
- 3 2024-12-14 Tennessee             North Carolina Cent~       139            59
+ 3 2024-12-14 Tennessee             North Carolina Cent…       139            59
  4 2024-12-30 Wagner                &lt;NA&gt;                       133            34
  5 2024-11-04 Florida International &lt;NA&gt;                       132            25
  6 2024-11-04 Grambling             &lt;NA&gt;                       131            30
- 7 2024-12-01 Louisiana State       North Carolina Cent~       131            44
+ 7 2024-12-01 Louisiana State       North Carolina Cent…       131            44
  8 2024-11-08 Auburn                &lt;NA&gt;                       128            36
  9 2024-12-06 Oklahoma State        Alabama State              125            49
 10 2024-11-04 College of Charleston &lt;NA&gt;                       124            26
-# i 11,457 more rows</code></pre>
+# ℹ 11,457 more rows</code></pre>
 </div>
 </div>
 <p>North Florida scored 146 points on Nov.&nbsp;6, 2024, and won by 93. Who did they play? The <code>Opponent</code> column is blank – <code>NA</code> again. In this data, a missing opponent means the other team wasn’t in Division I. Several of the most lopsided games of the season look like that, which is a good reminder that the biggest numbers in a dataset often have an explanation that’s not in the dataset. What else could we ask of this data?</p>

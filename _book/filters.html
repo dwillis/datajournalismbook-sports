@@ -348,14 +348,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>wbb_rosters <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/wbb_rosters_2025_26.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 15876 Columns: 32
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (26): team, season, jersey, name, position, height_clean, year, hometown...
 dbl  (5): ncaa_id, height_ft, height_in, total_inches, redshirt
 lgl  (1): hs_was_standardized
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
 <p>If we want to see only the players on a particular team, we can use the <code>filter</code> function to isolate just those records. Filter works with something called a comparison operator. We need to filter all records where the team is equal to “Maryland”. The comparison operators in R, like most programming languages, are == for equal to, != for not equal to, &gt; for greater than, &gt;= for greater than or equal to and so on.</p>
@@ -365,22 +365,22 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(umd_players)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 32
+<pre><code># A tibble: 6 × 32
   team     ncaa_id season  jersey name      position height_clean year  hometown
   &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt; &lt;chr&gt;   
-1 Maryland     392 2025-26 0      Rainey W~ G        "5'10\""     Fr.   Greenvi~
-2 Maryland     392 2025-26 1      Lea Bart~ G        "5'8\""      Fr.   Kisovec 
-3 Maryland     392 2025-26 10     Mir McLe~ G/F      "5'11\""     Gr.   Baltimo~
-4 Maryland     392 2025-26 11     Marya Bo~ F        "6'4\""      Fr.   Minsk   
-5 Maryland     392 2025-26 12     Yarden G~ G        "6'3\""      Sr.   Ra'anana
-6 Maryland     392 2025-26 2      Kaylene ~ G        "6'0\""      Sr.   Bay Sho~
-# i 23 more variables: homestate &lt;chr&gt;, high_school &lt;chr&gt;,
+1 Maryland     392 2025-26 0      Rainey W… G        "5'10\""     Fr.   Greenvi…
+2 Maryland     392 2025-26 1      Lea Bart… G        "5'8\""      Fr.   Kisovec 
+3 Maryland     392 2025-26 10     Mir McLe… G/F      "5'11\""     Gr.   Baltimo…
+4 Maryland     392 2025-26 11     Marya Bo… F        "6'4\""      Fr.   Minsk   
+5 Maryland     392 2025-26 12     Yarden G… G        "6'3\""      Sr.   Ra'anana
+6 Maryland     392 2025-26 2      Kaylene … G        "6'0\""      Sr.   Bay Sho…
+# ℹ 23 more variables: homestate &lt;chr&gt;, high_school &lt;chr&gt;,
 #   previous_school &lt;chr&gt;, url &lt;chr&gt;, team_state &lt;chr&gt;, conference &lt;chr&gt;,
 #   division &lt;chr&gt;, height_ft &lt;dbl&gt;, height_in &lt;dbl&gt;, total_inches &lt;dbl&gt;,
 #   primary_position &lt;chr&gt;, secondary_position &lt;chr&gt;, position_clean &lt;chr&gt;,
 #   year_clean &lt;chr&gt;, redshirt &lt;dbl&gt;, hs_clean &lt;chr&gt;, hometown_clean &lt;chr&gt;,
 #   state_clean &lt;chr&gt;, country_clean &lt;chr&gt;, previous_school_clean &lt;chr&gt;,
-#   high_school_standardized &lt;chr&gt;, hs_confidence &lt;chr&gt;, ...</code></pre>
+#   high_school_standardized &lt;chr&gt;, hs_confidence &lt;chr&gt;, …</code></pre>
 </div>
 </div>
 <p>And just like that, we have just Maryland’s players, which we can verify looking at the head, the first six rows. If you look in the environment window, you’ll see that <code>umd_players</code> has 15 rows – one for each player on the Terps’ roster.</p>
@@ -401,7 +401,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(selected_umd_players)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 2
+<pre><code># A tibble: 6 × 2
   name           position_clean
   &lt;chr&gt;          &lt;chr&gt;         
 1 Rainey Welson  GUARD         

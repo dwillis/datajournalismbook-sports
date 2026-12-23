@@ -354,13 +354,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>rosters <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/wbb_rosters_2025_26_raw.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 15876 Columns: 15
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (14): Team, Season, #, Name, Pos., Ht., Yr., Hometown, Home State, High ...
 dbl  (1): NCAA ID
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
 <p>There are a number of issues with this data set that might get in the way of asking questions and receiving accurate answers. They are:</p>
@@ -385,21 +385,21 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># display the cleaned dataset</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>cleaned_rosters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 15
+<pre><code># A tibble: 15,876 × 15
    team        ncaa_id season number name  pos   ht    yr    hometown home_state
    &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;     
- 1 Abilene Ch~       2 2025-~ 0      Moll~ G     "5'1~ Fr.   Summerv~ SC.       
- 2 Abilene Ch~       2 2025-~ 1      Emma~ F     "6'1~ Fr.   Summerv~ SC.       
- 3 Abilene Ch~       2 2025-~ 10     Payt~ G     "5'1~ Jr.   Peaster  Texas     
- 4 Abilene Ch~       2 2025-~ 11     Bree~ G     "5'5~ Fr.   Spring   Texas     
- 5 Abilene Ch~       2 2025-~ 14     Mere~ C     "6'3~ Jr.   Bixby    Okla      
- 6 Abilene Ch~       2 2025-~ 15     Jazm~ G     "5'6~ R-Jr. Federal~ Wash      
- 7 Abilene Ch~       2 2025-~ 2      Nata~ G     "5'1~ Sr.   Cochiti~ NM.       
- 8 Abilene Ch~       2 2025-~ 21     Rile~ G     "5'1~ Fr.   Tuscola  Texas     
- 9 Abilene Ch~       2 2025-~ 23     Jord~ C     "6'2~ Jr.   Zionsvi~ Ind       
-10 Abilene Ch~       2 2025-~ 24     Emma~ F     "6'0~ Jr.   Bushland Texas     
-# i 15,866 more rows
-# i 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
+ 1 Abilene Ch…       2 2025-… 0      Moll… G     "5'1… Fr.   Summerv… SC.       
+ 2 Abilene Ch…       2 2025-… 1      Emma… F     "6'1… Fr.   Summerv… SC.       
+ 3 Abilene Ch…       2 2025-… 10     Payt… G     "5'1… Jr.   Peaster  Texas     
+ 4 Abilene Ch…       2 2025-… 11     Bree… G     "5'5… Fr.   Spring   Texas     
+ 5 Abilene Ch…       2 2025-… 14     Mere… C     "6'3… Jr.   Bixby    Okla      
+ 6 Abilene Ch…       2 2025-… 15     Jazm… G     "5'6… R-Jr. Federal… Wash      
+ 7 Abilene Ch…       2 2025-… 2      Nata… G     "5'1… Sr.   Cochiti… NM.       
+ 8 Abilene Ch…       2 2025-… 21     Rile… G     "5'1… Fr.   Tuscola  Texas     
+ 9 Abilene Ch…       2 2025-… 23     Jord… C     "6'2… Jr.   Zionsvi… Ind       
+10 Abilene Ch…       2 2025-… 24     Emma… F     "6'0… Jr.   Bushland Texas     
+# ℹ 15,866 more rows
+# ℹ 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
 #   conference &lt;chr&gt;, division &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -413,21 +413,21 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># display the cleaned dataset</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>cleaned_rosters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 15
+<pre><code># A tibble: 15,876 × 15
    team    ncaa_id season number name  position height year  hometown home_state
    &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;     
- 1 Abilen~       2 2025-~ 0      Moll~ G        "5'10~ Fr.   Summerv~ SC.       
- 2 Abilen~       2 2025-~ 1      Emma~ F        "6'1\~ Fr.   Summerv~ SC.       
- 3 Abilen~       2 2025-~ 10     Payt~ G        "5'10~ Jr.   Peaster  Texas     
- 4 Abilen~       2 2025-~ 11     Bree~ G        "5'5\~ Fr.   Spring   Texas     
- 5 Abilen~       2 2025-~ 14     Mere~ C        "6'3\~ Jr.   Bixby    Okla      
- 6 Abilen~       2 2025-~ 15     Jazm~ G        "5'6\~ R-Jr. Federal~ Wash      
- 7 Abilen~       2 2025-~ 2      Nata~ G        "5'11~ Sr.   Cochiti~ NM.       
- 8 Abilen~       2 2025-~ 21     Rile~ G        "5'10~ Fr.   Tuscola  Texas     
- 9 Abilen~       2 2025-~ 23     Jord~ C        "6'2\~ Jr.   Zionsvi~ Ind       
-10 Abilen~       2 2025-~ 24     Emma~ F        "6'0\~ Jr.   Bushland Texas     
-# i 15,866 more rows
-# i 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
+ 1 Abilen…       2 2025-… 0      Moll… G        "5'10… Fr.   Summerv… SC.       
+ 2 Abilen…       2 2025-… 1      Emma… F        "6'1\… Fr.   Summerv… SC.       
+ 3 Abilen…       2 2025-… 10     Payt… G        "5'10… Jr.   Peaster  Texas     
+ 4 Abilen…       2 2025-… 11     Bree… G        "5'5\… Fr.   Spring   Texas     
+ 5 Abilen…       2 2025-… 14     Mere… C        "6'3\… Jr.   Bixby    Okla      
+ 6 Abilen…       2 2025-… 15     Jazm… G        "5'6\… R-Jr. Federal… Wash      
+ 7 Abilen…       2 2025-… 2      Nata… G        "5'11… Sr.   Cochiti… NM.       
+ 8 Abilen…       2 2025-… 21     Rile… G        "5'10… Fr.   Tuscola  Texas     
+ 9 Abilen…       2 2025-… 23     Jord… C        "6'2\… Jr.   Zionsvi… Ind       
+10 Abilen…       2 2025-… 24     Emma… F        "6'0\… Jr.   Bushland Texas     
+# ℹ 15,866 more rows
+# ℹ 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
 #   conference &lt;chr&gt;, division &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -445,21 +445,21 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># display the cleaned dataset</span></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>cleaned_rosters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 15
+<pre><code># A tibble: 15,876 × 15
    team    ncaa_id season number name  position height year  hometown home_state
    &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;     
- 1 Abilen~       2 2025-~ 0      Moll~ G        "5'10~ Fr.   SUMMERV~ SC.       
- 2 Abilen~       2 2025-~ 1      Emma~ F        "6'1\~ Fr.   SUMMERV~ SC.       
- 3 Abilen~       2 2025-~ 10     Payt~ G        "5'10~ Jr.   PEASTER  Texas     
- 4 Abilen~       2 2025-~ 11     Bree~ G        "5'5\~ Fr.   SPRING   Texas     
- 5 Abilen~       2 2025-~ 14     Mere~ C        "6'3\~ Jr.   BIXBY    Okla      
- 6 Abilen~       2 2025-~ 15     Jazm~ G        "5'6\~ R-Jr. FEDERAL~ Wash      
- 7 Abilen~       2 2025-~ 2      Nata~ G        "5'11~ Sr.   COCHITI~ NM.       
- 8 Abilen~       2 2025-~ 21     Rile~ G        "5'10~ Fr.   TUSCOLA  Texas     
- 9 Abilen~       2 2025-~ 23     Jord~ C        "6'2\~ Jr.   ZIONSVI~ Ind       
-10 Abilen~       2 2025-~ 24     Emma~ F        "6'0\~ Jr.   BUSHLAND Texas     
-# i 15,866 more rows
-# i 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
+ 1 Abilen…       2 2025-… 0      Moll… G        "5'10… Fr.   SUMMERV… SC.       
+ 2 Abilen…       2 2025-… 1      Emma… F        "6'1\… Fr.   SUMMERV… SC.       
+ 3 Abilen…       2 2025-… 10     Payt… G        "5'10… Jr.   PEASTER  Texas     
+ 4 Abilen…       2 2025-… 11     Bree… G        "5'5\… Fr.   SPRING   Texas     
+ 5 Abilen…       2 2025-… 14     Mere… C        "6'3\… Jr.   BIXBY    Okla      
+ 6 Abilen…       2 2025-… 15     Jazm… G        "5'6\… R-Jr. FEDERAL… Wash      
+ 7 Abilen…       2 2025-… 2      Nata… G        "5'11… Sr.   COCHITI… NM.       
+ 8 Abilen…       2 2025-… 21     Rile… G        "5'10… Fr.   TUSCOLA  Texas     
+ 9 Abilen…       2 2025-… 23     Jord… C        "6'2\… Jr.   ZIONSVI… Ind       
+10 Abilen…       2 2025-… 24     Emma… F        "6'0\… Jr.   BUSHLAND Texas     
+# ℹ 15,866 more rows
+# ℹ 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
 #   conference &lt;chr&gt;, division &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -480,8 +480,8 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <pre><code>No duplicate combinations found of: team, ncaa_id, season, number, name, position, height, year, hometown, ... and 6 other variables</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 0 x 16
-# i 16 variables: team &lt;chr&gt;, ncaa_id &lt;dbl&gt;, season &lt;chr&gt;, number &lt;chr&gt;,
+<pre><code># A tibble: 0 × 16
+# ℹ 16 variables: team &lt;chr&gt;, ncaa_id &lt;dbl&gt;, season &lt;chr&gt;, number &lt;chr&gt;,
 #   name &lt;chr&gt;, position &lt;chr&gt;, height &lt;chr&gt;, year &lt;chr&gt;, hometown &lt;chr&gt;,
 #   home_state &lt;chr&gt;, high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
 #   conference &lt;chr&gt;, division &lt;chr&gt;, dupe_count &lt;int&gt;</code></pre>
@@ -492,21 +492,21 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cleaned_rosters <span class="sc">|&gt;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">get_dupes</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 263 x 16
+<pre><code># A tibble: 263 × 16
    name    dupe_count team  ncaa_id season number position height year  hometown
    &lt;chr&gt;        &lt;int&gt; &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   
- 1 Morgan~          5 Clem~     147 2025-~ 20     Forward  "6-2"  Soph~ ANDOVER 
- 2 Morgan~          5 Hope      286 2025-~ 33     G        "5'5\~ Jr.   PORTLAND
- 3 Morgan~          5 Mercy     407 2025-~ 4      F        "5'9\~ So.   BRANFORD
- 4 Morgan~          5 Trum~     499 2025-~ 21     G        "5'7\~ Fr.   IOWA CI~
- 5 Morgan~          5 Rand~     565 2025-~ 21     G        "5'10~ Sr.   LANCAST~
- 6 Aaliya~          3 East~     206 2025-~ 2      G        "5'7\~ Jr.   MADISON 
- 7 Aaliya~          3 Linc~     356 2025-~ 35     C        "6'2\~ Soph~ TULSA   
- 8 Aaliya~          3 Will~     787 2025-~ 1      G        "5'1\~ Fr.   TRENTON 
- 9 Ava Bl~          3 Carn~     119 2025-~ 1      F        "6-1"  Seni~ MARS    
-10 Ava Bl~          3 Vand~     736 2025-~ 8      Guard    "5-11" Fres~ AUBURN  
-# i 253 more rows
-# i 6 more variables: home_state &lt;chr&gt;, high_school &lt;chr&gt;,
+ 1 Morgan…          5 Clem…     147 2025-… 20     Forward  "6-2"  Soph… ANDOVER 
+ 2 Morgan…          5 Hope      286 2025-… 33     G        "5'5\… Jr.   PORTLAND
+ 3 Morgan…          5 Mercy     407 2025-… 4      F        "5'9\… So.   BRANFORD
+ 4 Morgan…          5 Trum…     499 2025-… 21     G        "5'7\… Fr.   IOWA CI…
+ 5 Morgan…          5 Rand…     565 2025-… 21     G        "5'10… Sr.   LANCAST…
+ 6 Aaliya…          3 East…     206 2025-… 2      G        "5'7\… Jr.   MADISON 
+ 7 Aaliya…          3 Linc…     356 2025-… 35     C        "6'2\… Soph… TULSA   
+ 8 Aaliya…          3 Will…     787 2025-… 1      G        "5'1\… Fr.   TRENTON 
+ 9 Ava Bl…          3 Carn…     119 2025-… 1      F        "6-1"  Seni… MARS    
+10 Ava Bl…          3 Vand…     736 2025-… 8      Guard    "5-11" Fres… AUBURN  
+# ℹ 253 more rows
+# ℹ 6 more variables: home_state &lt;chr&gt;, high_school &lt;chr&gt;,
 #   previous_school &lt;chr&gt;, url &lt;chr&gt;, conference &lt;chr&gt;, division &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -523,21 +523,21 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># display the cleaned dataset</span></span>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>cleaned_rosters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 15
+<pre><code># A tibble: 15,876 × 15
    team    ncaa_id season number name  position height year  hometown home_state
    &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;     
- 1 Abilen~       2 2025-~ 0      Moll~ G        "5'10~ Fr.   SUMMERV~ SC.       
- 2 Abilen~       2 2025-~ 1      Emma~ F        "6'1\~ Fr.   SUMMERV~ SC.       
- 3 Abilen~       2 2025-~ 10     Payt~ G        "5'10~ Jr.   PEASTER  Texas     
- 4 Abilen~       2 2025-~ 11     Bree~ G        "5'5\~ Fr.   SPRING   Texas     
- 5 Abilen~       2 2025-~ 14     Mere~ C        "6'3\~ Jr.   BIXBY    Okla      
- 6 Abilen~       2 2025-~ 15     Jazm~ G        "5'6\~ R-Jr. FEDERAL~ Wash      
- 7 Abilen~       2 2025-~ 2      Nata~ G        "5'11~ Sr.   COCHITI~ NM.       
- 8 Abilen~       2 2025-~ 21     Rile~ G        "5'10~ Fr.   TUSCOLA  Texas     
- 9 Abilen~       2 2025-~ 23     Jord~ C        "6'2\~ Jr.   ZIONSVI~ Ind       
-10 Abilen~       2 2025-~ 24     Emma~ F        "6'0\~ Jr.   BUSHLAND Texas     
-# i 15,866 more rows
-# i 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
+ 1 Abilen…       2 2025-… 0      Moll… G        "5'10… Fr.   SUMMERV… SC.       
+ 2 Abilen…       2 2025-… 1      Emma… F        "6'1\… Fr.   SUMMERV… SC.       
+ 3 Abilen…       2 2025-… 10     Payt… G        "5'10… Jr.   PEASTER  Texas     
+ 4 Abilen…       2 2025-… 11     Bree… G        "5'5\… Fr.   SPRING   Texas     
+ 5 Abilen…       2 2025-… 14     Mere… C        "6'3\… Jr.   BIXBY    Okla      
+ 6 Abilen…       2 2025-… 15     Jazm… G        "5'6\… R-Jr. FEDERAL… Wash      
+ 7 Abilen…       2 2025-… 2      Nata… G        "5'11… Sr.   COCHITI… NM.       
+ 8 Abilen…       2 2025-… 21     Rile… G        "5'10… Fr.   TUSCOLA  Texas     
+ 9 Abilen…       2 2025-… 23     Jord… C        "6'2\… Jr.   ZIONSVI… Ind       
+10 Abilen…       2 2025-… 24     Emma… F        "6'0\… Jr.   BUSHLAND Texas     
+# ℹ 15,866 more rows
+# ℹ 5 more variables: high_school &lt;chr&gt;, previous_school &lt;chr&gt;, url &lt;chr&gt;,
 #   conference &lt;chr&gt;, division &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -552,7 +552,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(height)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 112 x 2
+<pre><code># A tibble: 112 × 2
    height    count
    &lt;chr&gt;     &lt;int&gt;
  1 "4'11"        1
@@ -565,7 +565,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 "5' 5''"     10
  9 "5' 6\""      1
 10 "5' 6''"     18
-# i 102 more rows</code></pre>
+# ℹ 102 more rows</code></pre>
 </div>
 </div>
 <p>That’s a lot of variation for something as simple as height. But notice what all of those versions have in common: they all have a number of feet, followed by some punctuation, followed by a number of inches. If we threw away everything that isn’t a number, “5’10"” and “5-10” and “5’ 10’’” would all become “510”. The first digit is feet and the rest is inches.</p>
@@ -587,7 +587,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="co"># display the cleaned dataset</span></span>
 <span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>cleaned_rosters <span class="sc">|&gt;</span> <span class="fu">select</span>(name, height, height_digits, feet, inches, total_inches)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 6
+<pre><code># A tibble: 15,876 × 6
    name            height   height_digits  feet inches total_inches
    &lt;chr&gt;           &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;        &lt;dbl&gt;
  1 Molly Daugherty "5'10\"" 510               5     10           70
@@ -600,7 +600,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 Riley Grohman   "5'10\"" 510               5     10           70
  9 Jordyn Coleman  "6'2\""  62                6      2           74
 10 Emma Troxell    "6'0\""  60                6      0           72
-# i 15,866 more rows</code></pre>
+# ℹ 15,866 more rows</code></pre>
 </div>
 </div>
 <p>Let’s break down those lines of code. The first <code>mutate</code> creates a new column called <code>height_digits</code> with just the numbers. The second says: take the first character of <code>height_digits</code> (from position 1L to position 1L) and make it a number called <code>feet</code>, then take everything from the second character to the end and make it a number called <code>inches</code>. <code>as.numeric()</code> turns text like “10” into the number 10, so we can do math with it. Finally, we multiply the feet by 12 and add the inches to get each player’s height in inches.</p>
@@ -610,20 +610,20 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total_inches)) <span class="sc">|&gt;</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(team, name, height, total_inches)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 4
-   team              name                      height   total_inches
-   &lt;chr&gt;             &lt;chr&gt;                     &lt;chr&gt;           &lt;dbl&gt;
- 1 Eastern Illinois  "Abbie Boutilier"         "6'10\""           82
- 2 Middle Tennessee  "Nicole Dominguez"        "6'10\""           82
- 3 Auburn            "Arek Angui"              "6-9"              81
- 4 UMass Lowell      "Klimentina Modeva"       "6'8\""            80
- 5 Oregon State      "N\u00e9n\u00e9 Sow"      "6' 8''"           80
- 6 Texas Christian   "Sarah Portlock"          "6'8\""            80
- 7 Arizona           "Achol Magot"             "6'7\""            79
- 8 UCLA              "Lauren Betts"            "6'7\""            79
- 9 Illinois          "Lety Vasconcelos"        "6'7\""            79
-10 Mississippi State "Roc\u00edo Jim\u00e9nez" "6'7\""            79
-# i 15,866 more rows</code></pre>
+<pre><code># A tibble: 15,876 × 4
+   team              name              height   total_inches
+   &lt;chr&gt;             &lt;chr&gt;             &lt;chr&gt;           &lt;dbl&gt;
+ 1 Eastern Illinois  Abbie Boutilier   "6'10\""           82
+ 2 Middle Tennessee  Nicole Dominguez  "6'10\""           82
+ 3 Auburn            Arek Angui        "6-9"              81
+ 4 UMass Lowell      Klimentina Modeva "6'8\""            80
+ 5 Oregon State      Néné Sow          "6' 8''"           80
+ 6 Texas Christian   Sarah Portlock    "6'8\""            80
+ 7 Arizona           Achol Magot       "6'7\""            79
+ 8 UCLA              Lauren Betts      "6'7\""            79
+ 9 Illinois          Lety Vasconcelos  "6'7\""            79
+10 Mississippi State Rocío Jiménez     "6'7\""            79
+# ℹ 15,866 more rows</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -631,7 +631,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(total_inches) <span class="sc">|&gt;</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(team, name, height, total_inches)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 4
+<pre><code># A tibble: 15,876 × 4
    team                 name               height   total_inches
    &lt;chr&gt;                &lt;chr&gt;              &lt;chr&gt;           &lt;dbl&gt;
  1 Baruch               Hannah Pompa       "4'11\""           59
@@ -644,7 +644,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 Chapman              Kira Watanabe      "5'0\""            60
  9 Colby-Sawyer College Tanner Drury       "5'0\""            60
 10 FDU-Florham          Lucia Giangregorio "5'0\""            60
-# i 15,866 more rows</code></pre>
+# ℹ 15,866 more rows</code></pre>
 </div>
 </div>
 <p>Players from 4-foot-11 to 6-foot-10 seem reasonable. Some players have <code>NA</code> for height because their team’s website didn’t list one.</p>
@@ -655,7 +655,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(count))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 77 x 2
+<pre><code># A tibble: 77 × 2
    year      count
    &lt;chr&gt;     &lt;int&gt;
  1 Fr.        2750
@@ -668,7 +668,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 Senior      888
  9 Gr.         387
 10 Fy.         313
-# i 67 more rows</code></pre>
+# ℹ 67 more rows</code></pre>
 </div>
 </div>
 <p>There are dozens of variations. To standardize them, we’re going to use <code>case_when()</code>, a function that lets us say if a value meets a certain condition, then change it to something else. First, let’s handle the teams that list graduation years instead of classes. In the 2025-26 season, a player in the class of 2029 is a freshman, the class of 2028 are sophomores and so on. For those, we know the exact values, so we can match them exactly with <code>==</code>:</p>
@@ -697,14 +697,14 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>cleaned_rosters <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(class)) <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year, class) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
-i Summaries were computed grouped by year and class.
-i Output is grouped by year.
-i Use `summarise(.groups = "drop_last")` to silence this message.
-i Use `summarise(.by = c(year, class))` for per-operation grouping
+ℹ Summaries were computed grouped by year and class.
+ℹ Output is grouped by year.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(year, class))` for per-operation grouping
   (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 x 3
+<pre><code># A tibble: 4 × 3
 # Groups:   year [4]
   year  class     count
   &lt;chr&gt; &lt;chr&gt;     &lt;int&gt;
@@ -746,7 +746,7 @@ i Use `summarise(.by = c(year, class))` for per-operation grouping
 <span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a><span class="co"># display the cleaned dataset</span></span>
 <span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a>cleaned_rosters <span class="sc">|&gt;</span> <span class="fu">group_by</span>(class) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 2
+<pre><code># A tibble: 6 × 2
   class     count
   &lt;chr&gt;     &lt;int&gt;
 1 Freshman   4582
@@ -764,7 +764,7 @@ i Use `summarise(.by = c(year, class))` for per-operation grouping
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(class)) <span class="sc">|&gt;</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(team, name, year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 x 3
+<pre><code># A tibble: 1 × 3
   team        name           year      
   &lt;chr&gt;       &lt;chr&gt;          &lt;chr&gt;     
 1 Boise State Madeline Cooke Sixth Year</code></pre>

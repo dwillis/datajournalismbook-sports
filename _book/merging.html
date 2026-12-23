@@ -375,21 +375,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>wagering_combined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 150 x 11
+<pre><code># A tibble: 150 × 11
    month      channel licensee            handle prizes_paid hold_pct promo_play
    &lt;date&gt;     &lt;chr&gt;   &lt;chr&gt;                &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;
  1 2026-06-01 retail  Bingo World         2.65e5     228036.   0.140           0
- 2 2026-06-01 retail  Canton Gaming / Ca~ 0             903.  NA               0
- 3 2026-06-01 retail  Canton Gaming/Pike~ 0               0   NA               0
- 4 2026-06-01 retail  Canton Gaming / To~ 0               0   NA               0
+ 2 2026-06-01 retail  Canton Gaming / Ca… 0             903.  NA               0
+ 3 2026-06-01 retail  Canton Gaming/Pike… 0               0   NA               0
+ 4 2026-06-01 retail  Canton Gaming / To… 0               0   NA               0
  5 2026-06-01 retail  Greenmount OTB      1.38e5     128284.   0.0720          0
  6 2026-06-01 retail  Hollywood Casino    5.80e5     540862.   0.0682          0
  7 2026-06-01 retail  Horseshoe Casino    5.80e5     480488.   0.171           0
  8 2026-06-01 retail  Live! Casino        2.55e6    2630848.  -0.0303       6620
- 9 2026-06-01 retail  Long Shot's / Betf~ 0               0   NA               0
-10 2026-06-01 retail  Long Shot's / Caes~ 1.58e5     154185    0.0260          0
-# i 140 more rows
-# i 4 more variables: other_deductions &lt;dbl&gt;, taxable_win &lt;dbl&gt;,
+ 9 2026-06-01 retail  Long Shot's / Betf… 0               0   NA               0
+10 2026-06-01 retail  Long Shot's / Caes… 1.58e5     154185    0.0260          0
+# ℹ 140 more rows
+# ℹ 4 more variables: other_deductions &lt;dbl&gt;, taxable_win &lt;dbl&gt;,
 #   contribution &lt;dbl&gt;, expired_prizes &lt;dbl&gt;</code></pre>
 </div>
 </div>
@@ -402,7 +402,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_contribution =</span> <span class="fu">sum</span>(contribution)</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 x 3
+<pre><code># A tibble: 5 × 3
   month      total_handle total_contribution
   &lt;date&gt;            &lt;dbl&gt;              &lt;dbl&gt;
 1 2026-06-01   523337113.           7623083.
@@ -431,10 +431,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 150
 Columns: 4
-$ licensee     &lt;chr&gt; "Bally's", "Bally's", "Bally's", "Bally's", "Bally's", "B~
-$ channel      &lt;chr&gt; "mobile", "mobile", "mobile", "mobile", "mobile", "mobile~
-$ month        &lt;date&gt; 2026-06-01, 2026-07-01, 2026-08-01, 2026-09-01, 2026-10-~
-$ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1, 40~</code></pre>
+$ licensee     &lt;chr&gt; "Bally's", "Bally's", "Bally's", "Bally's", "Bally's", "B…
+$ channel      &lt;chr&gt; "mobile", "mobile", "mobile", "mobile", "mobile", "mobile…
+$ month        &lt;date&gt; 2026-06-01, 2026-07-01, 2026-08-01, 2026-09-01, 2026-10-…
+$ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1, 40…</code></pre>
 </div>
 </div>
 <section id="converting-from-long-to-wide-format" class="level3" data-number="18.2.1">
@@ -451,7 +451,7 @@ $ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>handle_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 30 x 7
+<pre><code># A tibble: 30 × 7
    licensee          channel `2026-06-01` `2026-07-01` `2026-08-01` `2026-09-01`
    &lt;chr&gt;             &lt;chr&gt;          &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;
  1 Bally's           mobile      1816293.     1809535.     1924614.     2377496.
@@ -459,13 +459,13 @@ $ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1
  3 Bingo World       retail       265097.      219793.      283453.      384936.
  4 Bingo World (M)   mobile      5889727.     7341416.     7251745.     7805863.
  5 Caesars           mobile     16454245.    14872872.    14929514.    20658494.
- 6 Canton Gaming / ~ retail            0            0            0            0 
- 7 Canton Gaming / ~ retail            0            0            0            0 
- 8 Canton Gaming/Pi~ retail            0            0            0            0 
+ 6 Canton Gaming / … retail            0            0            0            0 
+ 7 Canton Gaming / … retail            0            0            0            0 
+ 8 Canton Gaming/Pi… retail            0            0            0            0 
  9 Crab Sports       mobile       172444.       58820.           0            0 
 10 Draft Kings       mobile    162272494.   149976493.   141931509.   193184188.
-# i 20 more rows
-# i 1 more variable: `2026-10-01` &lt;dbl&gt;</code></pre>
+# ℹ 20 more rows
+# ℹ 1 more variable: `2026-10-01` &lt;dbl&gt;</code></pre>
 </div>
 </div>
 <p>Notice how each month is now its own column. This format makes it easy to compare a licensee’s betting across months at a glance. For example, we could find licensees that took at least some bets in all five months. The column names are dates that start with numbers, so we need to wrap them in backticks:</p>
@@ -474,21 +474,21 @@ $ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="st">`</span><span class="at">2026-06-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-07-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-08-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-09-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">2026-10-01</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">2026-10-01</span><span class="st">`</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 22 x 7
+<pre><code># A tibble: 22 × 7
    licensee          channel `2026-06-01` `2026-07-01` `2026-08-01` `2026-09-01`
    &lt;chr&gt;             &lt;chr&gt;          &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;
  1 Live! Casino (M)  mobile    200009701.   187910084.   181396877.   265897176.
  2 Draft Kings       mobile    162272494.   149976493.   141931509.   193184188.
- 3 Maryland Stadium~ mobile     41969158.    38452173.    37997081.    50628036.
+ 3 Maryland Stadium… mobile     41969158.    38452173.    37997081.    50628036.
  4 BetMGM            mobile     40277846.    42613246.    33153415.    44947374.
- 5 Riverboat on the~ mobile     35905838.    36024539.    31939456.    44772692.
+ 5 Riverboat on the… mobile     35905838.    36024539.    31939456.    44772692.
  6 Caesars           mobile     16454245.    14872872.    14929514.    20658494.
- 7 Hollywood Casino~ mobile      8754918.     7965046.     6727173.     8977350.
+ 7 Hollywood Casino… mobile      8754918.     7965046.     6727173.     8977350.
  8 Bingo World (M)   mobile      5889727.     7341416.     7251745.     7805863.
- 9 MGM National Har~ retail      2444443.     2701870.     2589776      4357438.
+ 9 MGM National Har… retail      2444443.     2701870.     2589776      4357438.
 10 Bally's           mobile      1816293.     1809535.     1924614.     2377496.
-# i 12 more rows
-# i 1 more variable: `2026-10-01` &lt;dbl&gt;</code></pre>
+# ℹ 12 more rows
+# ℹ 1 more variable: `2026-10-01` &lt;dbl&gt;</code></pre>
 </div>
 </div>
 <p>Look at the licensees that <em>didn’t</em> make this list: several report zero dollars in every month. They hold a license but aren’t taking bets, at least not under that name. That’s worth a phone call.</p>
@@ -509,10 +509,10 @@ $ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 150
 Columns: 4
-$ licensee     &lt;chr&gt; "Bally's", "Bally's", "Bally's", "Bally's", "Bally's", "B~
-$ channel      &lt;chr&gt; "mobile", "mobile", "mobile", "mobile", "mobile", "mobile~
-$ month        &lt;chr&gt; "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "~
-$ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1, 40~</code></pre>
+$ licensee     &lt;chr&gt; "Bally's", "Bally's", "Bally's", "Bally's", "Bally's", "B…
+$ channel      &lt;chr&gt; "mobile", "mobile", "mobile", "mobile", "mobile", "mobile…
+$ month        &lt;chr&gt; "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "…
+$ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1, 40…</code></pre>
 </div>
 </div>
 <p>Notice that <code>pivot_longer</code> takes:</p>
@@ -536,18 +536,18 @@ $ total_handle &lt;dbl&gt; 1816293.1, 1809535.1, 1924613.6, 2377495.9, 2745026.1
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 19,770
 Columns: 12
-$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016~
-$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,~
-$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",~
-$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"~
-$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"~
-$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA~
-$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA~
-$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201~
-$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,~
-$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", ~
-$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"~
-$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, ~</code></pre>
+$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016…
+$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,…
+$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",…
+$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"…
+$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"…
+$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA…
+$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA…
+$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201…
+$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,…
+$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", …
+$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"…
+$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, …</code></pre>
 </div>
 </div>
 <p>Each row is one contribution. The <code>employer</code> column is whatever the donor wrote down, and you know by now what that means: the Baltimore Ravens might be “BALTIMORE RAVENS”, “BALTIMORE RAVENS FOOTBALL TEAM” or just “RAVENS”. To group these by team, we need a second table that connects each employer spelling to a team. We also have a third table with information about the committees that received the money, identified by <code>cmte_id</code>.</p>
@@ -560,27 +560,27 @@ $ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 489
 Columns: 6
-$ employer   &lt;chr&gt; "ARIZONA  DIAMONDBACKS", "ARIZONA DIAMONDBACKS", "ARIZONA D~
-$ team       &lt;chr&gt; "Arizona Diamondbacks", "Arizona Diamondbacks", "Arizona Di~
-$ league     &lt;chr&gt; "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "ML~
-$ womens     &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL~
-$ team_city  &lt;chr&gt; "Phoenix", "Phoenix", "Phoenix", "Phoenix", "Phoenix", "Pho~
-$ team_state &lt;chr&gt; "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ",~</code></pre>
+$ employer   &lt;chr&gt; "ARIZONA  DIAMONDBACKS", "ARIZONA DIAMONDBACKS", "ARIZONA D…
+$ team       &lt;chr&gt; "Arizona Diamondbacks", "Arizona Diamondbacks", "Arizona Di…
+$ league     &lt;chr&gt; "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "MLB", "ML…
+$ womens     &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL…
+$ team_city  &lt;chr&gt; "Phoenix", "Phoenix", "Phoenix", "Phoenix", "Phoenix", "Pho…
+$ team_state &lt;chr&gt; "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ", "AZ",…</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(fec_committees)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 1,507
 Columns: 10
-$ cmte_id          &lt;chr&gt; "C00000935", "C00001313", "C00003418", "C00005561", "~
-$ cmte_name        &lt;chr&gt; "DCCC", "REPUBLICAN PARTY OF MINNESOTA - FEDERAL", "R~
-$ cmte_type        &lt;chr&gt; "Y", "Y", "Y", "Y", "Y", "Y", "Q", "Y", "Y", "Y", "Y"~
-$ cmte_designation &lt;chr&gt; "U", "U", "U", "U", "U", "U", "B", "U", "U", "U", "U"~
-$ cmte_party       &lt;chr&gt; "DEM", "REP", "REP", "DEM", "REP", "REP", "NNE", "DEM~
-$ cand_id          &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "S4AK00214", ~
-$ cand_name        &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "SULLIVAN, DA~
-$ cand_party       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "REP", NA, NA~
-$ cand_office      &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "S", NA, NA, ~
-$ cand_state       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "AK", NA, NA,~</code></pre>
+$ cmte_id          &lt;chr&gt; "C00000935", "C00001313", "C00003418", "C00005561", "…
+$ cmte_name        &lt;chr&gt; "DCCC", "REPUBLICAN PARTY OF MINNESOTA - FEDERAL", "R…
+$ cmte_type        &lt;chr&gt; "Y", "Y", "Y", "Y", "Y", "Y", "Q", "Y", "Y", "Y", "Y"…
+$ cmte_designation &lt;chr&gt; "U", "U", "U", "U", "U", "U", "B", "U", "U", "U", "U"…
+$ cmte_party       &lt;chr&gt; "DEM", "REP", "REP", "DEM", "REP", "REP", "NNE", "DEM…
+$ cand_id          &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "S4AK00214", …
+$ cand_name        &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "SULLIVAN, DA…
+$ cand_party       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "REP", NA, NA…
+$ cand_office      &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "S", NA, NA, …
+$ cand_state       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "AK", NA, NA,…</code></pre>
 </div>
 </div>
 <section id="understanding-the-relationship-between-datasets" class="level3" data-number="18.3.1">
@@ -591,7 +591,7 @@ $ cand_state       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "AK", NA,
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>pro_sports_contribs <span class="sc">|&gt;</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">employers =</span> <span class="fu">n_distinct</span>(employer))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 x 1
+<pre><code># A tibble: 1 × 1
   employers
       &lt;int&gt;
 1       489</code></pre>
@@ -600,7 +600,7 @@ $ cand_state       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "AK", NA,
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pro_teams <span class="sc">|&gt;</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">rows =</span> <span class="fu">n</span>(), <span class="at">employers =</span> <span class="fu">n_distinct</span>(employer), <span class="at">teams =</span> <span class="fu">n_distinct</span>(team))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 x 3
+<pre><code># A tibble: 1 × 3
    rows employers teams
   &lt;int&gt;     &lt;int&gt; &lt;int&gt;
 1   489       489   163</code></pre>
@@ -611,12 +611,12 @@ $ cand_state       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "AK", NA,
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>pro_teams <span class="sc">|&gt;</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(team <span class="sc">==</span> <span class="st">"Baltimore Ravens"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 x 6
+<pre><code># A tibble: 3 × 6
   employer                       team         league womens team_city team_state
   &lt;chr&gt;                          &lt;chr&gt;        &lt;chr&gt;  &lt;lgl&gt;  &lt;chr&gt;     &lt;chr&gt;     
-1 BALTIMORE RAVENS               Baltimore R~ NFL    FALSE  Baltimore MD        
-2 BALTIMORE RAVENS FOOTBALL TEAM Baltimore R~ NFL    FALSE  Baltimore MD        
-3 RAVENS                         Baltimore R~ NFL    FALSE  Baltimore MD        </code></pre>
+1 BALTIMORE RAVENS               Baltimore R… NFL    FALSE  Baltimore MD        
+2 BALTIMORE RAVENS FOOTBALL TEAM Baltimore R… NFL    FALSE  Baltimore MD        
+3 RAVENS                         Baltimore R… NFL    FALSE  Baltimore MD        </code></pre>
 </div>
 </div>
 <p>Each contribution has one employer, and each employer has many contributions. This is called a one-to-many relationship, and it’s one of the most common things you’ll see when joining data.</p>
@@ -637,23 +637,23 @@ $ cand_state       &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "AK", NA,
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 19,770
 Columns: 17
-$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016~
-$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,~
-$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",~
-$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"~
-$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"~
-$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA~
-$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA~
-$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201~
-$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,~
-$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", ~
-$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"~
-$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, ~
-$ team              &lt;chr&gt; "Philadelphia Eagles", "National Hockey League", "Ka~
-$ league            &lt;chr&gt; "NFL", "NHL", "MLB", "NFL", "MLB", "MLB", "MLB", "ML~
-$ womens            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL~
-$ team_city         &lt;chr&gt; "Philadelphia", "New York", "Kansas City", "Seattle"~
-$ team_state        &lt;chr&gt; "PA", "NY", "MO", "WA", "MO", "MO", "AZ", "MO", "MO"~</code></pre>
+$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016…
+$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,…
+$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",…
+$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"…
+$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"…
+$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA…
+$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA…
+$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201…
+$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,…
+$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", …
+$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"…
+$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, …
+$ team              &lt;chr&gt; "Philadelphia Eagles", "National Hockey League", "Ka…
+$ league            &lt;chr&gt; "NFL", "NHL", "MLB", "NFL", "MLB", "MLB", "MLB", "ML…
+$ womens            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL…
+$ team_city         &lt;chr&gt; "Philadelphia", "New York", "Kansas City", "Seattle"…
+$ team_state        &lt;chr&gt; "PA", "NY", "MO", "WA", "MO", "MO", "AZ", "MO", "MO"…</code></pre>
 </div>
 </div>
 <p>Notice that we’re using <code>join_by()</code> to specify the column to join on. Both datasets have a column called <code>employer</code>, and it has to match <em>exactly</em> – “BALTIMORE RAVENS” and “BALTIMORE RAVENS LP” are different values as far as R is concerned. That’s why the lookup table has a row for every spelling.</p>
@@ -670,32 +670,32 @@ $ team_state        &lt;chr&gt; "PA", "NY", "MO", "WA", "MO", "MO", "AZ", "MO", 
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 19,770
 Columns: 26
-$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016~
-$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,~
-$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",~
-$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"~
-$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"~
-$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA~
-$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA~
-$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201~
-$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,~
-$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", ~
-$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"~
-$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, ~
-$ team              &lt;chr&gt; "Philadelphia Eagles", "National Hockey League", "Ka~
-$ league            &lt;chr&gt; "NFL", "NHL", "MLB", "NFL", "MLB", "MLB", "MLB", "ML~
-$ womens            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL~
-$ team_city         &lt;chr&gt; "Philadelphia", "New York", "Kansas City", "Seattle"~
-$ team_state        &lt;chr&gt; "PA", "NY", "MO", "WA", "MO", "MO", "AZ", "MO", "MO"~
-$ cmte_name         &lt;chr&gt; "PHILADELPHIA 2016 HOST COMMITTEE", "RIGHT TO RISE P~
-$ cmte_type         &lt;chr&gt; "X", "Q", "Y", "S", "Y", "Y", "Q", "Y", "Y", "Y", "Q~
-$ cmte_designation  &lt;chr&gt; "U", "U", "U", "P", "U", "U", "B", "U", "U", "U", "B~
-$ cmte_party        &lt;chr&gt; "DEM", NA, "DEM", "DEM", "DEM", "DEM", NA, "DEM", "D~
-$ cand_id           &lt;chr&gt; NA, NA, NA, "S2WA00189", NA, NA, NA, NA, NA, NA, NA,~
-$ cand_name         &lt;chr&gt; NA, NA, NA, "MURRAY, PATTY", NA, NA, NA, NA, NA, NA,~
-$ cand_party        &lt;chr&gt; NA, NA, NA, "DEM", NA, NA, NA, NA, NA, NA, NA, NA, N~
-$ cand_office       &lt;chr&gt; NA, NA, NA, "S", NA, NA, NA, NA, NA, NA, NA, NA, NA,~
-$ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA, NA~</code></pre>
+$ cycle             &lt;dbl&gt; 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016, 2016…
+$ contributor_name  &lt;chr&gt; "LURIE, CHRISTINA WEISS", "ROONEY, CHRIS", "STEWART,…
+$ contributor_city  &lt;chr&gt; "HAVERFORD", "MILTON", "OVERLAND PARK", "NEWCASTLE",…
+$ contributor_state &lt;chr&gt; "PA", "MA", "KS", "WA", "KS", "KS", "AZ", "KS", "KS"…
+$ contributor_zip   &lt;chr&gt; "19041", "02186", "66209", "98056", "66209", "66209"…
+$ employer          &lt;chr&gt; "PHILADELPHIA EAGLES", "NATIONAL HOCKEY LEAGUE", "KA…
+$ occupation        &lt;chr&gt; "OWNER", "REFEREE", "BROADCASTER", "ATTORNEY", "BROA…
+$ contribution_date &lt;date&gt; 2014-12-09, 2015-01-06, 2015-01-08, 2015-01-09, 201…
+$ amount            &lt;dbl&gt; 25000, 500, 10, 500, 10, 10, 2500, 10, 10, 10, 5000,…
+$ cmte_id           &lt;chr&gt; "C00572958", "C00571380", "C00010603", "C00257642", …
+$ transaction_tp    &lt;chr&gt; "15", "15", "15", "15", "15", "15", "15", "15", "15"…
+$ sub_id            &lt;dbl&gt; 4.02022e+18, 4.08032e+18, 4.02242e+18, 2.04302e+18, …
+$ team              &lt;chr&gt; "Philadelphia Eagles", "National Hockey League", "Ka…
+$ league            &lt;chr&gt; "NFL", "NHL", "MLB", "NFL", "MLB", "MLB", "MLB", "ML…
+$ womens            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL…
+$ team_city         &lt;chr&gt; "Philadelphia", "New York", "Kansas City", "Seattle"…
+$ team_state        &lt;chr&gt; "PA", "NY", "MO", "WA", "MO", "MO", "AZ", "MO", "MO"…
+$ cmte_name         &lt;chr&gt; "PHILADELPHIA 2016 HOST COMMITTEE", "RIGHT TO RISE P…
+$ cmte_type         &lt;chr&gt; "X", "Q", "Y", "S", "Y", "Y", "Q", "Y", "Y", "Y", "Q…
+$ cmte_designation  &lt;chr&gt; "U", "U", "U", "P", "U", "U", "B", "U", "U", "U", "B…
+$ cmte_party        &lt;chr&gt; "DEM", NA, "DEM", "DEM", "DEM", "DEM", NA, "DEM", "D…
+$ cand_id           &lt;chr&gt; NA, NA, NA, "S2WA00189", NA, NA, NA, NA, NA, NA, NA,…
+$ cand_name         &lt;chr&gt; NA, NA, NA, "MURRAY, PATTY", NA, NA, NA, NA, NA, NA,…
+$ cand_party        &lt;chr&gt; NA, NA, NA, "DEM", NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ cand_office       &lt;chr&gt; NA, NA, NA, "S", NA, NA, NA, NA, NA, NA, NA, NA, NA,…
+$ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA, NA…</code></pre>
 </div>
 </div>
 <p>In both cases, the number of rows didn’t change: every contribution matched an employer in the lookup table and a committee in the committee table. That’s because these tables were built to go together. With data from different sources, you will almost never be that lucky, which is why you should always check the number of rows before and after a join. If a <code>left_join</code> adds rows, there are duplicates in the right-hand table. If an <code>inner_join</code> drops rows, some records didn’t match.</p>
@@ -713,7 +713,7 @@ $ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA
 <span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 7 x 4
+<pre><code># A tibble: 7 × 4
   league    total donors contributions
   &lt;chr&gt;     &lt;dbl&gt;  &lt;int&gt;         &lt;int&gt;
 1 NFL    32509624   2651          7933
@@ -733,7 +733,7 @@ $ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA
 <span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(amount), <span class="at">.groups =</span> <span class="st">'drop'</span>) <span class="sc">|&gt;</span></span>
 <span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2,833 x 3
+<pre><code># A tibble: 2,833 × 3
    contributor_name          team                   total
    &lt;chr&gt;                     &lt;chr&gt;                  &lt;dbl&gt;
  1 MCNAIR, ROBERT C. SR.     Houston Texans       5620400
@@ -746,7 +746,7 @@ $ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA
  8 BIDWILL, MICHAEL          Arizona Cardinals     553917
  9 MCNAIR, ROBERT C MR.      Houston Texans        543400
 10 MCNAIR, ROBERT C. MR.     Houston Texans        510800
-# i 2,823 more rows</code></pre>
+# ℹ 2,823 more rows</code></pre>
 </div>
 </div>
 <p>Four of the top six entries are the same person – the late Houston Texans owner Bob McNair – written four different ways. A handful of owners account for much of the money, which is a good reminder to count people as well as dollars.</p>
@@ -758,7 +758,7 @@ $ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA
 <span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(amount), <span class="at">.groups =</span> <span class="st">'drop'</span>) <span class="sc">|&gt;</span></span>
 <span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(league, cmte_party)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 13 x 3
+<pre><code># A tibble: 13 × 3
    league cmte_party   total
    &lt;chr&gt;  &lt;chr&gt;        &lt;dbl&gt;
  1 MLB    DEM        1226996
@@ -790,7 +790,7 @@ $ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA
 <span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>teams_without_donors <span class="sc">|&gt;</span></span>
 <span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(league)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 x 2
+<pre><code># A tibble: 4 × 2
   league     n
   &lt;chr&gt;  &lt;int&gt;
 1 MLS        8
@@ -804,7 +804,7 @@ $ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>teams_without_donors <span class="sc">|&gt;</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(womens <span class="sc">==</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15 x 5
+<pre><code># A tibble: 15 × 5
    team                   league womens city          state
    &lt;chr&gt;                  &lt;chr&gt;  &lt;lgl&gt;  &lt;chr&gt;         &lt;chr&gt;
  1 Bay FC                 NWSL   TRUE   San Jose      CA   
@@ -833,58 +833,58 @@ $ cand_state        &lt;chr&gt; NA, NA, NA, "WA", NA, NA, NA, NA, NA, NA, NA, NA
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>maryland_zcta <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/maryland_zcta.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 468 Columns: 40
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (5): FIRST_CLAS, FIRST_MTFC, FIRST_FUNC, REPORT_2_P, REPORT_9_P
 dbl (35): OBJECTID_1, ZCTA5CE10, FIRST_STAT, FIRST_GEOI, ZCTA5N, STATE, AREA...
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(maryland_zcta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 468
 Columns: 40
-$ OBJECTID_1 &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, ~
-$ ZCTA5CE10  &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206~
-$ FIRST_STAT &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
-$ FIRST_GEOI &lt;dbl&gt; 2420601, 2420602, 2420603, 2420606, 2420607, 2420608, 24206~
-$ FIRST_CLAS &lt;chr&gt; "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5",~
-$ FIRST_MTFC &lt;chr&gt; "G6350", "G6350", "G6350", "G6350", "G6350", "G6350", "G635~
-$ FIRST_FUNC &lt;chr&gt; "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S",~
-$ ZCTA5N     &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206~
-$ STATE      &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
-$ AREALAND   &lt;dbl&gt; 115635266, 35830723, 44239637, 7501011, 54357590, 45583064,~
-$ AREAWATR   &lt;dbl&gt; 387684, 352762, 219356, 1248760, 448221, 5330329, 6602735, ~
-$ POP100     &lt;dbl&gt; 24156, 24955, 28967, 431, 9802, 919, 1120, 1078, 261, 11860~
-$ HU100      &lt;dbl&gt; 8722, 9736, 10317, 230, 3504, 426, 554, 413, 142, 4424, 204~
-$ NHW        &lt;dbl&gt; 9785, 8466, 9625, 377, 2165, 438, 1009, 798, 245, 4044, 352~
-$ NHB        &lt;dbl&gt; 11146, 13054, 15025, 45, 6321, 453, 82, 215, 12, 6786, 32, ~
-$ NHAI       &lt;dbl&gt; 155, 116, 98, 1, 33, 5, 2, 5, 0, 106, 2, 32, 3, 4, 38, 8, 1~
-$ NHA        &lt;dbl&gt; 880, 731, 1446, 4, 560, 2, 1, 10, 0, 186, 3, 165, 5, 1, 402~
-$ NHNH       &lt;dbl&gt; 11, 15, 24, 0, 3, 0, 1, 0, 0, 4, 1, 2, 0, 0, 4, 1, 0, 3, 1,~
-$ NHO        &lt;dbl&gt; 48, 58, 65, 0, 6, 0, 0, 0, 0, 8, 0, 1, 0, 3, 5, 8, 0, 5, 10~
-$ NHT        &lt;dbl&gt; 849, 999, 1091, 0, 234, 9, 15, 33, 1, 321, 13, 213, 14, 4, ~
-$ HISP       &lt;dbl&gt; 1282, 1516, 1593, 4, 480, 12, 10, 17, 3, 405, 2, 244, 9, 7,~
-$ PNHW       &lt;dbl&gt; 40.5, 33.9, 33.2, 87.5, 22.1, 47.7, 90.1, 74.0, 93.9, 34.1,~
-$ PNHB       &lt;dbl&gt; 46.1, 52.3, 51.9, 10.4, 64.5, 49.3, 7.3, 19.9, 4.6, 57.2, 7~
-$ PNHAI      &lt;dbl&gt; 0.6, 0.5, 0.3, 0.2, 0.3, 0.5, 0.2, 0.5, 0.0, 0.9, 0.5, 0.5,~
-$ PNHA       &lt;dbl&gt; 3.6, 2.9, 5.0, 0.9, 5.7, 0.2, 0.1, 0.9, 0.0, 1.6, 0.7, 2.8,~
-$ PNHNH      &lt;dbl&gt; 0.0, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.2, 0.0,~
-$ PNHO       &lt;dbl&gt; 0.2, 0.2, 0.2, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0,~
-$ PNHT       &lt;dbl&gt; 3.5, 4.0, 3.8, 0.0, 2.4, 1.0, 1.3, 3.1, 0.4, 2.7, 3.2, 3.6,~
-$ PHISP      &lt;dbl&gt; 5.3, 6.1, 5.5, 0.9, 4.9, 1.3, 0.9, 1.6, 1.1, 3.4, 0.5, 4.2,~
-$ POP65_     &lt;dbl&gt; 1922, 1964, 1400, 108, 847, 173, 271, 129, 54, 1372, 73, 55~
-$ PCTPOP65_  &lt;dbl&gt; 8.0, 7.9, 4.8, 25.1, 8.6, 18.8, 24.2, 12.0, 20.7, 11.6, 18.~
-$ MEDAGE     &lt;dbl&gt; 37.3, 32.6, 34.5, 49.1, 40.9, 46.6, 47.6, 44.3, 47.3, 40.8,~
-$ VACNS      &lt;dbl&gt; 376, 769, 531, 15, 172, 39, 32, 22, 14, 249, 18, 158, 8, 18~
-$ PVACNS     &lt;dbl&gt; 4.3, 7.9, 5.1, 6.5, 4.9, 9.2, 5.8, 5.3, 9.9, 5.6, 8.8, 7.2,~
-$ PHOWN      &lt;dbl&gt; 71.1, 59.7, 73.8, 49.7, 83.1, 60.4, 44.8, 63.8, 38.3, 73.9,~
-$ PWOMORT    &lt;dbl&gt; 11.2, 9.0, 4.7, 39.3, 10.3, 28.2, 38.7, 21.8, 43.9, 17.4, 2~
-$ PRENT      &lt;dbl&gt; 19.9, 34.4, 22.6, 18.1, 7.4, 15.9, 27.0, 18.3, 31.7, 10.5, ~
-$ PLT18SP    &lt;dbl&gt; 30.4, 43.6, 29.9, 31.2, 22.1, 14.1, 28.9, 24.5, 43.9, 26.7,~
-$ REPORT_2_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/Census2010/PDF/00_SF1DP_2Pro~
-$ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9PROFI~</code></pre>
+$ OBJECTID_1 &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …
+$ ZCTA5CE10  &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206…
+$ FIRST_STAT &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,…
+$ FIRST_GEOI &lt;dbl&gt; 2420601, 2420602, 2420603, 2420606, 2420607, 2420608, 24206…
+$ FIRST_CLAS &lt;chr&gt; "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5",…
+$ FIRST_MTFC &lt;chr&gt; "G6350", "G6350", "G6350", "G6350", "G6350", "G6350", "G635…
+$ FIRST_FUNC &lt;chr&gt; "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S",…
+$ ZCTA5N     &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206…
+$ STATE      &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,…
+$ AREALAND   &lt;dbl&gt; 115635266, 35830723, 44239637, 7501011, 54357590, 45583064,…
+$ AREAWATR   &lt;dbl&gt; 387684, 352762, 219356, 1248760, 448221, 5330329, 6602735, …
+$ POP100     &lt;dbl&gt; 24156, 24955, 28967, 431, 9802, 919, 1120, 1078, 261, 11860…
+$ HU100      &lt;dbl&gt; 8722, 9736, 10317, 230, 3504, 426, 554, 413, 142, 4424, 204…
+$ NHW        &lt;dbl&gt; 9785, 8466, 9625, 377, 2165, 438, 1009, 798, 245, 4044, 352…
+$ NHB        &lt;dbl&gt; 11146, 13054, 15025, 45, 6321, 453, 82, 215, 12, 6786, 32, …
+$ NHAI       &lt;dbl&gt; 155, 116, 98, 1, 33, 5, 2, 5, 0, 106, 2, 32, 3, 4, 38, 8, 1…
+$ NHA        &lt;dbl&gt; 880, 731, 1446, 4, 560, 2, 1, 10, 0, 186, 3, 165, 5, 1, 402…
+$ NHNH       &lt;dbl&gt; 11, 15, 24, 0, 3, 0, 1, 0, 0, 4, 1, 2, 0, 0, 4, 1, 0, 3, 1,…
+$ NHO        &lt;dbl&gt; 48, 58, 65, 0, 6, 0, 0, 0, 0, 8, 0, 1, 0, 3, 5, 8, 0, 5, 10…
+$ NHT        &lt;dbl&gt; 849, 999, 1091, 0, 234, 9, 15, 33, 1, 321, 13, 213, 14, 4, …
+$ HISP       &lt;dbl&gt; 1282, 1516, 1593, 4, 480, 12, 10, 17, 3, 405, 2, 244, 9, 7,…
+$ PNHW       &lt;dbl&gt; 40.5, 33.9, 33.2, 87.5, 22.1, 47.7, 90.1, 74.0, 93.9, 34.1,…
+$ PNHB       &lt;dbl&gt; 46.1, 52.3, 51.9, 10.4, 64.5, 49.3, 7.3, 19.9, 4.6, 57.2, 7…
+$ PNHAI      &lt;dbl&gt; 0.6, 0.5, 0.3, 0.2, 0.3, 0.5, 0.2, 0.5, 0.0, 0.9, 0.5, 0.5,…
+$ PNHA       &lt;dbl&gt; 3.6, 2.9, 5.0, 0.9, 5.7, 0.2, 0.1, 0.9, 0.0, 1.6, 0.7, 2.8,…
+$ PNHNH      &lt;dbl&gt; 0.0, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.2, 0.0,…
+$ PNHO       &lt;dbl&gt; 0.2, 0.2, 0.2, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0,…
+$ PNHT       &lt;dbl&gt; 3.5, 4.0, 3.8, 0.0, 2.4, 1.0, 1.3, 3.1, 0.4, 2.7, 3.2, 3.6,…
+$ PHISP      &lt;dbl&gt; 5.3, 6.1, 5.5, 0.9, 4.9, 1.3, 0.9, 1.6, 1.1, 3.4, 0.5, 4.2,…
+$ POP65_     &lt;dbl&gt; 1922, 1964, 1400, 108, 847, 173, 271, 129, 54, 1372, 73, 55…
+$ PCTPOP65_  &lt;dbl&gt; 8.0, 7.9, 4.8, 25.1, 8.6, 18.8, 24.2, 12.0, 20.7, 11.6, 18.…
+$ MEDAGE     &lt;dbl&gt; 37.3, 32.6, 34.5, 49.1, 40.9, 46.6, 47.6, 44.3, 47.3, 40.8,…
+$ VACNS      &lt;dbl&gt; 376, 769, 531, 15, 172, 39, 32, 22, 14, 249, 18, 158, 8, 18…
+$ PVACNS     &lt;dbl&gt; 4.3, 7.9, 5.1, 6.5, 4.9, 9.2, 5.8, 5.3, 9.9, 5.6, 8.8, 7.2,…
+$ PHOWN      &lt;dbl&gt; 71.1, 59.7, 73.8, 49.7, 83.1, 60.4, 44.8, 63.8, 38.3, 73.9,…
+$ PWOMORT    &lt;dbl&gt; 11.2, 9.0, 4.7, 39.3, 10.3, 28.2, 38.7, 21.8, 43.9, 17.4, 2…
+$ PRENT      &lt;dbl&gt; 19.9, 34.4, 22.6, 18.1, 7.4, 15.9, 27.0, 18.3, 31.7, 10.5, …
+$ PLT18SP    &lt;dbl&gt; 30.4, 43.6, 29.9, 31.2, 22.1, 14.1, 28.9, 24.5, 43.9, 26.7,…
+$ REPORT_2_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/Census2010/PDF/00_SF1DP_2Pro…
+$ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9PROFI…</code></pre>
 </div>
 </div>
 <p>You can see that ZCTA5N, the column representing the Zip Code Tabulation Area, is a numeric column. But should it be? Do we ever want to know the average zip code in Maryland? Zip codes and ZCTAs look like numbers but really are character columns. In our contributions data, <code>contributor_zip</code> is a character column – it has to be, because zip codes in New England start with a zero, and a number would drop it. Let’s try joining Maryland contributions to the zip code data:</p>
@@ -896,8 +896,8 @@ $ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9P
 <pre><code>Error in `inner_join()`:
 ! Can't join `x$contributor_zip` with `y$ZCTA5N` due to incompatible
   types.
-i `x$contributor_zip` is a &lt;character&gt;.
-i `y$ZCTA5N` is a &lt;double&gt;.</code></pre>
+ℹ `x$contributor_zip` is a &lt;character&gt;.
+ℹ `y$ZCTA5N` is a &lt;double&gt;.</code></pre>
 </div>
 </div>
 <p>R refuses, and tells us why: one column is character and the other is numeric. (Notice the <code>join_by(contributor_zip == ZCTA5N)</code> syntax, which is how you join two columns with different names.) Let’s change ZCTA5N to character so that we can be sure to join them correctly. We’ll use <code>mutate</code>:</p>
@@ -907,46 +907,46 @@ i `y$ZCTA5N` is a &lt;double&gt;.</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 468
 Columns: 40
-$ OBJECTID_1 &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, ~
-$ ZCTA5CE10  &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206~
-$ FIRST_STAT &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
-$ FIRST_GEOI &lt;dbl&gt; 2420601, 2420602, 2420603, 2420606, 2420607, 2420608, 24206~
-$ FIRST_CLAS &lt;chr&gt; "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5",~
-$ FIRST_MTFC &lt;chr&gt; "G6350", "G6350", "G6350", "G6350", "G6350", "G6350", "G635~
-$ FIRST_FUNC &lt;chr&gt; "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S",~
-$ ZCTA5N     &lt;chr&gt; "20601", "20602", "20603", "20606", "20607", "20608", "2060~
-$ STATE      &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,~
-$ AREALAND   &lt;dbl&gt; 115635266, 35830723, 44239637, 7501011, 54357590, 45583064,~
-$ AREAWATR   &lt;dbl&gt; 387684, 352762, 219356, 1248760, 448221, 5330329, 6602735, ~
-$ POP100     &lt;dbl&gt; 24156, 24955, 28967, 431, 9802, 919, 1120, 1078, 261, 11860~
-$ HU100      &lt;dbl&gt; 8722, 9736, 10317, 230, 3504, 426, 554, 413, 142, 4424, 204~
-$ NHW        &lt;dbl&gt; 9785, 8466, 9625, 377, 2165, 438, 1009, 798, 245, 4044, 352~
-$ NHB        &lt;dbl&gt; 11146, 13054, 15025, 45, 6321, 453, 82, 215, 12, 6786, 32, ~
-$ NHAI       &lt;dbl&gt; 155, 116, 98, 1, 33, 5, 2, 5, 0, 106, 2, 32, 3, 4, 38, 8, 1~
-$ NHA        &lt;dbl&gt; 880, 731, 1446, 4, 560, 2, 1, 10, 0, 186, 3, 165, 5, 1, 402~
-$ NHNH       &lt;dbl&gt; 11, 15, 24, 0, 3, 0, 1, 0, 0, 4, 1, 2, 0, 0, 4, 1, 0, 3, 1,~
-$ NHO        &lt;dbl&gt; 48, 58, 65, 0, 6, 0, 0, 0, 0, 8, 0, 1, 0, 3, 5, 8, 0, 5, 10~
-$ NHT        &lt;dbl&gt; 849, 999, 1091, 0, 234, 9, 15, 33, 1, 321, 13, 213, 14, 4, ~
-$ HISP       &lt;dbl&gt; 1282, 1516, 1593, 4, 480, 12, 10, 17, 3, 405, 2, 244, 9, 7,~
-$ PNHW       &lt;dbl&gt; 40.5, 33.9, 33.2, 87.5, 22.1, 47.7, 90.1, 74.0, 93.9, 34.1,~
-$ PNHB       &lt;dbl&gt; 46.1, 52.3, 51.9, 10.4, 64.5, 49.3, 7.3, 19.9, 4.6, 57.2, 7~
-$ PNHAI      &lt;dbl&gt; 0.6, 0.5, 0.3, 0.2, 0.3, 0.5, 0.2, 0.5, 0.0, 0.9, 0.5, 0.5,~
-$ PNHA       &lt;dbl&gt; 3.6, 2.9, 5.0, 0.9, 5.7, 0.2, 0.1, 0.9, 0.0, 1.6, 0.7, 2.8,~
-$ PNHNH      &lt;dbl&gt; 0.0, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.2, 0.0,~
-$ PNHO       &lt;dbl&gt; 0.2, 0.2, 0.2, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0,~
-$ PNHT       &lt;dbl&gt; 3.5, 4.0, 3.8, 0.0, 2.4, 1.0, 1.3, 3.1, 0.4, 2.7, 3.2, 3.6,~
-$ PHISP      &lt;dbl&gt; 5.3, 6.1, 5.5, 0.9, 4.9, 1.3, 0.9, 1.6, 1.1, 3.4, 0.5, 4.2,~
-$ POP65_     &lt;dbl&gt; 1922, 1964, 1400, 108, 847, 173, 271, 129, 54, 1372, 73, 55~
-$ PCTPOP65_  &lt;dbl&gt; 8.0, 7.9, 4.8, 25.1, 8.6, 18.8, 24.2, 12.0, 20.7, 11.6, 18.~
-$ MEDAGE     &lt;dbl&gt; 37.3, 32.6, 34.5, 49.1, 40.9, 46.6, 47.6, 44.3, 47.3, 40.8,~
-$ VACNS      &lt;dbl&gt; 376, 769, 531, 15, 172, 39, 32, 22, 14, 249, 18, 158, 8, 18~
-$ PVACNS     &lt;dbl&gt; 4.3, 7.9, 5.1, 6.5, 4.9, 9.2, 5.8, 5.3, 9.9, 5.6, 8.8, 7.2,~
-$ PHOWN      &lt;dbl&gt; 71.1, 59.7, 73.8, 49.7, 83.1, 60.4, 44.8, 63.8, 38.3, 73.9,~
-$ PWOMORT    &lt;dbl&gt; 11.2, 9.0, 4.7, 39.3, 10.3, 28.2, 38.7, 21.8, 43.9, 17.4, 2~
-$ PRENT      &lt;dbl&gt; 19.9, 34.4, 22.6, 18.1, 7.4, 15.9, 27.0, 18.3, 31.7, 10.5, ~
-$ PLT18SP    &lt;dbl&gt; 30.4, 43.6, 29.9, 31.2, 22.1, 14.1, 28.9, 24.5, 43.9, 26.7,~
-$ REPORT_2_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/Census2010/PDF/00_SF1DP_2Pro~
-$ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9PROFI~</code></pre>
+$ OBJECTID_1 &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …
+$ ZCTA5CE10  &lt;dbl&gt; 20601, 20602, 20603, 20606, 20607, 20608, 20609, 20611, 206…
+$ FIRST_STAT &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,…
+$ FIRST_GEOI &lt;dbl&gt; 2420601, 2420602, 2420603, 2420606, 2420607, 2420608, 24206…
+$ FIRST_CLAS &lt;chr&gt; "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5", "B5",…
+$ FIRST_MTFC &lt;chr&gt; "G6350", "G6350", "G6350", "G6350", "G6350", "G6350", "G635…
+$ FIRST_FUNC &lt;chr&gt; "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S",…
+$ ZCTA5N     &lt;chr&gt; "20601", "20602", "20603", "20606", "20607", "20608", "2060…
+$ STATE      &lt;dbl&gt; 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,…
+$ AREALAND   &lt;dbl&gt; 115635266, 35830723, 44239637, 7501011, 54357590, 45583064,…
+$ AREAWATR   &lt;dbl&gt; 387684, 352762, 219356, 1248760, 448221, 5330329, 6602735, …
+$ POP100     &lt;dbl&gt; 24156, 24955, 28967, 431, 9802, 919, 1120, 1078, 261, 11860…
+$ HU100      &lt;dbl&gt; 8722, 9736, 10317, 230, 3504, 426, 554, 413, 142, 4424, 204…
+$ NHW        &lt;dbl&gt; 9785, 8466, 9625, 377, 2165, 438, 1009, 798, 245, 4044, 352…
+$ NHB        &lt;dbl&gt; 11146, 13054, 15025, 45, 6321, 453, 82, 215, 12, 6786, 32, …
+$ NHAI       &lt;dbl&gt; 155, 116, 98, 1, 33, 5, 2, 5, 0, 106, 2, 32, 3, 4, 38, 8, 1…
+$ NHA        &lt;dbl&gt; 880, 731, 1446, 4, 560, 2, 1, 10, 0, 186, 3, 165, 5, 1, 402…
+$ NHNH       &lt;dbl&gt; 11, 15, 24, 0, 3, 0, 1, 0, 0, 4, 1, 2, 0, 0, 4, 1, 0, 3, 1,…
+$ NHO        &lt;dbl&gt; 48, 58, 65, 0, 6, 0, 0, 0, 0, 8, 0, 1, 0, 3, 5, 8, 0, 5, 10…
+$ NHT        &lt;dbl&gt; 849, 999, 1091, 0, 234, 9, 15, 33, 1, 321, 13, 213, 14, 4, …
+$ HISP       &lt;dbl&gt; 1282, 1516, 1593, 4, 480, 12, 10, 17, 3, 405, 2, 244, 9, 7,…
+$ PNHW       &lt;dbl&gt; 40.5, 33.9, 33.2, 87.5, 22.1, 47.7, 90.1, 74.0, 93.9, 34.1,…
+$ PNHB       &lt;dbl&gt; 46.1, 52.3, 51.9, 10.4, 64.5, 49.3, 7.3, 19.9, 4.6, 57.2, 7…
+$ PNHAI      &lt;dbl&gt; 0.6, 0.5, 0.3, 0.2, 0.3, 0.5, 0.2, 0.5, 0.0, 0.9, 0.5, 0.5,…
+$ PNHA       &lt;dbl&gt; 3.6, 2.9, 5.0, 0.9, 5.7, 0.2, 0.1, 0.9, 0.0, 1.6, 0.7, 2.8,…
+$ PNHNH      &lt;dbl&gt; 0.0, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.2, 0.0,…
+$ PNHO       &lt;dbl&gt; 0.2, 0.2, 0.2, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0,…
+$ PNHT       &lt;dbl&gt; 3.5, 4.0, 3.8, 0.0, 2.4, 1.0, 1.3, 3.1, 0.4, 2.7, 3.2, 3.6,…
+$ PHISP      &lt;dbl&gt; 5.3, 6.1, 5.5, 0.9, 4.9, 1.3, 0.9, 1.6, 1.1, 3.4, 0.5, 4.2,…
+$ POP65_     &lt;dbl&gt; 1922, 1964, 1400, 108, 847, 173, 271, 129, 54, 1372, 73, 55…
+$ PCTPOP65_  &lt;dbl&gt; 8.0, 7.9, 4.8, 25.1, 8.6, 18.8, 24.2, 12.0, 20.7, 11.6, 18.…
+$ MEDAGE     &lt;dbl&gt; 37.3, 32.6, 34.5, 49.1, 40.9, 46.6, 47.6, 44.3, 47.3, 40.8,…
+$ VACNS      &lt;dbl&gt; 376, 769, 531, 15, 172, 39, 32, 22, 14, 249, 18, 158, 8, 18…
+$ PVACNS     &lt;dbl&gt; 4.3, 7.9, 5.1, 6.5, 4.9, 9.2, 5.8, 5.3, 9.9, 5.6, 8.8, 7.2,…
+$ PHOWN      &lt;dbl&gt; 71.1, 59.7, 73.8, 49.7, 83.1, 60.4, 44.8, 63.8, 38.3, 73.9,…
+$ PWOMORT    &lt;dbl&gt; 11.2, 9.0, 4.7, 39.3, 10.3, 28.2, 38.7, 21.8, 43.9, 17.4, 2…
+$ PRENT      &lt;dbl&gt; 19.9, 34.4, 22.6, 18.1, 7.4, 15.9, 27.0, 18.3, 31.7, 10.5, …
+$ PLT18SP    &lt;dbl&gt; 30.4, 43.6, 29.9, 31.2, 22.1, 14.1, 28.9, 24.5, 43.9, 26.7,…
+$ REPORT_2_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/Census2010/PDF/00_SF1DP_2Pro…
+$ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9PROFI…</code></pre>
 </div>
 </div>
 <p>What’s happening here is that we’re telling R to take all of the values in the ZCTA5N column and make them “as.character”. If we wanted to change a column to numeric, we’d do “as.numeric”. When you join two dataframes, the join columns <em>must</em> be the same datatype. Now the join works:</p>
@@ -958,7 +958,7 @@ $ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9P
 <span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">contributions =</span> <span class="fu">n</span>(), <span class="at">total =</span> <span class="fu">sum</span>(amount), <span class="at">population =</span> <span class="fu">first</span>(POP100)) <span class="sc">|&gt;</span></span>
 <span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 40 x 4
+<pre><code># A tibble: 40 × 4
    contributor_zip contributions  total population
    &lt;chr&gt;                   &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;
  1 20854                       9 120500      49611
@@ -971,7 +971,7 @@ $ REPORT_9_P &lt;chr&gt; "http://mdpgis.mdp.state.md.us/census2010/PDF/00_SF1_9P
  8 21230                      63  20511      33568
  9 20815                      17  17100      29082
 10 20852                       7  10287      40365
-# i 30 more rows</code></pre>
+# ℹ 30 more rows</code></pre>
 </div>
 </div>
 

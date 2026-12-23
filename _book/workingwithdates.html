@@ -353,27 +353,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sports_expenses <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_sports_expenditures.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 306 Columns: 14
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (12): expenditure_date, payee_name, address, payee_type, committee_name,...
 dbl  (1): amount
 lgl  (1): expense_toward
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sports_expenses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 14
+<pre><code># A tibble: 6 × 14
   expenditure_date payee_name           address payee_type amount committee_name
   &lt;chr&gt;            &lt;chr&gt;                &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;         
-1 3/9/2022         Time Out For Sports  9716 B~ Business/~   963. Geelhaar  Gle~
-2 8/27/2021        St Michaels High Sc~ Seymou~ Business/~   500  Mautz  (John)~
-3 9/14/2021        Delaware North Spor~ 555 Ru~ Business/~   501. Olszewski  Jo~
-4 11/12/2021       Oak Creek Country C~ 600 Bo~ Business/~  1830  Amin  Mahasin~
-5 7/1/2021         CHESAPEAKE HILLS GO~ 11325 ~ Business/~  5740. McDowell  (Pa~
-6 8/26/2021        Yorktown Sports      201 Ga~ Business/~  1796. Beulah  Curti~
-# i 8 more variables: expense_category &lt;chr&gt;, expense_purpose &lt;chr&gt;,
+1 3/9/2022         Time Out For Sports  9716 B… Business/…   963. Geelhaar  Gle…
+2 8/27/2021        St Michaels High Sc… Seymou… Business/…   500  Mautz  (John)…
+3 9/14/2021        Delaware North Spor… 555 Ru… Business/…   501. Olszewski  Jo…
+4 11/12/2021       Oak Creek Country C… 600 Bo… Business/…  1830  Amin  Mahasin…
+5 7/1/2021         CHESAPEAKE HILLS GO… 11325 … Business/…  5740. McDowell  (Pa…
+6 8/26/2021        Yorktown Sports      201 Ga… Business/…  1796. Beulah  Curti…
+# ℹ 8 more variables: expense_category &lt;chr&gt;, expense_purpose &lt;chr&gt;,
 #   expense_toward &lt;lgl&gt;, expense_method &lt;chr&gt;, vendor &lt;chr&gt;, fundtype &lt;chr&gt;,
 #   comments &lt;chr&gt;, x14 &lt;chr&gt;</code></pre>
 </div>
@@ -384,16 +384,16 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sports_expenses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 x 14
+<pre><code># A tibble: 6 × 14
   expenditure_date payee_name           address payee_type amount committee_name
   &lt;date&gt;           &lt;chr&gt;                &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;         
-1 2022-03-09       Time Out For Sports  9716 B~ Business/~   963. Geelhaar  Gle~
-2 2021-08-27       St Michaels High Sc~ Seymou~ Business/~   500  Mautz  (John)~
-3 2021-09-14       Delaware North Spor~ 555 Ru~ Business/~   501. Olszewski  Jo~
-4 2021-11-12       Oak Creek Country C~ 600 Bo~ Business/~  1830  Amin  Mahasin~
-5 2021-07-01       CHESAPEAKE HILLS GO~ 11325 ~ Business/~  5740. McDowell  (Pa~
-6 2021-08-26       Yorktown Sports      201 Ga~ Business/~  1796. Beulah  Curti~
-# i 8 more variables: expense_category &lt;chr&gt;, expense_purpose &lt;chr&gt;,
+1 2022-03-09       Time Out For Sports  9716 B… Business/…   963. Geelhaar  Gle…
+2 2021-08-27       St Michaels High Sc… Seymou… Business/…   500  Mautz  (John)…
+3 2021-09-14       Delaware North Spor… 555 Ru… Business/…   501. Olszewski  Jo…
+4 2021-11-12       Oak Creek Country C… 600 Bo… Business/…  1830  Amin  Mahasin…
+5 2021-07-01       CHESAPEAKE HILLS GO… 11325 … Business/…  5740. McDowell  (Pa…
+6 2021-08-26       Yorktown Sports      201 Ga… Business/…  1796. Beulah  Curti…
+# ℹ 8 more variables: expense_category &lt;chr&gt;, expense_purpose &lt;chr&gt;,
 #   expense_toward &lt;lgl&gt;, expense_method &lt;chr&gt;, vendor &lt;chr&gt;, fundtype &lt;chr&gt;,
 #   comments &lt;chr&gt;, x14 &lt;chr&gt;</code></pre>
 </div>
@@ -408,31 +408,31 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>wbb_logs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/wbblogs25.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 11467 Columns: 60
--- Column specification --------------------------------------------------------
+── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (10): Season, GameType, TeamFullName, Opponent, HomeAway, W_L, OT, URL,...
 dbl  (49): Game, TeamScore, OpponentScore, TeamFG, TeamFGA, TeamFGPCT, Team3...
 date  (1): Date
 
-i Use `spec()` to retrieve the full column specification for this data.
-i Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>wbb_logs <span class="sc">|&gt;</span> <span class="fu">select</span>(Date, Team, Opponent, TeamScore, OpponentScore)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 11,467 x 5
-   Date       Team              Opponent                 TeamScore OpponentScore
-   &lt;date&gt;     &lt;chr&gt;             &lt;chr&gt;                        &lt;dbl&gt;         &lt;dbl&gt;
- 1 2024-11-04 Abilene Christian  &lt;NA&gt;                           95            38
- 2 2024-11-08 Abilene Christian "Florida International"         76            73
- 3 2024-11-12 Abilene Christian "Stephen F. Austin"             65            68
- 4 2024-11-16 Abilene Christian "North Texas"                   60            71
- 5 2024-11-19 Abilene Christian "Texas Tech"                    40            66
- 6 2024-11-21 Abilene Christian "Western Kentucky"              64            68
- 7 2024-11-24 Abilene Christian "Incarnate Word"                61            53
- 8 2024-11-29 Abilene Christian "Sacramento State"              75            53
- 9 2024-12-01 Abilene Christian "Florida International"         87            67
-10 2024-12-04 Abilene Christian "Texas\u2013Rio Grande ~        59            45
-# i 11,457 more rows</code></pre>
+<pre><code># A tibble: 11,467 × 5
+   Date       Team              Opponent                TeamScore OpponentScore
+   &lt;date&gt;     &lt;chr&gt;             &lt;chr&gt;                       &lt;dbl&gt;         &lt;dbl&gt;
+ 1 2024-11-04 Abilene Christian &lt;NA&gt;                           95            38
+ 2 2024-11-08 Abilene Christian Florida International          76            73
+ 3 2024-11-12 Abilene Christian Stephen F. Austin              65            68
+ 4 2024-11-16 Abilene Christian North Texas                    60            71
+ 5 2024-11-19 Abilene Christian Texas Tech                     40            66
+ 6 2024-11-21 Abilene Christian Western Kentucky               64            68
+ 7 2024-11-24 Abilene Christian Incarnate Word                 61            53
+ 8 2024-11-29 Abilene Christian Sacramento State               75            53
+ 9 2024-12-01 Abilene Christian Florida International          87            67
+10 2024-12-04 Abilene Christian Texas–Rio Grande Valley        59            45
+# ℹ 11,457 more rows</code></pre>
 </div>
 </div>
 <p>See the <code>&lt;date&gt;</code> under the Date column? We didn’t have to do anything; <code>read_csv</code> recognized the format and made it a date for us.</p>
@@ -445,7 +445,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">games =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(games))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 7 x 2
+<pre><code># A tibble: 7 × 2
   day   games
   &lt;ord&gt; &lt;int&gt;
 1 Sat    3352
@@ -468,7 +468,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_amount =</span> <span class="fu">sum</span>(amount)) <span class="sc">|&gt;</span></span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total_amount))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 23 x 2
+<pre><code># A tibble: 23 × 2
    month      total_amount
    &lt;date&gt;            &lt;dbl&gt;
  1 2022-10-01       45492.
@@ -481,7 +481,7 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
  8 2021-05-01       22662.
  9 2022-07-01       18417.
 10 2021-10-01       18398.
-# i 13 more rows</code></pre>
+# ℹ 13 more rows</code></pre>
 </div>
 </div>
 <p>So the month of October 2022 – just before that year’s general election – had the most sports-related spending in this data. But before writing that down, it’s worth looking at what’s behind that total:</p>
@@ -491,27 +491,27 @@ i Specify the column types or set `show_col_types = FALSE` to quiet this message
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(amount)) <span class="sc">|&gt;</span></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(expenditure_date, payee_name, committee_name, amount)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 18 x 4
+<pre><code># A tibble: 18 × 4
    expenditure_date payee_name                          committee_name    amount
    &lt;date&gt;           &lt;chr&gt;                               &lt;chr&gt;              &lt;dbl&gt;
- 1 2022-10-21       DNC Sportsservice Corporation       Moore  Wes For M~ 2.84e4
- 2 2022-10-28       Hayfields Country Club              Mangione  (Anton~ 5.85e3
- 3 2022-10-28       Rocky Gap Golf Resort               McKay  Mike Citi~ 2.30e3
- 4 2022-10-11       DNC Sportsservice Corporation       Moore  Wes For M~ 2   e3
- 5 2022-10-03       Maryland Jockey Club                Rogers  Mike Cam~ 1.03e3
- 6 2022-10-12       Blue Mash Golf Course               Gugulis  Kathy f~ 8.72e2
- 7 2022-10-14       Chesapeake Hills Golf Course        Roberts  Darrell~ 7.68e2
- 8 2022-10-26       Cecil County Sports Blog  LLC       Kilby  Phyllis W~ 7   e2
- 9 2022-10-23       Cecil County Sports Blog  LLC       Kilby  Phyllis W~ 7   e2
-10 2022-10-21       Perry Hall Recreation Council       Marks  David Fri~ 6   e2
-11 2022-10-04       Edgemere Sparrows Point Rec Council Crandell  Todd F~ 6   e2
-12 2022-10-28       Country Club at Woodmore            Harrison  Ingrid~ 5.50e2
-13 2022-10-03       Yorktowne Sports                    Boniface  Billy ~ 4.74e2
-14 2022-10-12       Winters Run Golf Club               Boyle-Tsottles  ~ 3   e2
-15 2022-10-22       Maryland Jockey Club                Rogers  Mike Cam~ 2.5 e2
-16 2022-10-31       Sports and Learning Center Caffe    Jackson  Branndo~ 5.82e1
-17 2022-10-31       Sports and Learning Center Caffe    Jackson  Branndo~ 2.7 e1
-18 2022-10-28       El Golfo Restaurant                 Moore  Wes For M~ 8.3 e0</code></pre>
+ 1 2022-10-21       DNC Sportsservice Corporation       Moore  Wes For M… 2.84e4
+ 2 2022-10-28       Hayfields Country Club              Mangione  (Anton… 5.85e3
+ 3 2022-10-28       Rocky Gap Golf Resort               McKay  Mike Citi… 2.30e3
+ 4 2022-10-11       DNC Sportsservice Corporation       Moore  Wes For M… 2   e3
+ 5 2022-10-03       Maryland Jockey Club                Rogers  Mike Cam… 1.03e3
+ 6 2022-10-12       Blue Mash Golf Course               Gugulis  Kathy f… 8.72e2
+ 7 2022-10-14       Chesapeake Hills Golf Course        Roberts  Darrell… 7.68e2
+ 8 2022-10-26       Cecil County Sports Blog  LLC       Kilby  Phyllis W… 7   e2
+ 9 2022-10-23       Cecil County Sports Blog  LLC       Kilby  Phyllis W… 7   e2
+10 2022-10-21       Perry Hall Recreation Council       Marks  David Fri… 6   e2
+11 2022-10-04       Edgemere Sparrows Point Rec Council Crandell  Todd F… 6   e2
+12 2022-10-28       Country Club at Woodmore            Harrison  Ingrid… 5.50e2
+13 2022-10-03       Yorktowne Sports                    Boniface  Billy … 4.74e2
+14 2022-10-12       Winters Run Golf Club               Boyle-Tsottles  … 3   e2
+15 2022-10-22       Maryland Jockey Club                Rogers  Mike Cam… 2.5 e2
+16 2022-10-31       Sports and Learning Center Caffe    Jackson  Branndo… 5.82e1
+17 2022-10-31       Sports and Learning Center Caffe    Jackson  Branndo… 2.7 e1
+18 2022-10-28       El Golfo Restaurant                 Moore  Wes For M… 8.3 e0</code></pre>
 </div>
 </div>
 <p>A single payment of more than $28,000 from Wes Moore’s campaign for governor accounts for most of that month’s total. And notice the payee: “DNC Sportsservice Corporation.” That’s not the Democratic National Committee. Look elsewhere in the data and you’ll find another campaign paying “Delaware North Sportservice” – DNC here stands for Delaware North Companies, which runs concessions and hospitality at stadiums and arenas. Finding out what the Moore campaign bought would take some reporting. Totals by date can be driven by one big transaction, and abbreviations can fool you. Both are reasons to look at the individual records before you write about a pattern.</p>

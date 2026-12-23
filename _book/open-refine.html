@@ -375,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(high_school, <span class="st">'^w|^W'</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(high_school)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 618 x 2
+<pre><code># A tibble: 618 × 2
    high_school           count
    &lt;chr&gt;                 &lt;int&gt;
  1 W.F. West HS              2
@@ -388,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Wachee HS                 1
  9 Wachusett Regional        4
 10 Waco                      1
-# i 608 more rows</code></pre>
+# ℹ 608 more rows</code></pre>
 </div>
 </div>
 <p>There are several problems in this data that will prevent proper grouping and summarizing - you can see three versions of “Winston-Salem Christian”, for example, and “Whitestation HS” alongside “White Station HS”. We’ve learned several functions to fix this manually, but with nearly 9,000 different high school names, that could take awhile.</p>
@@ -403,21 +403,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>cleaned_rosters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 16
+<pre><code># A tibble: 15,876 × 16
    high_school   high_school_clean team  ncaa_id season number name  pos   ht   
    &lt;chr&gt;         &lt;chr&gt;             &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;
- 1 Summerville ~ Summerville HS    Abil~       2 2025-~ 0      Moll~ G     "5'1~
- 2 Summerville ~ Summerville HS    Abil~       2 2025-~ 1      Emma~ F     "6'1~
- 3 Peaster HS    Peaster HS        Abil~       2 2025-~ 10     Payt~ G     "5'1~
- 4 Grand Oaks HS Grand Oaks HS     Abil~       2 2025-~ 11     Bree~ G     "5'5~
- 5 Bixby HS      Bixby HS          Abil~       2 2025-~ 14     Mere~ C     "6'3~
- 6 Annie Wright~ Annie Wright Upp~ Abil~       2 2025-~ 15     Jazm~ G     "5'6~
- 7 Volcano Vist~ Volcano Vista HS  Abil~       2 2025-~ 2      Nata~ G     "5'1~
- 8 Jim Ned HS    Jim Ned HS        Abil~       2 2025-~ 21     Rile~ G     "5'1~
- 9 Zionsville C~ Zionsville Commu~ Abil~       2 2025-~ 23     Jord~ C     "6'2~
-10 Bushland HS   Bushland HS       Abil~       2 2025-~ 24     Emma~ F     "6'0~
-# i 15,866 more rows
-# i 7 more variables: yr &lt;chr&gt;, hometown &lt;chr&gt;, home_state &lt;chr&gt;,
+ 1 Summerville … Summerville HS    Abil…       2 2025-… 0      Moll… G     "5'1…
+ 2 Summerville … Summerville HS    Abil…       2 2025-… 1      Emma… F     "6'1…
+ 3 Peaster HS    Peaster HS        Abil…       2 2025-… 10     Payt… G     "5'1…
+ 4 Grand Oaks HS Grand Oaks HS     Abil…       2 2025-… 11     Bree… G     "5'5…
+ 5 Bixby HS      Bixby HS          Abil…       2 2025-… 14     Mere… C     "6'3…
+ 6 Annie Wright… Annie Wright Upp… Abil…       2 2025-… 15     Jazm… G     "5'6…
+ 7 Volcano Vist… Volcano Vista HS  Abil…       2 2025-… 2      Nata… G     "5'1…
+ 8 Jim Ned HS    Jim Ned HS        Abil…       2 2025-… 21     Rile… G     "5'1…
+ 9 Zionsville C… Zionsville Commu… Abil…       2 2025-… 23     Jord… C     "6'2…
+10 Bushland HS   Bushland HS       Abil…       2 2025-… 24     Emma… F     "6'0…
+# ℹ 15,866 more rows
+# ℹ 7 more variables: yr &lt;chr&gt;, hometown &lt;chr&gt;, home_state &lt;chr&gt;,
 #   previous_school &lt;chr&gt;, url &lt;chr&gt;, conference &lt;chr&gt;, division &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -432,14 +432,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(high_school)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
-i Summaries were computed grouped by high_school and high_school_clean.
-i Output is grouped by high_school.
-i Use `summarise(.groups = "drop_last")` to silence this message.
-i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
+ℹ Summaries were computed grouped by high_school and high_school_clean.
+ℹ Output is grouped by high_school.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
   grouping (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 618 x 3
+<pre><code># A tibble: 618 × 3
 # Groups:   high_school [618]
    high_school           high_school_clean     count
    &lt;chr&gt;                 &lt;chr&gt;                 &lt;int&gt;
@@ -453,7 +453,7 @@ i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
  8 Wachee HS             Wachee HS                 1
  9 Wachusett Regional    Wachusett Regional        4
 10 Waco                  Waco                      1
-# i 608 more rows</code></pre>
+# ℹ 608 more rows</code></pre>
 </div>
 </div>
 <p>You can see several changes, including that refinr consolidated the Winston-Salem Christian entries into a single one in <code>high_school_clean</code>, and turned “Wilbraham &amp; Monson Academy” into “Wilbraham and Monson Academy”, which is pretty smart. Other potential changes, grouping together “Whitestation HS” and “White Station HS”, didn’t happen: those two have different words in them once you split on spaces, so their keys don’t collide.</p>
@@ -470,20 +470,20 @@ i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(spellings <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(players))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 110 x 4
+<pre><code># A tibble: 110 × 4
    high_school_clean              spellings players originals                   
    &lt;chr&gt;                              &lt;int&gt;   &lt;int&gt; &lt;chr&gt;                       
- 1 St. Mary's                             2      16 "St. Mary's | St. Marys"    
- 2 Winston-Salem Christian                3      13 "Winston-Salem Christian | ~
- 3 Central Catholic                       2      12 "Central Catholic | Catholi~
- 4 King's Christian Collegiate            3      11 "Kings Christian Collegiate~
- 5 Caravel Academy                        2       7 "Caravel Academy | Caravel,~
- 6 Hof Hasharon                           2       6 "Hof HaSharon | Hof Hasharo~
- 7 IMG Academy (Fla.)                     2       6 "IMG Academy (Fla.) | IMG A~
- 8 Noble and Greenough School             2       6 "Noble &amp; Greenough School |~
- 9 Winston Salem Christian School         2       6 "Winston Salem Christian Sc~
-10 Bishop O'Connell                       2       5 "Bishop O'Connell | Bishop ~
-# i 100 more rows</code></pre>
+ 1 St. Mary's                             2      16 St. Mary's | St. Marys      
+ 2 Winston-Salem Christian                3      13 Winston-Salem Christian | W…
+ 3 Central Catholic                       2      12 Central Catholic | Catholic…
+ 4 King's Christian Collegiate            3      11 Kings Christian Collegiate …
+ 5 Caravel Academy                        2       7 Caravel Academy | Caravel, …
+ 6 Hof Hasharon                           2       6 Hof HaSharon | Hof Hasharon 
+ 7 IMG Academy (Fla.)                     2       6 IMG Academy (Fla.) | IMG Ac…
+ 8 Noble and Greenough School             2       6 Noble &amp; Greenough School | …
+ 9 Winston Salem Christian School         2       6 Winston Salem Christian Sch…
+10 Bishop O'Connell                       2       5 Bishop O'Connell | Bishop O…
+# ℹ 100 more rows</code></pre>
 </div>
 </div>
 <p>Look closely at that list, because this is where you earn your paycheck. Some of these are clearly right: “Noble &amp; Greenough School” and “Noble and Greenough School” are the same place. But key collision also merged “Central Catholic” with “Catholic Central” – same words, different order, and <em>different schools</em>. Search the list for “Forest” and you’ll find that “Lake Forest HS” (Illinois) got turned into “Forest Lake HS” (Minnesota). And “St.&nbsp;Mary’s” is one cluster, even though there are St.&nbsp;Mary’s high schools all over the country. Sorting the words alphabetically is exactly what made those mistakes possible.</p>
@@ -496,21 +496,21 @@ i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>cleaned_rosters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 15,876 x 16
+<pre><code># A tibble: 15,876 × 16
    high_school   high_school_clean team  ncaa_id season number name  pos   ht   
    &lt;chr&gt;         &lt;chr&gt;             &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;
- 1 Summerville ~ Summerville HS    Abil~       2 2025-~ 0      Moll~ G     "5'1~
- 2 Summerville ~ Summerville HS    Abil~       2 2025-~ 1      Emma~ F     "6'1~
- 3 Peaster HS    Peaster HS        Abil~       2 2025-~ 10     Payt~ G     "5'1~
- 4 Grand Oaks HS Grand Oaks HS     Abil~       2 2025-~ 11     Bree~ G     "5'5~
- 5 Bixby HS      Bixby HS          Abil~       2 2025-~ 14     Mere~ C     "6'3~
- 6 Annie Wright~ Annie Wright Upp~ Abil~       2 2025-~ 15     Jazm~ G     "5'6~
- 7 Volcano Vist~ Volcano Vista HS  Abil~       2 2025-~ 2      Nata~ G     "5'1~
- 8 Jim Ned HS    Jim Ned HS        Abil~       2 2025-~ 21     Rile~ G     "5'1~
- 9 Zionsville C~ Zionsville Commu~ Abil~       2 2025-~ 23     Jord~ C     "6'2~
-10 Bushland HS   Bushland HS       Abil~       2 2025-~ 24     Emma~ F     "6'0~
-# i 15,866 more rows
-# i 7 more variables: yr &lt;chr&gt;, hometown &lt;chr&gt;, home_state &lt;chr&gt;,
+ 1 Summerville … Summerville HS    Abil…       2 2025-… 0      Moll… G     "5'1…
+ 2 Summerville … Summerville HS    Abil…       2 2025-… 1      Emma… F     "6'1…
+ 3 Peaster HS    Peaster HS        Abil…       2 2025-… 10     Payt… G     "5'1…
+ 4 Grand Oaks HS Grand Oaks HS     Abil…       2 2025-… 11     Bree… G     "5'5…
+ 5 Bixby HS      Bixby HS          Abil…       2 2025-… 14     Mere… C     "6'3…
+ 6 Annie Wright… Annie Wright Upp… Abil…       2 2025-… 15     Jazm… G     "5'6…
+ 7 Volcano Vist… Volcano Vista HS  Abil…       2 2025-… 2      Nata… G     "5'1…
+ 8 Jim Ned HS    Jim Ned HS        Abil…       2 2025-… 21     Rile… G     "5'1…
+ 9 Zionsville C… Zionsville Commu… Abil…       2 2025-… 23     Jord… C     "6'2…
+10 Bushland HS   Bushland HS       Abil…       2 2025-… 24     Emma… F     "6'0…
+# ℹ 15,866 more rows
+# ℹ 7 more variables: yr &lt;chr&gt;, hometown &lt;chr&gt;, home_state &lt;chr&gt;,
 #   previous_school &lt;chr&gt;, url &lt;chr&gt;, conference &lt;chr&gt;, division &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -525,14 +525,14 @@ i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(high_school)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
-i Summaries were computed grouped by high_school and high_school_clean.
-i Output is grouped by high_school.
-i Use `summarise(.groups = "drop_last")` to silence this message.
-i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
+ℹ Summaries were computed grouped by high_school and high_school_clean.
+ℹ Output is grouped by high_school.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
   grouping (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 618 x 3
+<pre><code># A tibble: 618 × 3
 # Groups:   high_school [618]
    high_school           high_school_clean     count
    &lt;chr&gt;                 &lt;chr&gt;                 &lt;int&gt;
@@ -546,7 +546,7 @@ i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
  8 Wachee HS             Wachee HS                 1
  9 Wachusett Regional    Wachusett Regional        4
 10 Waco                  Waco                      1
-# i 608 more rows</code></pre>
+# ℹ 608 more rows</code></pre>
 </div>
 </div>
 <p>This method caught some things the first one missed: “Whitestation HS” became “White Station HS” and “Washington H.S.” became “Washington HS”. But it also turned “Whitehaven” – a high school in Memphis – into “White Haven”, which is a town in Pennsylvania. And merging every “Washington HS” together assumes they’re all the same Washington High School, which they are not.</p>
@@ -568,13 +568,13 @@ i Use `summarise(.by = c(high_school, high_school_clean))` for per-operation
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(hs_mapping <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="at">high_school_clean =</span> high_school_original, <span class="at">standard_clean =</span> high_school_standardized), <span class="at">by =</span> <span class="st">"high_school_clean"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(standard_original <span class="sc">!=</span> standard_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 x 4
-  high_school                 high_school_clean standard_original standard_clean
-  &lt;chr&gt;                       &lt;chr&gt;             &lt;chr&gt;             &lt;chr&gt;         
-1 "Lake Forest HS"            Forest Lake HS    "Lake Forest"     Forest Lake   
-2 "Benilde-St. Margaret's"    Benilde St. Marg~ "Benilde-St. Mar~ Benilde St. M~
-3 "Benilde-St. Margaret's HS" Benilde St. Marg~ "Benilde-St. Mar~ Benilde St. M~
-4 "Saint Mary\u2019s"         Saint Mary's      "St. Mary\u2019s~ St. Mary's HS </code></pre>
+<pre><code># A tibble: 4 × 4
+  high_school               high_school_clean   standard_original standard_clean
+  &lt;chr&gt;                     &lt;chr&gt;               &lt;chr&gt;             &lt;chr&gt;         
+1 Lake Forest HS            Forest Lake HS      Lake Forest       Forest Lake   
+2 Benilde-St. Margaret's    Benilde St. Margar… Benilde-St. Marg… Benilde St. M…
+3 Benilde-St. Margaret's HS Benilde St. Margar… Benilde-St. Marg… Benilde St. M…
+4 Saint Mary’s              Saint Mary's        St. Mary’s HS     St. Mary's HS </code></pre>
 </div>
 </div>
 <p>Don’t worry about the <code>left_join()</code> code yet – we’ll learn about joins in a few chapters. The result is a short list of disagreements, including our Lake Forest and Forest Lake problem. Some of the others are just two spellings that the people who made the lookup table didn’t merge, either. Even the “answer key” is a set of human decisions.</p>
