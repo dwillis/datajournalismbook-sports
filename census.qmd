@@ -8,7 +8,7 @@ Let's demonstrate.
 
 We're going to use a library called `tidycensus` which makes calls to the Census API in a very tidy way, and gives you back tidy data. That means we don't have to go through the process of importing the data from a file. I can't tell you how amazing this is, speaking from experience. The documentation for this library is [here](https://walker-data.com/tidycensus/). Another R library for working with Census APIs (there is more than one) is [this one](https://github.com/hrecht/censusapi) from Hannah Recht, a journalist with Kaiser Health News.
 
-First we need to install `tidycensus` using the console: `install.packages("tidycensus", dependencies = TRUE)`. You also should install the `sf` and `rgdal` packages.
+First we need to install `tidycensus` using the console: `install.packages("tidycensus", dependencies = TRUE)`. You also should install the `sf` package.
 
 ```{r}
 #| output: false
