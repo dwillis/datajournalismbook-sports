@@ -21,6 +21,7 @@ library(readr)
 To load them both, you need to do this:
 
 ```{r}
+#| output: false
 library(readr)
 library(dplyr)
 ```

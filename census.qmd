@@ -120,7 +120,7 @@ Howard, Calvert, Montgomery, Anne Arundel, Charles. What do they all have in com
 md |>
   mutate(NAME = gsub(" County, Maryland", "", NAME)) |>
   ggplot(aes(x = estimate, y = reorder(NAME, estimate))) +
-  geom_errorbarh(aes(xmin = estimate - moe, xmax = estimate + moe)) +
+  geom_errorbar(aes(xmin = estimate - moe, xmax = estimate + moe)) +
   geom_point(color = "red") +
   labs(title = "Household income by county in Maryland",
        subtitle = "2020-2024 American Community Survey",
