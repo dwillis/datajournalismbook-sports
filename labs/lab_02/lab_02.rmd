@@ -50,7 +50,9 @@ Let's keep working with the 2025-26 women's college basketball rosters data and 
 
 ```
 
-**Q5.** Using the `wbb_rosters` data, create a column using `mutate()` and `case_when()` that tries to classify each player's high school by type, using words in the `high_school` column -- similar to what we did with sports expenditures in the pre_lab. For example, you might create categories like "Academy", "Prep school", "Catholic", "Other religious" and "High school", and use "Other" for those you're not able to classify. Remember that capitalization varies, so consider making an uppercase version of the column first. After creating your new column, write code that shows the top five types by number of players. You won't get all of them, but try to get as many as you can. Look at the schools that ended up in "Other": why is it so hard to classify them? What would you need to know to tell whether a high school is public or private, and where could you find that information?
+**Q5.** Use `mutate()` and `case_when()` on `wbb_rosters` to group players by words in `high_school`. Choose **three or four** categories, such as Academy, Prep, Catholic or High School. Account for capitalization. Use Other for names that don't match and keep missing names separate. Count players in each group.
+
+Stop there, even if Other is large. Give one example that shows why the rules can miss or misclassify a school. What source would you use to check whether a school is public or private?
 
 **A5**
 

@@ -11,6 +11,24 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # An intro to text analysis
 
+## What to complete
+
+- Work through Tasks 1–9 in order.
+- Choose **one** of Tasks 10–12 and **one** of Tasks 13–16. Each choice builds directly on Tasks 1–9.
+- Everyone completes Task 17 on ambiguous words and Task 21 on story ideas.
+- Tasks 18–20 are optional and ungraded.
+
+Run only the chunks for your choices in RStudio. Set the two task numbers below to match your choices so the same sections run if you knit. You can leave all skipped answers blank.
+
+```{r choices}
+team_task <- 10     # choose 10, 11 or 12
+money_task <- 13    # choose 13, 14, 15 or 16
+```
+
+**Before Lab 11**, open its notebook and complete setup Tasks 1–3. Allow time to download the transcription model. Use the backup instructions there if you get stuck.
+
+## What can we learn from a press conference?
+
 Throughout this course, we've been focused on finding information in structured data. We've learned a lot of techniques to do that, and we've learned how the creative mixing and matching of those skills can find new insights.
 
 What happens when the insights are in unstructured data? Like a block of text?
@@ -158,11 +176,15 @@ unique_words |>
   ungroup()
 ```
 
+## Choose one of Tasks 10–12
+
+Use the teams and single-word counts from Task 9. Choose distinctive words, two-word phrases or a comparison of coaches.
+
 ### Task 10: TF-IDF across teams
 
-**Task** Run the following code. TF-IDF scores a word high if it's frequent in one team's press conferences but rare in the others. What kind of words dominate the results, and why does that make sense? For each team, pick one distinctive word that *isn't* a name and write a one-sentence guess about the context you'd find it in. (You'll have a chance to check one of those guesses in Task 11.) **Answer**
+**Task** Run the following code. TF-IDF scores a word high if it's frequent in one team's press conferences but rare in the others. What kind of words dominate the results, and why does that make sense? Pick one team and a distinctive word that isn't a name. In one sentence, predict the context in which it appears. **Answer**
 
-```{r}
+```{r, eval=team_task == 10}
 team_tfidf <- unique_words |>
   filter(team %in% big_programs) |>
   anti_join(stop_words) |>
@@ -176,7 +198,7 @@ team_tfidf |>
   ungroup()
 ```
 
-## Going beyond a single word
+### Task 11: Top bigrams per team
 
 An `ngram` is any combination of words that you specify. Two-word ngrams are called bigrams. The code below:
 
@@ -186,13 +208,12 @@ An `ngram` is any combination of words that you specify. Two-word ngrams are cal
 4.  Pastes the bigram back together so we can group and count it.
 5.  Groups by team, counts, and takes the top 10 per team.
 
-### Task 11: Top bigrams per team
+**Task** Run the following code and describe the results. Compare a team's bigrams with its single words from Task 9. What does a phrase reveal that a word alone might miss? **Answer**
 
-**Task** Run the following code and describe the results. Compare the bigrams to the single-word TF-IDF results in Task 10 -- which is more revealing? **Answer**
-
-```{r}
+```{r, eval=team_task == 11}
 pressers |>
   filter(team %in% big_programs) |>
+  select(team, text) |>
   unnest_tokens(bigram, text, token = "ngrams", n = 2) |>
   separate(bigram, c("word1", "word2"), sep = " ") |>
   filter(!word1 %in% stop_words$word) |>
@@ -205,15 +226,13 @@ pressers |>
   ungroup()
 ```
 
-## Comparing two coaches
+### Task 12: Compare two coaches
 
 Dawn Staley of South Carolina and Geno Auriemma of UConn are two of the most successful coaches in the sport, and between them they gave more than 1,500 answers in this data.
 
-### Task 12: Compare two coaches
-
 **Task** Run the following code and describe any differences you see. Pick one word from each coach's list and use `filter()` and `str_detect()` on `pressers` to read a few of the answers where they used it. If you were a reporter covering one of these programs, what would you follow up on? **Answer**
 
-```{r}
+```{r, eval=team_task == 12}
 two_coaches <- unique_words |>
   filter(speaker %in% c("Dawn Staley", "Geno Auriemma")) |>
   anti_join(stop_words) |>
@@ -227,15 +246,11 @@ two_coaches |>
   ungroup()
 ```
 
-## NIL, the portal and the money
+## Choose one of Tasks 13–16 on NIL and the transfer portal
 
 In July 2021 the NCAA began allowing athletes to earn money from their name, image and likeness (NIL). The transfer portal opened more widely around the same time, and in 2025 the House v. NCAA settlement let schools share revenue directly with athletes. We'll define a vocabulary of money and movement and look at it from several angles.
 
-### Task 13: Which teams talk about money the most?
-
-A raw count is misleading -- South Carolina has far more total words than most teams, because it keeps winning and keeps coming back to the podium. We want a *rate*: mentions per 10,000 words, limited to teams with at least 20,000 words.
-
-**Task** Run the following code. Which teams use this vocabulary most heavily? Do the teams at the top surprise you given what you know (or can quickly find out) about their rosters? **Answer**
+Run the word list below for whichever task you choose. Everyone will use it in Task 17. Some options use a shorter list to focus on particular terms.
 
 ```{r}
 money_words <- c(
@@ -244,7 +259,15 @@ money_words <- c(
   "money", "paid", "pay", "paying", "salary",
   "contract", "contracts", "agent", "agents", "house"
 )
+```
 
+### Task 13: Which teams talk about money the most?
+
+A raw count is misleading -- South Carolina has far more total words than most teams, because it keeps winning and keeps coming back to the podium. We want a *rate*: mentions per 10,000 words, limited to teams with at least 20,000 words.
+
+**Task** Run the following code. Which teams use this vocabulary most heavily? Do the teams at the top surprise you given what you know (or can quickly find out) about their rosters? **Answer**
+
+```{r, eval=money_task == 13}
 team_totals <- unique_words |>
   count(team, name = "total_words")
 
@@ -263,7 +286,7 @@ NIL didn't exist as a term in college sports before the summer of 2021, which ma
 
 **Task** Run the following code. Three things to describe: (1) which words rise and when, (2) what's happening with "nil" before and after 2021-22, and (3) why a chart of raw counts might overstate the rise, given what you learned in Task 2. **Answer**
 
-```{r}
+```{r, eval=money_task == 14}
 money_track <- c("nil", "portal", "transfer", "revenue", "collective")
 
 unique_words |>
@@ -281,7 +304,7 @@ unique_words |>
 
 **Task** Run the following code, which calculates a rate for each role and season. How do coaches and players differ? Give two possible explanations for the difference, and say how you could check one of them using this data. (Hint: we dropped the reporters' questions, but you could find them at ASAP Sports.) **Answer**
 
-```{r}
+```{r, eval=money_task == 15}
 role_totals <- unique_words |>
   count(season, role, name = "total_words")
 
@@ -296,14 +319,17 @@ unique_words |>
 
 ### Task 16: Money bigrams by role
 
-Single-word counts show frequency but not framing. Bigrams give us framing.
+A bigram is a pair of consecutive words. Which phrases do coaches and players use when they discuss money or transfers?
 
 **Task** Run the following code. For coaches and for players, pick the two or three bigrams you find most journalistically interesting and explain what they suggest. **Answer**
 
-```{r}
+```{r, eval=money_task == 16}
 money_stems <- c("nil", "portal", "transfer", "transfers", "revenue", "collective", "collectives")
 
+# Only build phrases for answers that could contain one of these terms.
 pressers |>
+  select(role, text) |>
+  filter(str_detect(text, regex(str_c(money_stems, collapse = "|"), ignore_case = TRUE))) |>
   unnest_tokens(bigram, text, token = "ngrams", n = 2) |>
   separate(bigram, c("word1", "word2"), sep = " ") |>
   filter(!is.na(word1), !is.na(word2)) |>
@@ -316,16 +342,20 @@ pressers |>
   ungroup()
 ```
 
-## Words that mean two things
+## Required for everyone
+
+A bigram is a pair of consecutive words from the same answer. Here we keep common words like “a” and “to” because they help us interpret the pair.
 
 ### Task 17: A word-sense trap
 
 "Pay" might mean paying players -- or "pay attention." "House" might mean the House settlement -- or "a packed house." "Collective" might mean an NIL collective -- or "a collective effort."
 
-**Task** Run the code below. Which of the three words is most misleading in the Task 13 rankings, and how do the bigrams show it? How would you change `money_words` to fix the problem? **Answer**
+**Task** Run the code below. Which of the three words could most distort a count of money-related mentions? Cite one bigram that shows why. How would you change `money_words` to fix the problem? **Answer**
 
 ```{r}
 pressers |>
+  select(text) |>
+  filter(str_detect(text, regex("pay|house|collective", ignore_case = TRUE))) |>
   unnest_tokens(bigram, text, token = "ngrams", n = 2) |>
   separate(bigram, c("word1", "word2"), sep = " ") |>
   filter(word1 %in% c("pay", "house", "collective") | word2 %in% c("pay", "house", "collective")) |>
@@ -335,13 +365,17 @@ pressers |>
   top_n(25, n)
 ```
 
+## Optional practice (ungraded)
+
+Skip to Task 21 to finish the pre-lab. Run these chunks individually only if you want extra practice.
+
 ### Task 18: Iowa in the spotlight
 
 Caitlin Clark's four seasons at Iowa, 2020-21 through 2023-24, brought sellout crowds and record TV audiences to women's basketball.
 
 **Task** Run the following code. Describe what happens to the rate of spotlight words during and after Clark's time at Iowa. Then look at the `total_words` for each season: which points on the chart would you trust least, and why? **Answer**
 
-```{r}
+```{r, eval=FALSE}
 spotlight <- c("crowd", "crowds", "fans", "fan", "attention", "viewers", "ratings",
                "sellout", "tickets", "viewership", "audience", "sold", "media")
 
@@ -363,7 +397,7 @@ unique_words |>
        x = "Season", y = "Mentions per 10,000 words")
 ```
 
-## Sentiment Analysis
+### Sentiment analysis
 
 Another popular use of text analysis is to measure the sentiment of a word -- whether it expresses a positive or negative idea. We bring in a dataframe of words (called a lexicon) along with their sentiments using `get_sentiments`. The most common lexicon is called "bing," which has nothing to do with the Microsoft search engine.
 
@@ -371,7 +405,7 @@ Another popular use of text analysis is to measure the sentiment of a word -- wh
 
 **Task** Run the following code. Look carefully at the top negative words. Do any of them seem wrong for this context? Basketball language uses words like "hard," "aggressive," "defensive" and "offensive" in ways that a generic lexicon can't distinguish from, say, a news article. List three words where you think bing gets the sentiment wrong in a press conference, and explain why. **Answer**
 
-```{r}
+```{r, eval=FALSE}
 bing <- get_sentiments("bing")
 
 presser_sentiment <- unique_words |>
@@ -398,7 +432,7 @@ Our data has something most text doesn't: an outcome. We know whether the team w
 
 **Task** Run the following code. The NRC lexicon categorizes words into eight emotions (anger, anticipation, disgust, fear, joy, sadness, surprise, trust) rather than just positive/negative. Which emotions are more common after wins, and which after losses? Are the differences as big as you'd expect? What does that suggest about what press conferences are for? **Answer**
 
-```{r}
+```{r, eval=FALSE}
 # you may need to accept a license prompt the first time: install.packages("textdata")
 nrc <- get_sentiments("nrc")
 
@@ -418,7 +452,7 @@ unique_words |>
 
 Gauging the sentiment of a word is heavily dependent on context, and as with other types of text analysis, sometimes larger patterns are more meaningful than individual results. But the potential with text analysis is vast: knowing what words and phrases public figures employ -- coaches, athletic directors, politicians, CEOs -- is a way to evaluate their actions and priorities. Those words and phrases are data.
 
-## Reflection
+## Required reflection for everyone
 
 ### Task 21: Story ideas
 

@@ -30,7 +30,6 @@ You MUST do the following things when answering this question:
 
 * Load the `wbb_team_comparison_2025_26.csv` file from the data folder. It has one row for each Division I team, with season statistics from Sports Reference and roster information from the Sports Roster Data project.
 * Filter it to the Big Ten's 18 teams
-* Add a column converting `three_point_pct` from a string (like `"32.3%"`) to a numeric value
 * Export that filtered dataframe to a CSV file using `write_csv`
 * Using that exported CSV, make a chart in Datawrapper that shows points scored per game and points allowed per game. What kind of chart is up to you, so experiment with a few kinds of charts to see what answers the question above in the clearest way. Your chart MUST:
   * Have a title, description and source that tells readers about the data. The title and description should highlight the most newsworthy or important aspect.

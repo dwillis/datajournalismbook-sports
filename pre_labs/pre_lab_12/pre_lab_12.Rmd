@@ -9,7 +9,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-# Scraping data with Rvest
+# Standalone workshop on web scraping with rvest
 
 This notebook accompanies Chapter 23 on scraping. Lab 12 uses a separate school directory and builds on the maps in Pre-lab 10 and Chapter 22. You won't need to bring your scraped data into that lab.
 

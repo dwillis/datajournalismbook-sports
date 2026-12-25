@@ -10,7 +10,7 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 
 ## Introduction
 
-This lab builds on Pre-lab 10 and Chapter 22, Geographic data basics. Pre-lab 12 covers scraping separately. The school data you need here is in this lab's data folder.
+This lab builds on Pre-lab 10 and Chapter 22, Geographic data basics. Pre-lab 12 is a separate web scraping workshop. You can do this lab without the scraped file. The school data you need here is in this lab's data folder.
 
 In this notebook we'll take a CSV of every public and private school in Prince George's County, Maryland, use free geocoding services to convert their street addresses into latitude/longitude coordinates, and then plot them on a map with `ggplot2`. Along the way we'll answer a sports question: where are the county schools we could match to players on 2025–26 women's college basketball rosters?
 
@@ -18,14 +18,13 @@ We'll use **`tidygeocoder`**, which can talk to many geocoding services with the
 
 ## Load libraries
 
-If you haven't installed these packages, uncomment the install lines and run them once.
+If you haven't installed these packages, uncomment the install lines and run them once. You only need `tidygeocoder` for live requests.
 
 ```{r}
 # install.packages(c("tidyverse", "tidygeocoder", "sf", "ggrepel"))
 # remotes::install_github("NewsAppsUMD/mdmaps")
 
 library(tidyverse)
-library(tidygeocoder)   # free geocoding via the Census Bureau and Nominatim/OSM
 library(sf)             # simple features for the basemap
 library(mdmaps)         # Maryland county boundaries and other geographies
 library(ggrepel)        # non-overlapping labels
@@ -71,20 +70,23 @@ schools_clean |>
 
 `tidygeocoder::geocode()` takes a data frame, a column with addresses, and a `method`. We'll start with `"census"`. The Census geocoder takes the whole batch at once, so 257 addresses should take less than a minute.
 
-Because geocoding depends on a remote service, we cache the result to a local CSV. On subsequent runs the chunk just reads the cache.
+We save live results in the lab folder so you can rerun the notebook without sending the same requests again. The `data/` folder contains a separate pair of saved results from the same school list.
 
-```{r geocode, cache=TRUE}
+**If either service is unavailable**, set `use_saved` to `TRUE` below and rerun from this chunk through the maps. This uses the saved Census and OpenStreetMap results together. Leave those two files in `data/` unchanged. Mention which results you used in your answers.
+
+```{r geocode}
+use_saved <- FALSE
 cache_file <- "pg_schools_geocoded.csv"
 
-if (file.exists(cache_file)) {
+if (use_saved) {
+  schools_geo <- read_csv("data/pg_schools_geocoded.csv")
+} else if (file.exists(cache_file)) {
   schools_geo <- read_csv(cache_file)
 } else {
   schools_geo <- schools_clean |>
-    geocode(
-      address = address,
-      method  = "census",
-      lat     = "latitude",
-      long    = "longitude"
+    tidygeocoder::geocode(
+      address = address, method = "census",
+      lat = "latitude", long = "longitude"
     )
   write_csv(schools_geo, cache_file)
 }
@@ -110,25 +112,31 @@ schools_geo |>
   select(school, address, wbb_players)
 ```
 
-Look at the failures: at least two of them are high schools that matter to our story. A different geocoder may know about addresses the Census Bureau doesn't. Let's send just the failures to OpenStreetMap's Nominatim service, which takes one address per second, and then put the two sets of results back together:
+Check whether the misses include schools with matched players. OpenStreetMap's Nominatim service may find addresses that Census missed. Retry just those schools and combine the results with the first set of successful matches.
 
-```{r osm_retry, cache=TRUE}
+```{r osm_retry}
 retry_file <- "pg_schools_geocoded_osm.csv"
+misses <- schools_geo |> filter(is.na(latitude))
 
-if (file.exists(retry_file)) {
+if (use_saved) {
+  retried <- read_csv("data/pg_schools_geocoded_osm.csv")
+} else if (nrow(misses) == 0) {
+  retried <- misses
+} else if (file.exists(retry_file)) {
   retried <- read_csv(retry_file)
 } else {
-  retried <- schools_geo |>
-    filter(is.na(latitude)) |>
+  retried <- misses |>
     select(-latitude, -longitude) |>
-    geocode(
-      address = address,
-      method  = "osm",
-      lat     = "latitude",
-      long    = "longitude"
+    tidygeocoder::geocode(
+      address = address, method = "osm",
+      lat = "latitude", long = "longitude"
     )
   write_csv(retried, retry_file)
 }
+
+# Check that the retry file covers exactly the schools missed in the first pass.
+stopifnot(nrow(retried) == nrow(misses),
+          nrow(anti_join(misses, retried, join_by(school, address))) == 0)
 
 schools_geo <- schools_geo |>
   filter(!is.na(latitude)) |>
@@ -260,16 +268,20 @@ ggplot() +
   theme(panel.grid = element_blank(), axis.text = element_blank())
 ```
 
-## Wrap-up: questions to take to reporting
+## Wrap-up
 
-A few things worth following up on once the data is mapped:
+**1. Check the addresses.** Which addresses failed on the first pass? Did OpenStreetMap find them all? Look up one address that still failed and suggest why. If all succeeded, check one recovered address instead.
 
-- Which addresses failed to geocode with the Census geocoder, and why? Did OpenStreetMap fix them all? Look up one that still failed: is the address wrong, or is something else going on (a suite number, a military base)?
-- Using `schools` so geocoding failures don't affect your totals, how many players matched private schools and how many matched public schools? What might explain the difference?
-- Do the schools with player matches cluster in one part of the county? How does that pattern compare to where the county's schools cluster overall?
-- Remember that this data only counts players whose high school we could match to an NCES school. What kinds of players or schools might be missing, and how would you find them?
+**2. Compare public and private schools.** Write your own R code below. Start with the original `schools` table so failed geocodes cannot change the totals. Group by `sector` and sum `wbb_players`. How many matched players attended each sector? Give one possible explanation for the difference and a way to check it.
 
-ANSWER HERE
+```{r}
+```
+
+**3. Compare the maps.** Do schools with matched players cluster in one part of the county? Compare that pattern with the distribution of all schools.
+
+**4. Consider missing players.** Which players or schools might the roster matching process miss? How would you find them?
+
+**Answers**
 
 ## A note on the geocoders
 

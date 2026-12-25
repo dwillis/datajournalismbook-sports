@@ -65,7 +65,7 @@ A4:
 
 ```
 
-Q5: Using the Maryland grants and loan data, write code to find all of the grants to YMCA organizations and produce a list of grantees along with the total amount they received. You'll see that some YMCAs appear under more than one name. Use `mutate()` and `case_when()` to create a new column with a single standardized name for each YMCA, then calculate the total for each standardized name. Which YMCA received the most state grant money? How different is that answer from what you got before you standardized the names?
+Q5: Using the Maryland grants and loan data, write code to find all of the grants to YMCA organizations and produce a list of grantees along with the total amount they received. Try searching for both the abbreviation and words from the full name, allowing for spelling and punctuation differences. You'll see that some YMCAs appear under more than one name. Use `mutate()` and `case_when()` to create a new column with a single standardized name for each YMCA, then calculate the total for each standardized name. Which YMCA received the most state grant money? How different is that answer from what you got before you standardized the names?
 
 A5:
 

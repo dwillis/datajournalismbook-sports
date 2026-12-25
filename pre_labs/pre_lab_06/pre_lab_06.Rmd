@@ -216,10 +216,19 @@ teams_without_donors |>
 
 ### Task 14: Analyzing giving by league and party
 
-**Task** Compare dollars and distinct donor name/state pairs by league for Democratic and Republican committees. Which party received more money in each league? How do the women's leagues compare? A committee's party describes the recipient. Many committees have no party listed, and name/state pairs are only an estimate of the number of people. **Answer**
+**Task** Run this summary of contributions to Democratic and Republican committees. Compare dollars with distinct contributor name/state pairs. Find a league where the two measures point in different directions. What would you check before describing donors' preferences? Remember that the party code belongs to the recipient, some committees have no party listed and a name/state pair only approximates a person. **Answer**
 
 ```{r}
-
+contribs_full |>
+  filter(cmte_party %in% c("DEM", "REP")) |>
+  group_by(league, cmte_party) |>
+  summarize(
+    dollars = sum(amount),
+    donor_pairs = n_distinct(contributor_name, contributor_state),
+    .groups = "drop"
+  ) |>
+  arrange(league, desc(dollars)) |>
+  print(n = Inf)
 ```
 
 ### Task 15: Combining what we've learned

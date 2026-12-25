@@ -8,6 +8,20 @@ date: "`r Sys.Date()`"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+## Before class and backup plan
+
+**Before class**, complete Tasks 1–3 for your operating system. Install Stacher7 and your Whisper app, download the model (about 1.5 GB) and check that both apps open. If your computer blocks an installation, stop and use the backup.
+
+**Spend at most 15 minutes troubleshooting in total.** If setup, downloading or transcription is still blocked, use the two files in this lab's `data` folder. Either path earns full credit. Use the same recording for all five answers.
+
+- `data/umd_postgame.m4a` is the audio from *Maryland Men's Basketball Press Conference | Head Coach Buzz Williams | South Carolina*.
+- `data/umd_postgame.txt` is the unedited Whisper transcript. Reporters are quieter than the coach, so listen for changes of speaker and words the transcript may have missed.
+
+**The backup is a men's game.** If you choose your own recording, follow the women's basketball instructions in Task 4.
+
+- With the backup, skip the remaining setup, download and transcription steps. Answer the backup versions of Q1 and Q2, then go straight to Q3.
+- Everyone verifies a passage against the recording, summarizes the press conference and analyzes the transcript in R. Keep the original machine transcript unchanged so you can document corrections separately.
+
 ## Introduction
 
 So far in this course, we've worked almost exclusively with structured data - CSVs, dataframes, columns and rows. But a lot of sports happens in words: press conferences, media days, radio shows, interviews. In the pre-lab you analyzed tournament press conferences that a professional stenographer had already transcribed. Most press conferences never get that treatment -- but many of them are posted to YouTube by athletic departments, conferences and TV networks, which means there is a vast, largely unexamined archive of what coaches and players say after every game.
@@ -45,9 +59,9 @@ Stacher7 is a graphical front-end for `yt-dlp`, a command-line tool that can dow
     - **Windows:** Choose the Windows installer (`.exe`).
 3. Install the app.
     - **Mac:** Open the downloaded `.dmg` and drag **Stacher7** into your **Applications** folder.
-    - **Windows:** Run the downloaded `.exe` and follow the installer prompts. If Windows shows a "Windows protected your PC" SmartScreen warning, click **More info** → **Run anyway**.
+    - **Windows:** Run the downloaded installer. If Windows blocks it, use the backup.
 4. Launch Stacher7.
-    - **Mac:** Open **Applications** and double-click **Stacher7**. macOS may warn you that the app was downloaded from the internet - click **Open** to confirm.
+    - **Mac:** Open **Applications** and double-click **Stacher7**.
     - **Windows:** Open Stacher7 from the Start menu.
 5. The first time Stacher7 launches, it will offer to download `yt-dlp` and `ffmpeg` for you. Let it do that. `yt-dlp` is the actual downloader; `ffmpeg` is what processes audio and video. You need both.
 6. When Stacher7 finishes setup, you should see a main window with a URL bar at the top.
@@ -65,7 +79,7 @@ MacWhisper wraps OpenAI's Whisper transcription model in a simple Mac app. It's 
 1. Go to <https://goodsnooze.gumroad.com/l/macwhisper>.
 2. Set the price to **$0** (or pay if you want to support the developer) and click **I want this!**
 3. Download the app, open the `.dmg`, and drag **MacWhisper** into your **Applications** folder.
-4. Open MacWhisper from **Applications**. Approve the security prompt if macOS asks.
+4. Open MacWhisper from **Applications**.
 5. MacWhisper will open to a screen that asks you to pick a file or drop one in. Don't transcribe anything yet - first we need to download a model.
 
 ### Windows: Install Whisper Desktop
@@ -73,7 +87,7 @@ MacWhisper wraps OpenAI's Whisper transcription model in a simple Mac app. It's 
 1. Go to the Whisper Desktop releases page on GitHub: <https://github.com/Const-me/Whisper/releases>.
 2. Under the latest release, download `WhisperDesktop.zip`.
 3. Right-click the downloaded `.zip` and choose **Extract All...**. Pick a permanent location for the extracted folder - your Documents folder is fine. Do **not** run it directly from inside the zip.
-4. Open the extracted folder and double-click **WhisperDesktop.exe**. If Windows shows a SmartScreen warning, click **More info** → **Run anyway**. (This happens because the app isn't signed with a paid certificate, not because it's unsafe.)
+4. Open the extracted folder and double-click **WhisperDesktop.exe**. If Windows blocks it, use the backup.
 5. The app will open to a "Load Whisper Model" screen asking you to choose a model file. Don't transcribe anything yet - first we need to download a model. We'll do that in Task 3.
 
 ---
@@ -114,9 +128,11 @@ We're going to find a postgame press conference from a Division I women's basket
 3. Pick a team whose press conferences look complete and reasonably clear -- one microphone, not a phone recording from the back of the room.
 4. Open the team's YouTube channel or page in your browser.
 
-**Q1.** Which team did you pick? Paste the team name, its conference, and the YouTube URL (channel or page) below. Describe what kind of content the channel posts - full press conferences? short clips? highlights? practice footage? How often do they upload, and do they post a press conference after every game?
+**Q1.** For the backup, identify the team, opponent, game date and recording title. Use [Maryland's official box score](https://umterps.com/sports/mens-basketball/stats/2026-27/south-carolina/boxscore/22408) to check one detail you hear. What connects this recording to the game?
 
-**A1.** 
+**Your own recording.** Which team did you pick? Paste the team name, its conference, and the YouTube URL (channel or page) below. Describe what kind of content the channel posts - full press conferences? short clips? highlights? practice footage? How often do they upload, and do they post a press conference after every game?
+
+**A1.**
 
 ---
 
@@ -135,7 +151,9 @@ Now you'll use Stacher7 to download one press conference from the team you picke
 7. Set the download location to somewhere you'll remember - your Downloads folder is fine, or make a folder for this lab.
 8. Click **Download**. The progress bar will show you how it's going.
 
-**Q2.** What video did you download? Paste the video title, the URL, and the approximate length of the video. How large was the downloaded audio file?
+**Q2.** For the backup, record the file name or link, approximate duration and final score. Note which step led you to use the backup.
+
+**Your own recording.** What video did you download? Paste the video title, the URL, and the approximate length of the video. How large was the downloaded audio file?
 
 **A2.**
 
@@ -164,11 +182,13 @@ Now, your Whisper app will turn the audio file into a text transcript.
 5. Click **Transcribe**. A progress bar will show how it's going. Plan for transcription to take somewhere between 10% and 50% of the audio length depending on your hardware - a 20-minute press conference on a mid-range Windows laptop typically finishes in 5-10 minutes, faster if your machine has a recent NVIDIA GPU.
 6. When it finishes, open the saved `.txt` file in Notepad or your editor of choice to confirm it worked.
 
-**Q3.** Open the `.txt` file and skim the first few minutes of the transcript. How accurate does it look? Note one or two things Whisper got clearly right and anything it seems to have struggled with (player names, especially unusual ones; basketball jargon; reporters' questions that are hard to hear; people talking over each other, etc.). How does it compare to the professionally transcribed ASAP Sports text you used in the pre-lab?.
+### Everyone resumes here
+
+**Q3.** Listen to a 20–30 second passage while reading the same part of the machine transcript. Give the timestamp and speaker. Quote a short phrase as transcribed and write what you actually hear. Record any errors or omissions and explain whether they change the meaning. If the words match, say so and identify one detail you checked carefully. How does this compare with the ASAP Sports transcripts in the pre-lab?
 
 **A3.**
 
-**Q4.** Read through more of the transcript. In 2-3 sentences, what did the coach and players talk about? Did the team win or lose, and can you tell from the language? Is there anything in it - an injury, a lineup change, a comment about NIL or the transfer portal, a remark about the crowd or the officials - that caught your attention?
+**Q4.** Read through more of the transcript. In 2-3 sentences, what did the coach and any other speakers talk about? Did the team win or lose, and can you tell from the language? Is there anything in it - an injury, a lineup change, a comment about NIL or the transfer portal, a remark about the crowd or the officials - that caught your attention?
 
 **A4.**
 
@@ -191,16 +211,21 @@ If you haven't used tidytext before, install it. You only need to do this once o
 library(tidytext)
 ```
 
-### Step 1: Move your transcript into your project folder
+### Step 1: Choose your transcript
 
-Copy the `.txt` transcript you exported in Task 6 into the same folder as this `.Rmd` file (or your project's `data/` folder, if you have one). This makes it easy to reference by filename.
+**Your own recording.** Save a plain-text copy of your transcript as `postgame.txt` next to this notebook. Leave `use_backup` set to `FALSE`.
+
+**UMD backup.** Leave the files in `data/` and set `use_backup` to `TRUE` below.
 
 ### Step 2: Read the transcript into R
 
-Change `"your_transcript.txt"` in the code below to the actual filename of your transcript.
+Check the printed file name and first few lines against the recording you used for Q3.
 
 ```{r}
-transcript <- read_lines("your_transcript.txt")
+use_backup <- FALSE
+transcript_file <- if (use_backup) "data/umd_postgame.txt" else "postgame.txt"
+transcript_file
+transcript <- read_lines(transcript_file)
 
 # Peek at what we've got
 length(transcript)  # how many lines?
@@ -229,7 +254,7 @@ Two things just happened:
 
 ```{r}
 tidy_transcript <- tidy_transcript |>
-  anti_join(stop_words, join_by(word))
+  anti_join(tidytext::stop_words, join_by(word))
 
 head(tidy_transcript, 20)
 ```
@@ -248,7 +273,7 @@ tidy_transcript |>
 
 ### Step 6: Search for a specific word or phrase
 
-If something in Q5 caught your eye, you can go back to the original line-level transcript and find where it appeared. This is how you'd turn a word count into an actual quote for a story.
+If something in Q5 caught your eye, you can go back to the original line-level transcript and find where it appeared. Check the speaker and wording against the recording before using a quote in a story.
 
 ```{r}
 # Replace "defense" with a word you care about

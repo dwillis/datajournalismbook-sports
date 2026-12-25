@@ -43,17 +43,17 @@ You'll need to load one data set, a CSV file of Maryland state payments related 
 
 **Q1.** You've been assigned to investigate state payments for sports. There's a vendor_name column in the data, but it has variations in how many of the vendors are listed: "M & T BANK" and "M&T BANK", for example. You'll need to complete the following steps:
 
-1. Write code to see the leading recipients by total amount to get a sense of which vendors you'll want to focus your cleaning efforts on. Keep that handy.
-2. Using OpenRefine, create a project using the original CSV file, create a copy of the `Vendor Name` column called `vendor_clean` and then standardize it, focusing on the vendors that receive the most money. Pay particular attention to variations of the top recipients (banks, the Maryland Jockey Club, Aramark, the Ravens and Orioles), but also clean up other common vendors you notice. Be careful: not every vendor with "RAVENS" in its name is the football team, and Aramark's sports concessions and its uniform service may or may not belong together. Decide, and be ready to explain your choice.
-3. When you are done standardizing `vendor_clean`, export it as a new CSV file to your data folder, *giving it a different name* and read it back into RStudio as a new dataframe.
-4. Using that `vendor_clean` column in your new dataframe, calculate the total amount of payments to the leading recipients. Compare it to the totals you generated in step 1 and describe the differences.
+1. Rank vendors by total dollars paid. Save the original top 10 for comparison.
+2. In OpenRefine, open the original CSV and copy `Vendor Name` to `vendor_clean`. Investigate **five vendor groups**. You might look at variants of M&T Bank, Whiting-Turner, the Maryland Jockey Club, Aramark and the Ravens. Standardize only the names you can reasonably link. Stop after five groups, even if you notice other variations.
+3. List the five groups. Explain one pair of names you merged and one pair you kept separate. What evidence informed each decision?
+4. Export the full dataset with both name columns under a new filename in `data/`. Read it back into R, rank the top 10 using `vendor_clean` and describe how the totals or rankings changed.
 
 **A1.**
 
 ```{r}
 ```
 
-**Q2.** Let's examine the top recipients of state sports payments. Using your cleaned dataframe from Q1, for the top 10 vendors, look up what each one does. Are they teams? Construction companies? Banks or bond trustees? Utilities? Write some sentences describing what you found about the top recipients, and what that tells you about what it costs the state to own stadiums.
+**Q2.** Choose **three** recipients from your cleaned top 10, including one whose role is unclear from its name. Look up what each does. What do those roles suggest about the costs of owning stadiums? Explain what you would still need to verify about the payments.
 
 **A2.**
 
@@ -66,7 +66,7 @@ You'll need to load one data set, a CSV file of Maryland state payments related 
 ```{r}
 ```
 
-**Q4.** Let's look at the data over time. Using your cleaned dataframe, calculate the total amount paid by fiscal year. Which years saw the highest total payments? Create a sentence or two describing the trend you observe, and be careful about the most recent year: is it complete? Then, pick one of the top vendors from Q2 and calculate its yearly payments. How does this vendor's pattern compare to the overall trend?
+**Q4.** Let's look at the data over time. Using your cleaned dataframe, calculate the total amount paid by fiscal year. Which years saw the highest total payments? Create a sentence or two describing the trend you observe, and be careful about the most recent year: is it complete? Then, pick one of the three vendors you researched in Q2 and calculate its yearly payments. How does this vendor's pattern compare to the overall trend?
 
 **A4.**
 

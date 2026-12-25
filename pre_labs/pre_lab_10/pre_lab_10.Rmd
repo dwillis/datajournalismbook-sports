@@ -11,6 +11,8 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Chapter 22 — Geographic data basics
 
+Run the examples in order. Write a short response only at the **eight numbered checkpoints**, after running the code that follows each one.
+
 Up to now, we've been looking at patterns in data for what is more than this, or what's the middle look like. We've calculated metrics like per capita rates, or looked at how data changes over time.
 
 Another way we can look at the data is geographically. Is there a spatial pattern to our data? Can we learn anything by using distance as a metric? What if we merge non-geographic data into geographic data?
@@ -34,9 +36,7 @@ knitr::include_graphics("images/geolayers.jpg")
 
 Let's start with the absolute basics of geographic data: loading and viewing. Load libraries as usual.
 
-### Task 1: Load packages
-
-**Task** Run the following code to load packages.
+### Load packages
 
 ```{r}
 library(tidyverse)
@@ -54,9 +54,9 @@ The data we're going to be working with is a Shapefile of Maryland zip codes fro
 
 Similar to `readr`, the `sf` library has functions to read geographic data. In this case, we're going to use `st_read` to read in our zip code data. And then glimpse it to look at the columns.
 
-### Task: Load data
+**Checkpoint 1.** What does one row of `md_zips` represent? How does the geometry column differ from a ZIP code identifier?
 
-**Task** Run the following code to load data. Describe what you see in the answer space below. What columns exist in this data? **Answer**
+**Answer**
 
 ```{r}
 md_zips <- st_read("data/md_zips/BNDY_ZIPCodes11Digit_MDP.shp")
@@ -68,19 +68,15 @@ The geometry column stores the shapes of the ZIP code areas. Each multipolygon c
 
 Let's look at the ZIP code areas in this file.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below: what kind of information does it contain? **Answer**
+### Inspect the ZIP attributes
 
 ```{r}
-View(md_zips)
+if (interactive()) View(md_zips)
 ```
 
 Where are these areas in Maryland? Let's draw them with `geom_sf()`.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Draw ZIP boundaries
 
 ```{r}
 md_zips |>
@@ -101,9 +97,7 @@ In the console, install tigris with `install.packages('tigris')`
 
 Then load it:
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Load tigris
 
 ```{r}
 # install.packages('tigris')
@@ -112,9 +106,7 @@ library(tigris)
 
 Now, let's use the counties() function from tigris to pull down a shapefile of all U.S. counties.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Retrieve county boundaries
 
 ```{r}
 
@@ -127,9 +119,7 @@ This looks pretty similar to our places shapefile, in that it looked mostly like
 
 The file includes counties and county equivalents, including Baltimore City. Maryland's state FIPS code is "24", so we'll filter on `STATEFP`.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Select Maryland counties
 
 ```{r}
 md_counties <- counties |>
@@ -139,9 +129,7 @@ md_counties <- counties |>
 
 To see what this looks like, let's plot it out with ggplot. We can pretty clearly see the shapes of Maryland counties.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Map the counties
 
 ```{r}
 md_counties |>
@@ -156,9 +144,7 @@ Something to note: The layers are rendered in the order they appear. So the firs
 
 We're also going to change things up a bit to put the datasets we want to display INSIDE of the geom_sf() function, instead of starting with a dataframe. We have two to plot now, so it's easier this way.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Overlay the two layers
 
 ```{r}
 ggplot() +
@@ -177,8 +163,6 @@ This is where the power of geographic data comes in. We already have a zip code 
 
 ### Task: Load the Maryland schools data
 
-**Task** Run the following code. Describe the output in the space below. **Answer**
-
 ```{r}
 md_schools <- read_csv("data/md_hs_players.csv")
 
@@ -191,7 +175,9 @@ The 115 schools in the file have 249 matched players. The `zip` column gives us 
 
 First, we need to filter our county data down to just Prince George's County. Then we'll use `st_join()` to find which zip codes from our shapefile intersect with the county boundary. We need to make sure both layers use the same coordinate reference system (CRS), so we'll transform the county data to match the zip code data's CRS.
 
-**Task** Run the following code. Describe the output in the space below. **Answer**
+**Checkpoint 2.** Why do we transform the county boundary to the ZIP layer's coordinate reference system before joining?
+
+**Answer**
 
 ```{r}
 pg_county <- md_counties |>
@@ -206,11 +192,13 @@ pg_zips
 
 The `st_join()` function checks which zip code polygons intersect (overlap with) the Prince George's County polygon. Zip codes that fall outside PG County will have NA values for the county columns, so we filter those out. The result is a set of zip codes that are in -- or at least touch -- Prince George's County.
 
-### Task: Filter schools to Prince George's County
+### Find candidate schools by ZIP code
 
 Now we can use those PG County zip codes to filter our schools data. We'll match the `zip` column in the schools data to the `ZIPCODE1` column in our spatial join results. The zip code was read in as a number, so we'll turn it into text to match.
 
-**Task** Run the following code. Describe the output in the space below. How many schools did we find, and how many players came from them? **Answer**
+**Checkpoint 3.** What does `st_intersects` tell us about a ZIP area? How many candidate schools and players does that give us?
+
+**Answer**
 
 ```{r}
 pg_schools <- md_schools |>
@@ -225,7 +213,9 @@ sum(pg_schools$players)
 
 Now we can check our work, using the county column we pretended we didn't have.
 
-**Task** Run the following code. Are all of these schools in Prince George's County? Why not? **Answer**
+**Checkpoint 4.** How many candidate schools fall outside Prince George's County? Why can a ZIP cross the county line?
+
+**Answer**
 
 ```{r}
 pg_schools |>
@@ -239,7 +229,9 @@ The ZIP search also found schools in neighboring counties. A polygon that merely
 
 We'll keep only schools in Prince George's County and count their players by ZIP. We also need to check the map itself. Maryland's file splits a ZIP that crosses counties into pieces. Joining the count to every piece would repeat it. In this file, characters 2–6 of `ZIPCODE2` give the county FIPS code. We'll keep the piece whose code matches the county's `GEOID` and check that the player total agrees with our school count.
 
-**Task** Run the following code. Describe the output in the space below. **Answer**
+**Checkpoint 5.** How does the `county` filter check school locations? What would happen if you mapped the same count on every piece of a split ZIP?
+
+**Answer**
 
 ```{r}
 pg_player_counts <- pg_schools |>
@@ -260,8 +252,6 @@ pg_players_sf
 ### Task: Plot the choropleth
 
 Now let's plot the zip code choropleth on top of the Prince George's County boundary. The `fill` aesthetic will color each zip code by its player count.
-
-**Task** Run the following code. Describe the output in the space below. What spatial patterns do you notice? Which zip codes have the most players, and why are so many zip codes gray? **Answer**
 
 ```{r}
 ggplot() +
@@ -286,7 +276,7 @@ First, let's load the libraries we'll need. We're also going to load tidycensus 
 
 ### Task: Load libraries
 
-**Task** Run the following code. Describe the output in the space below. Be sure to input your census api key. **Answer**
+Use the Census API key you set up in Pre-lab 7.
 
 ```{r}
 library(tidyverse)
@@ -299,9 +289,7 @@ Which counties have the most matched players at local schools relative to popula
 
 We'll use the 2025–26 school matches grouped by the school's county. Our denominator is total county population from the 2023 five-year ACS (`B01001_001`). These rates describe school locations, even when players commute across county lines.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Retrieve the population estimates
 
 ```{r}
 md_county_players <- read_csv("data/md_players_by_hs_county.csv")
@@ -314,9 +302,7 @@ md_county_population <- get_acs(geography = "county",
 
 Ultimately, we're going to join this county table with population data to the player data by county, and then calculate a per-capita rate. But remember, we then want to visualize this data by drawing a county map that helps us pick out trends. Thinking ahead, we know we'll need a county map shapefile. Fortunately, we can pull this geometry information right from tidycensus at the same time that we pull in the population data by adding "geometry = TRUE" to our get_acs function.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Include county geometry
 
 ```{r}
 md_county_population <- get_acs(geography = "county",
@@ -334,9 +320,7 @@ The next step will be to join our population data to our player data on the coun
 
 But there's a problem. The column in our population data that has county names is called "NAME", and it has the full name of the county spelled out in title case -- first word capitalized and has "County" and "Maryland" in it. The player data just has the name of the county. For example, the population data has "Anne Arundel County, Maryland" and the player data has "Anne Arundel County".
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Compare the county names
 
 ```{r}
 md_county_population
@@ -348,9 +332,7 @@ If they're going to join properly, we need to clean one of them up to make it ma
 
 Let's clean the population table. We're going to rename the "NAME" column to "county", then remove ", Maryland" and make the county titlecase. Next we'll remove any white spaces after that first cleaning step that, if left in, would prevent a proper join. We're also going to rename the column that contains the population information from "estimate" to "population" and select only the county name and the population columns, along with the geometry. That leaves us with this tidy table.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Standardize the names
 
 ```{r}
 md_county_population <- md_county_population |>
@@ -365,9 +347,11 @@ md_county_population
 
 Now we can join them. We'll need to make sure the county names match. Notice that we're starting with the population data, which has all 24 counties, and using a left join: the player data only has the 18 counties that produced a player whose high school we could find.
 
-### Task: Run code
+### Check the county join
 
-**Task** Run the following code. Describe the output in the space below. **Answer**
+**Checkpoint 6.** What does the `anti_join()` result tell you about the county names? Why start with the Census table when the school file has only 18 counties?
+
+**Answer**
 
 ```{r}
 anti_join(md_county_players, st_drop_geometry(md_county_population),
@@ -381,26 +365,25 @@ md_pop_with_players
 
 Our final step before visualization, let's calculate the number of players per 10,000 population and sort from highest to lowest to see what trends we can identify just from the table.
 
-### Task: Run code
+### Compute the rates
 
-**Task** Run the following code. Describe the output in the space below. **Answer**
+**Checkpoint 7.** Compare the leader by player count with the leader per 10,000 residents. How many players support the highest rate, and what does a zero mean?
+
+**Answer**
 
 ```{r}
-md_pop_with_players <- md_county_population |>
-  left_join(md_county_players, join_by(county == `County Name`)) |>
+md_pop_with_players <- md_pop_with_players |>
   mutate(Players = replace_na(Players, 0), rate = Players/population*10000) |>
   arrange(desc(rate))
 
 md_pop_with_players
 ```
 
-Dorchester County leads with just three matched players. Prince George's County has the most matches overall. Six counties have no school matches. We counted those as zero after checking the county names. What does that zero tell us, and what could be missing?
+A rate based on a handful of matches can change sharply if we identify even one more player.
 
 Okay, now let's visualize. We're going to build a choropleth map, with the color of each county -- the fill -- set according to the number of players per 10K population on a color gradient.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Locate county labels
 
 ```{r}
 
@@ -416,9 +399,7 @@ ggplot() +
 
 This map is okay, but the color scale makes it hard to draw fine-grained differences. Let's try applying the magma color scale from the ZIP code map.
 
-### Task: Run code
-
-**Task** Run the following code. Describe the output in the space below. **Answer**
+### Map the rates
 
 ```{r}
 ggplot() +
@@ -431,9 +412,11 @@ The highest ranking counties stand out nicely in this version, but it's still ha
 
 So let's change the color scale to a "log1p" scale (the log of one plus the rate, so we can include zero), which will help us see those differences a bit more clearly.
 
-### Task: Run code
+### Read the finished map
 
-**Task** Run the following code. Describe the output in the space below. What regional patterns do you see? **Answer**
+**Checkpoint 8.** Describe one regional pattern on the finished map. Which county would you check before reporting it, and why?
+
+**Answer**
 
 ```{r}
 ggplot() +

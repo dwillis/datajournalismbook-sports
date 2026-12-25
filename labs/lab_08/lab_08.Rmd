@@ -11,7 +11,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Load libraries and establish settings
 
-**Task** Create a codeblock and load appropriate packages and settings for this lab. We'll be making some charts, working with dates and retrieving Census data.
+**Task** Load tidyverse, lubridate and janitor in the block below. The supplied code in Q3 uses tidycensus.
 
 ```{r}
 # Turn off scientific notation
@@ -22,11 +22,10 @@ options(scipen=999)
 
 ## Load and modify data
 
-**Task** Create a codeblock and load the following data from the data folder:
+**Task** Load these two files from the data folder.
 
 -   wbb_rosters_2025_26.csv (rosters for 2025-26 women's college basketball teams, from the Sports Roster Data project)
 -   md_wagering_2022_2026.csv (every monthly sports wagering report from the Maryland Lottery and Gaming Control Agency, from the launch of legal betting in November 2022 through October 2026, combined into one file)
--   wbb_players_by_county_2025_26.csv (2025–26 player counts by the county assigned to each roster hometown, regardless of high school or college location)
 
 You will need to use `clean_names()` on the wagering data, whose column names came straight from the agency's spreadsheets. You also will need to turn its `month` column, which is text like "November 2022", into a real date. Look at the lubridate functions we've used before: `ymd()` works on text with a year, month and day in that order. Is there one for text with just a month and a year?
 
@@ -61,27 +60,42 @@ Describe the pattern of results; are there particular months that stand out? Wha
 ```{r}
 ```
 
-**Q3.** A scatterplot is a type of chart that helps us see relationships between two variables. One variable goes on the x axis, the other on the y axis. For each row/observation in our data, a scatterplot puts a circle (or a "point") where the two variables intersect on a grid.
+**Q3.** Do Maryland counties with higher median household incomes tend to have more women's college basketball players per 10,000 residents? Each point on your scatterplot will represent one county or Baltimore City.
 
-Statisticians use scatterplots to show graphically whether one variable is correlated -- related, in a statistical sense -- with another variable. A classic example is the [relationship between ice cream sales and temperature](https://www.mathsisfun.com/data/scatter-xy-plots.html). The scatterplot below -- press play to load the image -- shows that relationship, that an increase in temperature is associated with an increase in ice cream sales. When it's 12C, sales are 200 dollars, and when it's hotter, 25C, sales are 600 dollars.
+Run this code using the Census API key from Lab 7. It joins the **2023 five-year ACS** to 2025–26 roster counts by listed hometown. It checks the county codes before filling missing counts with zero. A zero means we identified no players there.
 
 ```{r}
-knitr::include_graphics("https://www.mathsisfun.com/data/images/scatter-ice-cream1.svg")
+md_players <- read_csv("data/wbb_players_by_county_2025_26.csv", show_col_types = FALSE) |>
+  filter(state_abbr == "MD")
+
+md_acs <- tidycensus::get_acs(
+  geography = "county",
+  variables = c(median_income = "B19013_001", population = "B01003_001"),
+  state = "MD",
+  year = 2023,
+  output = "wide"
+) |>
+  mutate(GEOID = as.numeric(GEOID))
+
+stopifnot(nrow(anti_join(md_players, md_acs, join_by(fips == GEOID))) == 0)
+
+md_joined <- md_acs |>
+  left_join(md_players, join_by(GEOID == fips)) |>
+  mutate(
+    players = replace_na(players, 0),
+    players_per_10k = players / populationE * 10000,
+    county = str_remove(NAME, ", Maryland")
+  )
+stopifnot(nrow(md_joined) == 24)
+md_joined |>
+  select(county, median_incomeE, players, players_per_10k) |>
+  arrange(desc(players_per_10k)) |>
+  print(n = 24)
 ```
 
-We're going to use a scatterplot a little differently, to get a visual sense of two key variables:
-
-Our question is: does the median household income in a Maryland county have any relationship to its rate of players identified by hometown?
-
-To answer this question, do the following:
-
-1.  Filter the county player data to Maryland counties only.
-2.  Get data from the Census Bureau showing median household income and total population for Maryland counties using tidycensus. Using `output = "wide"` will put both variables in the same row.
-3.  Join those two dataframes on their FIPS/GEOID columns, starting with the Census dataframe. Make the key types match. Keep all 24 jurisdictions and replace missing counts with zero after checking the join. Each zero means no players were identified by hometown. Then calculate the number of players per 10,000 people.
-4.  Make a scatterplot showing median income and players per 10,000 people.
-5.  Give it an appropriate title, source, and x and y axis titles.
-6.  Add a label for each point that shows the county name using geom_text() - see some examples of its use at <https://ggplot2.tidyverse.org/reference/geom_text.html#ref-examples>. Try to make the names as easy to read as possible by avoiding overlap.
-7.  In the answer space below, describe what you see and answer the questions posed above. In a general sense, what do you think this means? Feel free to consider the actual raw values: how would you report out the main point(s) of this chart? Look closely at Baltimore City and Baltimore County, too: is there anything about how this data was made that could affect where they appear?
+1. Use `md_joined` to plot `median_incomeE` on the x axis and `players_per_10k` on the y axis. Give the chart a headline, clear axis labels and a source caption crediting the Sports Roster Data project and the Census Bureau.
+2. Plot all 24 points. Use `geom_text()` to label **three or four** of them, including Baltimore City and Baltimore County. Pass a filtered table to the text layer and keep the labels readable.
+3. Describe the relationship using examples from the chart. Why did you label the other point or points? How might assigning a hometown listed simply as “Baltimore” affect the two Baltimore rates? What would you check before reporting that comparison?
 
 **A3.**
 
@@ -98,7 +112,9 @@ Using the roster data, create a histogram showing the distribution of player hei
 -   Good labels for the x & y axis and a caption for the source, which is the Sports Roster Data project.
 -   A reasonable bin width. Try at least two different values for `binwidth` and settle on one that tells the clearest story. Bin width is the span of one bar in inches. Try widths of 1 and 2 inches, for example.
 
-In the answer space below, describe the shape of the distribution. Where do most players cluster? Are there outliers? Some players don't have a height listed: how did ggplot handle them, and how would you know? Bonus: try making the histogram for Division I players only, and then for Division III. What changes?
+In the answer space below, describe the shape of the distribution. Where do most players cluster? Are there outliers? Some players don't have a height listed: how did ggplot handle them, and how would you know?
+
+**Optional.** Try making the histogram for Division I players only, and then for Division III. What changes?
 
 **A4.**
 
