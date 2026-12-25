@@ -68,7 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./rvest.html" rel="next">
+<link href="./geographic-basics.html" rel="next">
 <link href="./visualizing-for-reporting.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -133,7 +133,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/jour472-sports-data-journalism.png" alt="JOUR472 Sports Data Journalism home" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/jour472-sports-data-journalism.png" alt="JOUR472 Sports Data Journalism home" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Data Journalism with R and the Tidyverse</a> 
     </div>
@@ -273,32 +277,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./geographic-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Geographic data basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
   <a href="./rvest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./textanalysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basicstats.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ai_and_llms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./writingwithdata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
   </div>
 </li>
     </ul>
@@ -446,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>md_players_county <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/md_players_choropleth.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>In order to make a map, we need to be able to tell Datawrapper that a certain column contains geographic information (besides the name of the county). The easiest way to do that for U.S. maps is to use something called a <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html">FIPS Code</a>. You should read about them so you understand what they are, and think of them as a unique identifier for some geographical entity like a state or county. Our <code>md_players_county</code> dataframe already has a FIPS code for each county.</p>
-<p>Right now, we have the number of players, but mapping that would mostly show us where people live: Prince George’s County and Baltimore City would be dark, and small Eastern Shore counties would be light, no matter what. We need a rate. Let’s calculate the number of players per 10,000 residents and save the file so we can upload it to Datawrapper.</p>
+<p>We’re mapping roster hometowns, which can differ from where players attended high school or college. A zero means we couldn’t assign any players to that county. More populous places tend to have more players, so let’s compare rates per 10,000 residents.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>md_players_county <span class="ot">&lt;-</span> md_players_county <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
@@ -483,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Look for the “Show color legend” label and add a caption for the legend, which is the horizontal bar under the title. It represents the range of the data from the lowest rate to the highest. Then click on the “Annotate” tab to add a title, description, data source and byline. The title should represent the headline, while the description should be a longer phrase that tells people what they are looking at. The sources are the Sports Roster Data project and the U.S. Census Bureau.</p>
 <p>That’s better, but check out the tooltip by hovering over a county. It’s not super helpful. Let’s change the tooltip behavior to show the county name and a better-formatted number.</p>
 <p>Click the “Customize tooltips” button so it expands down. Change {{ fips }} to {{ county_name }} and change the rate to {{ FORMAT(players_per_10k, “0.00”) }} players per 10,000 residents. (Datawrapper turns column names into lowercase with underscores, so “County Name” becomes <code>county_name</code>.) You can add {{ players }} too, so readers can see the raw number behind each rate.</p>
-<p>Add a note that explains how the data was made: players are counted by the hometown listed on their college roster, and some hometowns are ambiguous. “Baltimore,” for example, could mean the city or the county, and it was assigned to the city, so Baltimore County is undercounted. Notes like this are how you tell readers what your map can and can’t show. Experiment with the “Show labels” options to see if you can add county labels to your map.</p>
+<p>Add a note that explains how the data was made: players are counted by the hometown listed on their college roster, and some hometowns are ambiguous. “Baltimore,” for example, could mean the city or the county, and it was assigned to the city, so Baltimore County may be undercounted. Notes like this are how you tell readers what your map can and can’t show. Experiment with the “Show labels” options to see if you can add county labels to your map.</p>
 <p>Ok, that looks better. Let’s publish!</p>
 <p>Click the “Proceed” button until you get to the “Publish &amp; Embed” tab, then click “Publish Now”.</p>
 
@@ -899,8 +909,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./rvest.html" class="pagination-link" aria-label="Scraping data with Rvest">
-        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./geographic-basics.html" class="pagination-link" aria-label="Geographic data basics">
+        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Geographic data basics</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
