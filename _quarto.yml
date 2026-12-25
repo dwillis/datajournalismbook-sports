@@ -13,6 +13,9 @@ book:
   author: "Derek Willis"
   date: last-modified
   search: true
+  sidebar:
+    logo: images/jour472-sports-data-journalism.png
+    logo-alt: "JOUR472 Sports Data Journalism home"
   chapters:
     - index.qmd
     - start-story.qmd
