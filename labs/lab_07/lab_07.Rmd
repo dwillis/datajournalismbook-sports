@@ -8,72 +8,85 @@ date: "2026-12-08"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## You will need
+## Load libraries and settings
 
--   A Census API key
-
-## Load libraries and establish settings
-
-You'll need to load two packages for this: the tidyverse and tidycensus.
-
-**Task** load these two packages
+Run the setup below. Use the Census API key you set up in Pre-lab 7. If you still need to install it, follow Task 2 there and keep your key out of this notebook.
 
 ```{r}
-# Turn off scientific notation
-options(scipen=999)
-
-# Load the tidyverse.
-
-
+options(scipen = 999)
+library(tidyverse)
+library(tidycensus)
 ```
 
-## Setup Census API
+## Find ACS variables
 
-You'll need your Census API Key:
-
-**Task** set your API Key only if you haven't already. You won't need to install or overwrite it.
-
-```{r echo=FALSE}
-```
-
-## Load and view ACS variables
-
-You'll also need to load the list of American Community Survey variables from the 2021 5-year estimates so you can identify the codes you need:
-
-**Task** load the variables from the 2021 5-year ACS (which is called "acs5") and save them to a dataframe
+Use the **2021 five-year ACS** throughout this lab. Run the code below to load the detailed table list for Q6.
 
 ```{r}
+acs_variables <- load_variables(2021, "acs5", cache = TRUE)
 ```
 
-## Answer questions
+## Required questions
 
-**Q1** What is the Maryland county with the highest percentage of the population with a bachelor's degree or higher, according to the ACS 2021 5-year estimates? The variable you want is `DP02_0068P` from the ACS Data Profile tables — it's the pre-calculated percentage of the population 25 and over with a bachelor's degree or higher.
+Complete **Q1–Q4 and Q6**. The state comparison (Q5) is optional and appears at the end.
+
+**Q1** Which Maryland county has the highest estimated percentage of residents age 25 or older with a bachelor's degree or higher? Use `DP02_0068P`, a ready-made percentage from the ACS Data Profile tables. This code is supplied separately because the `acs5` list covers detailed tables.
+
+Keep the estimate and margin of error (`moe`). Compare the top two counties. Is the gap larger than `sqrt(moe1^2 + moe2^2)`? Use the comparison from Pre-lab 7, Task 6, to explain what you can say about this pair.
 
 **A1**
 
 ```{r}
 ```
 
-**Q2** Now let's join that data with the women's college basketball player data. Load `wbb_players_by_county_2025_26.csv` from your data folder (it counts 2025–26 players by the county we could assign to their listed hometown, regardless of where they attended high school or college) and filter it for Maryland counties. You'll also need each county's total population from the ACS (`B01003_001`) to calculate players per 10,000 people. Join the player data to your education data -- keeping all 24 jurisdictions. Once the FIPS codes match, fill missing counts with zero, meaning no players identified by hometown. Look at the top 5 counties by educational attainment and the bottom 5. How do their players per 10,000 people compare? Write a sentence describing what you see.
+**Q2** Make **one** `get_acs()` call for Maryland counties with `output = "wide"` and a named vector of three variables. You'll reuse these estimates through Q4.
+
+- Total population (`B01003_001`)
+- Median household income (`B19013_001`)
+- Population under 18 (`B09001_001`)
+
+The estimate columns end in `E` and the margins of error end in `M`. For example, naming the first variable `population` gives you `populationE`.
+
+Read `data/wbb_players_by_county_2025_26.csv` and filter to Maryland. It counts women's college basketball players by the county we could assign to each listed hometown, regardless of where they attended school. Join the ACS data, education data and player counts by FIPS code. Keep all 24 jurisdictions. Check that every Maryland player county code matches before replacing missing player counts with zero. A zero means we identified no players there.
+
+Calculate players per 10,000 residents. Compare the mean county rate for the five counties with the highest bachelor's degree percentages with the mean for the five lowest. Give each county equal weight. What do you see?
 
 **A2**
 
 ```{r}
 ```
 
-**Q3** The player data also counts Division I players (`d1_players`), the highest level of college basketball. Using your joined Maryland county data, calculate the number of Division I players per 10,000 people and the percentage of each county's players who play in Division I. Show the median household income (you'll need to get income from the ACS and join it in) for the 5 counties with the most Division I players per capita. What patterns do you notice? Why should you be careful about drawing conclusions from counties with only a few players?
+**Q3** Using the same joined data, rank counties by Division I players (`d1_players`) per 10,000 residents. Show the top five with their rates, raw Division I counts and median household incomes. Is it fair to call the leader Maryland's best producer of Division I talent? Explain using the numbers.
 
 **A3**
 
 ```{r}
 ```
 
-**Q4** Total population isn't the only possible denominator. College basketball players come from the population of young people, and counties don't all have the same share of residents under 18. Get the population under 18 for Maryland counties from the ACS (`B09001_001`) and calculate players per 10,000 residents under 18. Arrange the counties by that rate. Does the ranking change compared to players per 10,000 total residents? Do the counties with the most players per young person tend to be wealthier or less wealthy? Write a sentence describing the pattern.
+**Q4** Reuse the under-18 estimates from Q2. Rank counties by **all** identified players per 10,000 residents under 18. What changes compared with the total-population ranking? Give an example and explain which denominator you would use for a story about youth basketball opportunities.
 
 **A4**
 
 ```{r}
 ```
+
+**Q6** Choose one new ACS measure for your own question about Maryland counties and players per 10,000 residents. You can use one of these or find another county measure in `acs_variables` as you practiced in the pre-lab.
+
+- Median age (`B01002_001`)
+- Median gross rent (`B25064_001`)
+- Average household size (`B25010_001`)
+- Per capita income (`B19301_001`)
+
+**Before coding**, write your question, explain why you chose the measure and predict how the player rates will compare. Retrieve your measure for Maryland counties and join it to your Q2 data by `GEOID`. Compare the mean player rate in the five counties with the highest values of your measure with the mean in the five lowest, weighting counties equally. Did the result match your prediction? What else would you need to know before drawing a conclusion?
+
+**A6** My question and prediction
+
+```{r}
+```
+
+**My findings and next reporting step**
+
+## Optional state comparison (ungraded)
 
 **Q5** Let's compare listed home states and income across the 50 states and D.C., excluding territories. Get state-level median household income and total population from the ACS and join it with the state-level player data (`wbb_players_by_state_2025_26.csv`). Remember you'll need to make the FIPS codes match in format, as we did in the pre_lab.
 
@@ -83,20 +96,3 @@ Calculate players per 100,000 people and arrange the states by that rate. Among 
 
 ```{r}
 ```
-
-**Q6** Your own question: Come up with your own question that combines Census API data with the player data. Your question should:
-
--   Use at least one ACS variable we haven't used in previous questions
--   Involve a join between Census and player data
--   Include grouping, ranking, or comparison across geographic areas
-
-Write your question, show your code, and provide an answer with interpretation.
-
-**A6**
-
-Your question:
-
-```{r}
-```
-
-Your answer and interpretation:

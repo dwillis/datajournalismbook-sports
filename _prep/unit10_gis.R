@@ -19,3 +19,21 @@ schools |>
   summarize(Players = sum(players), Schools = n()) |>
   write_csv("data/md_players_by_hs_county.csv")
 
+# 3. Enrollment option for Lab 10. Weight schools by their graduating class.
+enrollment_by_county <- read_csv("data/md_high_schools.csv", show_col_types = FALSE) |>
+  filter(cohort_year == "2019-20") |>
+  group_by(local_school_system) |>
+  summarize(graduates = sum(high_school_graduates), enrolled = sum(enrollment)) |>
+  mutate(county = case_when(
+    local_school_system == "Baltimore City" ~ "Baltimore city",
+    local_school_system == "Baltimore County" ~ "Baltimore County",
+    TRUE ~ paste0(local_school_system, " County")
+  )) |>
+  left_join(fips, by = "county", relationship = "one-to-one") |>
+  select(county_fips, county, graduates, enrolled) |>
+  mutate(pct_college = 100 * enrolled / graduates) |>
+  arrange(county_fips)
+stopifnot(nrow(enrollment_by_county) == 24, !anyNA(enrollment_by_county),
+          all(between(enrollment_by_county$pct_college, 0, 100)))
+write_csv(enrollment_by_county, "labs/lab_10/data/md_college_enrollment_2020.csv")
+

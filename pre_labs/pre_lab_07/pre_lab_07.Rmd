@@ -117,6 +117,25 @@ View(pl)
 
 In 2010, the Census Bureau replaced SF3 with the American Community Survey. The Good News is that the data would be updated on a rolling basis. The bad news is that it's more complicated because it's more like survey data with a large sample. That means there's margins of error and confidence intervals to worry about.
 
+### Find a variable for Lab 7
+
+Lab 7 uses the 2021 five-year ACS. Try this search before we return to the income examples below.
+
+```{r}
+acs_variables <- load_variables(2021, "acs5", cache = TRUE)
+acs_variables |>
+  filter(str_detect(concept, "MEDIAN AGE")) |>
+  select(name, concept, label) |>
+  arrange(nchar(concept), name) |>
+  print(n = 6, width = Inf)
+```
+
+The code shows the first six matches, with shorter table titles first. Read across the results. `concept` gives the table topic, `label` tells you who or what the estimate describes, and `name` is the code you pass to `get_acs()`. Find `B01002_001` and compare its label with the next two rows. For the county as a whole, look for `Total` in the label and check that the table covers the full population. A subgroup table can have its own `Total`.
+
+**Try it.** Replace `"MEDIAN AGE"` with `"GROSS RENT"` or another topic in capital letters. Pick one measure you might compare with women's college basketball player rates. Write down its code and what it measures. You can use it in Lab 7, Q6.
+
+**Answer**
+
 ## Which Maryland county has the highest estimated median household income?
 
 We can measure this by median household income. That variable is `B19013_001`, so we can get that data like this:

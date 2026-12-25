@@ -35,48 +35,47 @@ This PDF has a single table to extract. In Tabula, draw a box around the data --
 
 Save the CSV (it should be called `tabula-mpssaa_softball_champions_2007_2025.csv` by default) to your lab_05/data folder.
 
-From there, you will need to read in the data, and clean headers if necessary. You can choose to include the headers from the PDF in your exported CSV file OR to exclude them and add them when importing. `read_csv` allows us to do this ([and more](https://readr.tidyverse.org/reference/read_delim.html)).
+Use `read_csv()` with `col_names` to supply the five headers when you import the file.
 
 ## Load and clean up the data in R
 
-You will need to read in and clean up the data so that it can be used for analysis. By "clean" I mean the column headers should not contain spaces and they should have meaningful names, not "x1" or something similar. You'll need to keep only the champion rows, then split the four classes apart and stack them using `bind_rows()` so that you have one row per champion with columns for the year, the class, the school and the score. You'll also want a column for the note in parentheses, if there is one. You can use `str_extract()` with the pattern `"\\(.*\\)"` to pull it out -- the backslashes are there because parentheses have a special meaning in regular expressions, just like periods. Make sure the year is a number. Take this part step-by-step, and work carefully, using the pre_lab as your guide. Make sure you save the result to a data frame called `softball_champions`. You should have 72 rows.
+You will need to read in and clean up the data so that it can be used for analysis. By "clean" I mean the column headers should not contain spaces and they should have meaningful names, not "x1" or something similar. You'll need to keep only the champion rows, then split the four classes apart and stack them using `bind_rows()` so that you have one row per champion with columns for the year, the class, the school and the score. You'll also want a column for the note in parentheses, if there is one. You can use `str_extract()` with the pattern `"\\(.*\\)"` to pull it out -- the backslashes are there because parentheses have a special meaning in regular expressions, just like periods. Make sure the year is a number. Take this part step-by-step, and work carefully, using the pre_lab as your guide. Make sure you save the result to a data frame called `softball_champions`. Use the column names `year`, `class`, `school`, `score` and `note`. You should have 72 rows.
 
 ```{r}
 ```
 
+### Check your extraction
+
+Compare three games in your cleaned data with the PDF, including at least one with an innings note. Check the year, class, school, score and note. Record what you found and correct any errors before continuing.
+
 ## Answer questions
 
-Q1. Write code to calculate the margin of victory in each title game. That means splitting the score into the winning team's runs and the losing team's runs (`str_extract()` with `"^\\d+"` gets the digits at the start of the score, and `"\\d+$"` gets the digits at the end), turning them into numbers, and using `mutate()` to subtract. Then arrange your results so the most lopsided game is shown first. Which title game was the most lopsided, and what's the story here? Write a sentence or two summarizing the results.
+Q1. Write code to calculate the margin of victory in each title game. That means splitting the score into the winning team's runs and the losing team's runs (`str_extract()` with `"^\\d+"` gets the digits at the start of the score, and `"\\d+$"` gets the digits at the end), turning them into numbers, and using `mutate()` to subtract. Keep the numeric columns `winner_runs` and `loser_runs` in `softball_champions` for Q4. Then arrange your results so the most lopsided game is shown first. Which title game was the most lopsided, and what's the story here? Write a sentence or two summarizing the results.
 
 A1.
 
 ```{r}
 ```
 
-Q2. Now let's look for dynasties. Which schools have won the most state titles since 2007? Then count titles by school *and* class. What patterns do you notice, and how do they compare to what you found in Q1?
+Q2. Make one table counting titles by school and class since 2007. Sort it with the most titles first. Which schools stand out, and in which classes?
 
 A2.
 
 ```{r}
 ```
 
-Q3. Using the notes column, calculate how many title games went to extra innings (8 innings or more) and how many ended early under the run rule (5 or 6 innings), and what percentage of all title games each represents. Which classes had the most extra-inning title games? What does that suggest about how close the championships are?
+Q3. Use `note` to count games that went to extra innings (8 or more) and games that ended early under the run rule (5 or 6). What percentage of all 72 finals does each group represent? What can you tell about competitiveness from these notes?
 
 A3.
 
 ```{r}
 ```
 
+Q4. Read `data/softball_champions_1978_2006.csv`, which contains 116 games already cleaned from the earlier record book page. Keep the original classes (AA, A, B and C through 1988, then 4A, 3A, 2A and 1A). Use `bind_rows()` to combine those games with `softball_champions`. Check that `all_softball_champions` has 188 rows.
 
-Q4. The 2007-2025 page is only part of the story: the MPSSAA has crowned softball champions since 1976. The previous page of the record book is in your data folder as `mpssaa_softball_champions_1976_2006.pdf`. It has two tables on one page: from 1978 to 1988 the classes were AA, A, B and C, and from 1989 to 2006 they were 4A, 3A, 2A and 1A. (Leave out 1976 and 1977, when there were only one or two classes.) Using Tabula, extract both tables.
+Calculate the number and percentage of all finals that were shutouts (the losing team scored zero runs). Calculate the percentage by class and filter to show which classes exceeded the overall percentage.
 
-To do this, you will want to get both tables but not their headers (you'll add the class names later in R). Draw a box over each table and export them as a single CSV file, then load that file and clean it the same way you did the 2007-2025 data. Be careful with the class: the first column is "AA" for 1978-1988 and "4A" for 1989-2006. HINT: `if_else()` or `case_when()` with the year will help. Then use `bind_rows()` to combine it with `softball_champions` into a dataframe called `all_softball_champions`. You should have 188 rows.
-
-Then write code to calculate the total number of title games, the number that were shutouts (the losing team scored zero runs) and the percentage of shutouts from those two totals. Next, calculate the same percentage for each class, and use a filter to show the classes above the overall percentage.
-
-What's the overall percentage of title games that were shutouts, and how many classes have percentages above that figure? Which school has won the most titles across all the years?
-
-A4:
+A4.
 
 ```{r}
 ```
@@ -84,3 +83,7 @@ A4:
 Q5. What's the best story idea or question you've seen as a result of the work you've done in this lab?
 
 A5.
+
+## Optional practice (ungraded)
+
+Try reproducing the supplied CSV from `data/mpssaa_softball_champions_1976_2006.pdf`. In Tabula, draw a box around each table's data rows, skipping the headers and 1976-77. Export both together. Adapt your cleaning code to assign the class names based on the year, then compare your results with the supplied file.

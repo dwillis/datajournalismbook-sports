@@ -16,6 +16,7 @@ knitr::opts_chunk$set(echo = TRUE)
 options(scipen=999)
 
 # load your libraries
+library(tidyverse)
 ```
 
 ## Getting Started
@@ -24,73 +25,75 @@ This week we'll be combining and joining data to make it more useful and to ask 
 
 ## Load Data
 
-First, let's load all the data we'll need for this lab. In your data folder you'll find:
+Run the code below to load the data. It leaves the twelve reports in a list called `monthly_reports` so you can combine them in Q1.
 
-* `md_wagering_2025_07.csv` through `md_wagering_2026_06.csv`: twelve monthly reports, one row per licensee per month. `handle` is the total amount bet, `taxable_win` is what the licensee kept after paying winners and deducting promotions, and `contribution` is the tax paid to the state.
-* `md_wagering_licensees.csv`: a lookup table connecting each licensee name as it appears in the reports (`reported_name`) and its `channel` to a standardized name, the type of business and, for retail sportsbooks, the county. Some counties are blank; the `needs_verification` column tells you what still needs checking.
-* `pro_sports_contribs.csv`, `pro_teams.csv`, `fec_committees.csv` and `pro_teams_list.csv`: the contribution data, employer lookup, committee information and list of all teams from the chapter.
+* The monthly wagering files cover July 2025 through June 2026. Each row gives a licensee's activity by channel. `handle` is the total amount bet, `taxable_win` is what the licensee kept after paying winners and deducting promotions, and `contribution` is the tax paid to the state.
+* `licensees` connects the reported name and channel to a standardized name, business type and, for retail sportsbooks, county. Check `needs_verification` for gaps.
+* `contribs` contains campaign contributions. The employer lookup (`teams`) identifies the league and `committees` identifies the recipient committee and its party, when available.
 
 ```{r}
-# Load the twelve monthly wagering files and the licensee lookup
+# Match just the monthly files, leaving out the lookup table.
+monthly_files <- list.files("data", pattern = "^md_wagering_20[0-9]{2}_[0-9]{2}[.]csv$",
+                            full.names = TRUE)
+monthly_reports <- map(monthly_files, read_csv, show_col_types = FALSE)
+length(monthly_reports)
 
-# Load the four contribution files
+licensees <- read_csv("data/md_wagering_licensees.csv", show_col_types = FALSE)
+contribs <- read_csv("data/pro_sports_contribs.csv", show_col_types = FALSE)
+teams <- read_csv("data/pro_teams.csv", show_col_types = FALSE)
+committees <- read_csv("data/fec_committees.csv", show_col_types = FALSE)
 ```
 
 ## Answer questions
 
-Q1. You're interested in understanding betting patterns over the fiscal year. Combine the twelve monthly wagering files into a single dataframe, then calculate the total handle and the total contribution to the state in each month. Which month had the most money bet? Which month produced the most money for the state? Are they the same month? What might explain the difference? (Hint: look at the `taxable_win` column, too, and think about what happens when bettors win or lose.)
+Q1. Combine the twelve data frames in `monthly_reports` into one called `wagering`. Calculate the total handle and contribution to the state in each month. Which month had the most money bet? Which produced the most money for the state? Use `taxable_win` to help explain what you see.
 
 A1.
 
 ```{r}
 ```
 
-Q2. Some licensees take bets every month; others hold a license but don't appear to be doing much. Using the combined data, create a dataframe that shows each licensee (and channel) and how many months it had a handle greater than zero. You can use group_by and summarize to do this. How many licensees took bets in all twelve months? How many took no bets at all? Look closely at the licensees in between: is there one whose name changed during the year? What does that mean for an analysis like this?
+Q2. Use `pivot_wider()` to make one row per reported licensee and channel with a column for each month's handle. Start with just `licensee`, `channel`, `month` and `handle`. Calculate the dollar change from July 2025 to January 2026. Which two operations had the largest increases? Look at the Riverboat rows across the year. How could a name change affect your comparison, and why would replacing every `NA` with zero be risky?
 
 A2.
 
 ```{r}
+# Use backticks around a date column name, e.g. `2025-07-01`.
 ```
 
-Q3. You're interested in where retail betting happens. Join the combined wagering data to `md_wagering_licensees.csv` -- you'll need to match `licensee` to `reported_name` *and* match `channel`, which you can do with `join_by(licensee == reported_name, channel)`. Check the row count and unmatched keys (use the supplied check below). First, calculate the total handle for retail and mobile: what share of all betting happens in person? Then, for retail only, calculate the total handle by county. Which identified county had the largest retail handle? How much retail handle has no county, and what would you need to do to fix that?
+Q3. Join `wagering` to `licensees` using `join_by(licensee == reported_name, channel)`. Compare the row counts before and after and check for unmatched keys. For retail betting only, total the handle by county, including missing counties. Which identified county leads? How much money lacks a county, and could it change your conclusion? Explain what you would verify.
 
 A3.
 
 ```{r}
-# After writing your joins, uncomment and adapt these checks to your object names.
+# After your join, uncomment this check.
 # anti_join(wagering, licensees, join_by(licensee == reported_name, channel)) |> nrow()
 ```
 
-Q4. Use `pivot_wider` to create a summary showing each licensee's handle in July 2025, the slowest month of the year, and January 2026, the month of the NFL playoffs (so create a dataframe with columns for licensee, channel, and one for each of the two months). Then calculate a new column showing the change in handle from July to January. Which licensees grew the most? Some licensees will have NA values: why, and how should you handle them?
+Q4. An editor proposes the headline “WNBA employees favor Republicans.” Would you publish it?
+
+Join `contribs` to `teams` by `employer`, then to `committees` by `cmte_id`. Check row counts and unmatched keys at each step. Save the full result for Q5. For WNBA-linked contributions, compare dollars and distinct contributor name/state pairs for Democratic and Republican committees (`DEM` and `REP`). Check how much one large donor could affect the comparison and how much money went to committees with no party code. Explain what the records support.
 
 A4.
 
 ```{r}
+# Adapt these checks to your object names.
+# anti_join(contribs, teams, join_by(employer)) |> nrow()
+# anti_join(contribs_teams, committees, join_by(cmte_id)) |> nrow()
+# Count pairs with n_distinct(contributor_name, contributor_state).
+# Group by cmte_party before filtering so you can see missing codes, too.
 ```
 
-Q5. Join `pro_sports_contribs` to `pro_teams` by `employer`, then to `fec_committees` by `cmte_id`. Check row counts and unmatched keys at each step. Use distinct contributor name/state pairs as a proxy for donors. Compare total dollars and donor pairs by league, then by league and recipient party (DEM and REP). How do the WNBA and NWSL together compare with the men's leagues in dollars, donor pairs and median gift? Interpret the party split in light of large gifts and missing party codes. What can you safely say about the money?
+Q5. Using **all leagues** from Q4, make one table of distinct contributor name/state pairs for Democratic committees and another for Republican committees. Join them to find the pairs in both. How many match? Use an example from the data to explain how matching could miss someone or combine two people. How would you verify a match? No outside research is required.
 
 A5.
 
 ```{r}
-# After writing your joins, uncomment and adapt these checks to your object names.
-# anti_join(contribs, teams, join_by(employer)) |> nrow()
-# anti_join(contribs_teams, committees, join_by(cmte_id)) |> nrow()
-# In either summary, count pairs with n_distinct(contributor_name, contributor_state).
-# To check the share of all dollars without a party code before filtering:
-# contribs_joined |> summarize(pct_missing = 100 * sum(amount[is.na(cmte_party)]) / sum(amount))
 ```
 
-Q6. Using your joined data from Q5, make one dataframe of distinct contributor name/state pairs for Democratic committees and another for Republican committees. Join them to find pairs in both. How many pairs match? Look up a few. What challenges does this kind of name-based matching present? (Look at how the names of the top NFL donor are written.) Are there ways to improve the accuracy of matching?
+Q6. Ask and answer your own question about wagering or campaign contributions using at least one join and one aggregation. You can reuse a joined data frame from Q3 or Q4. Explain what the join made possible and give your answer in words along with the code.
 
 A6.
-
-```{r}
-```
-
-Q7. Choose your own adventure: Come up with a question that requires you to use at least one join and one aggregation (sum, mean, count, etc.) using the wagering data, the contribution data, or both. Write the question, then write the code to answer it, and provide an answer.
-
-A7:
 
 ```{r}
 ```

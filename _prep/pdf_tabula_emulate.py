@@ -28,9 +28,9 @@ def split(line, starts):
         cells[i].append(t)
     return [" ".join(c) for c in cells]
 
-def write(path, rows):
+def write(path, rows, lineterminator="\r\n"):
     with open(path, "w", newline="") as f:
-        csv.writer(f).writerows(rows)
+        csv.writer(f, lineterminator=lineterminator).writerows(rows)
     print(path, len(rows), "rows")
 
 # 1. Indoor track honor roll: autodetected tables, one per page, header row on each page
@@ -88,3 +88,22 @@ for l in lines(page, ymin=top):
         continue
     rows.append(split(l, [yr] + cls[:4]))
 write("_prep/answer_keys/tabula-mpssaa_softball_champions_1976_2006.csv", rows)
+
+# Students extract the newer page themselves. Supply the older games in the
+# same long format, preserving the class names in effect for each season.
+history = []
+for year, *cells in rows:
+    if not year.isdigit():
+        continue
+    classes = ("AA", "A", "B", "C") if int(year) <= 1988 else ("4A", "3A", "2A", "1A")
+    for division, cell in zip(classes, cells):
+        game = re.fullmatch(r"(.+) ((\d+)-(\d+))(?: (\(.*\)))?", cell)
+        if not game:
+            raise ValueError(f"Check the {year} {division} game: {cell}")
+        school, score, winner, loser, note = game.groups()
+        history.append([year, division, school, score, note, winner, loser])
+if len(history) != 116 or {int(row[0]) for row in history} != set(range(1978, 2007)):
+    raise ValueError("Expected four softball champions per year from 1978 through 2006")
+write("labs/lab_05/data/softball_champions_1978_2006.csv",
+      [["year", "class", "school", "score", "note", "winner_runs", "loser_runs"]] + history,
+      lineterminator="\n")

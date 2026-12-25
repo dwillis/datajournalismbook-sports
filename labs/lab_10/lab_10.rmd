@@ -9,70 +9,77 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## You will need
+## Load libraries and data
 
--   Our usual libraries, plus some of the map-specific ones from the pre_lab. You'll also be fetching Census data in Q1 and Q4. Read the questions carefully!
-
-## Load libraries and establish settings
-
-**Task** Create a codeblock and load appropriate packages and settings for this lab.
+Use your Census API key from the pre-lab. Run this setup once.
 
 ```{r}
-# Load libraries
+library(tidyverse)
+library(sf)
+library(tidycensus)
+library(tigris)
+options(tigris_use_cache = TRUE)
 
+schools <- read_csv("data/md_hs_players.csv", show_col_types = FALSE) |>
+  mutate(zip = as.character(zip))
 ```
 
 We'll map players by **high school location**. Labs 7–9 used listed hometowns. Here we started with players who listed Maryland hometowns and matched their high schools to the Maryland school directory. This misses out-of-state players who attended Maryland schools and players whose schools we couldn't identify. A zero means no matches. The rates describe school locations relative to population, and can't tell us a resident's odds of playing in college.
 
 ## Questions
 
-**Q1.** Let's look at whether it matters what we divide by. Using the `md_hs_players.csv` file in the data folder, which lists the Maryland schools with at least one matched 2025–26 player, add up the players by county. Then calculate two rates for each county: players per 10,000 residents and players per 10,000 residents under 18. You'll need to use tidycensus to get county population data for Maryland: the variable for total population is B01001_001 and the variable for the population under 18 is B09001_001. Use the 2023 ACS, use `output = "wide"` to get both variables in the same row, and be sure to get the geometry, too.
+Make **four maps** in all. You'll make one county map in Q1, two ZIP code maps in Q2 and one more county map in Q3.
 
-Join the player data to the population data (the schools data has a `county_fips` column; think about which dataframe to start with, and what to do about counties with no matches), calculate both rates, then rank each county by both rates and calculate the difference in rankings. A smaller share of residents under 18 gives a county a larger proportional boost when you change denominators. Whether its rank moves depends on the other counties, too.
+**Q1.** Add up the matched 2025–26 players by school county in `schools`. Get Maryland county boundaries and population estimates in one `get_acs()` call. Use the 2023 five-year ACS, `output = "wide"`, `geometry = TRUE`, total population (`B01001_001`) and population under 18 (`B09001_001`).
 
-Make a county-level choropleth map of the players per 10,000 residents rate AND a second map of the players per 10,000 residents under 18 rate. What patterns do you see? Did the choice of denominator change much, and which counties moved the most? Why might that be?
+Join by `GEOID` and `county_fips`, making sure the codes have the same type. Keep all 24 jurisdictions. Check for unmatched school county codes before treating missing counts as zero. Save the result with its geometry for Q3.
+
+Make a table showing both rates per 10,000 (all residents and residents under 18), both ranks and the difference in ranks. Which counties moved most, and why might the share of young residents matter? Choose the denominator you'd use for a story about youth development, explain your choice and make **one** choropleth of that rate.
 
 **A1.**
 
 ```{r}
 ```
 
-**Q2.** Using `md_hs_players.csv` and the Maryland zip code shapefile in the data folder, use spatial joins to find candidate ZIP codes for Baltimore City and Montgomery County, then make choropleth maps showing the number of players by zip code for each jurisdiction.
+**Q2.** Where do matched players cluster within Baltimore City and Montgomery County? Make **one ZIP code map for each jurisdiction**. Use the starter code below, then adapt the Baltimore boundary step for Montgomery County.
 
-Here's the process to follow (similar to what you did in pre_lab_10):
+```{r}
+md_zips <- st_read("data/md_zips/BNDY_ZIPCodes11Digit_MDP.shp", quiet = TRUE)
+md_counties <- counties(state = "MD", year = 2024, progress_bar = FALSE)
 
-1. Load the schools CSV and the Maryland zip code shapefile (both in this lab's data folder). Load Maryland county boundaries using `counties(year = 2024)` from tigris.
-2. For each jurisdiction (Baltimore City, then Montgomery County), filter the county boundaries to that jurisdiction and use `st_transform()` to make the CRS match the zip shapefile. Careful: there are two Maryland jurisdictions whose `NAME` is "Baltimore". Look at the `NAMELSAD` column to tell them apart.
-3. Use `st_join()` to find which ZIP code areas intersect each jurisdiction, including those crossing the boundary.
-4. Filter the schools data to those ZIP codes. Use `county` to count the schools outside each jurisdiction and exclude them before adding up matched players by ZIP code with `group_by()` and `summarise()`.
-5. Join the counts back to the ZIP areas and map them with `geom_sf()`. As in the pre-lab, use `filter(substr(ZIPCODE2, 2, 6) == GEOID)` on the spatial join before adding counts. This keeps the county's piece of each ZIP so the same total doesn't appear twice.
-6. Use the same color scale for both maps so they're directly comparable — calculate the max player count across both jurisdictions first and pass it to `scale_fill_viridis_b()` via `limits`.
+# NAMELSAD distinguishes Baltimore city from Baltimore County.
+baltimore_boundary <- md_counties |>
+  filter(NAMELSAD == "Baltimore city") |>
+  st_transform(st_crs(md_zips))
+```
 
-What's the story about where the matched schools are in an urban jurisdiction (Baltimore City) vs. a suburban one (Montgomery County)? Where are the clusters, and what kinds of schools are in them (look at the `sector` column)? How many of the schools your spatial join found were outside each jurisdiction, and what does that mean for your maps?
+1. For each boundary, use `st_join()` to find the ZIP areas that intersect it. Keep only matches. Use `ZIPCODE1` to find candidate schools, including those in ZIP codes that cross the boundary.
+2. Use `county` to count schools outside each jurisdiction and exclude them. Sum `players` by `zip` for the schools that remain.
+3. On each spatial join, use `filter(substr(ZIPCODE2, 2, 6) == GEOID)` **before joining your counts**. This keeps only the local piece of a split ZIP. Join the totals to those polygons and name the results `baltimore_map` and `montgomery_map`.
+4. Use `geom_sf()` and the same color scale for both maps. The starter below shows how to set the limits once both tables exist.
+
+Report how many schools you excluded from each jurisdiction and why. Compare the clusters and the kinds of schools (`sector`) in them.
 
 **A2.**
 
 ```{r}
+# Build your boundaries, spatial joins, counts and map data here.
+
+# Uncomment after creating both map data frames.
+# max_players <- max(c(baltimore_map$players, montgomery_map$players), na.rm = TRUE)
+
+# Add this scale to each ggplot with a plus sign.
+# scale_fill_viridis_b(option = "magma", limits = c(0, max_players))
 ```
 
-**Q3.** How does the college enrollment rate for a county's 2020 public school graduates compare with the rate of players matched to its public and private schools on 2025–26 rosters? These are different groups from different years. Using the `md_high_schools.csv` file in the data folder, which has the number of graduates from each public high school in the class of 2020 (`high_school_graduates`) and the number who enrolled in college (`enrollment`), calculate the percentage of each school system's graduates who enrolled in college. Then join that to your data from Q1, which should already have the players per 10,000 residents rate.
+**Q3.** Choose **one** comparison for your Q1 map.
 
-Make a county-level choropleth map of the college-going percentage AND a second map of the players per 10,000 residents rate. Compare the two maps. Do counties with higher enrollment percentages tend to have higher rates of matched players? What are the exceptions, and what might explain them? What additional data would you want to explore this further?
+- **College enrollment.** Read `data/md_college_enrollment_2020.csv`. It gives `county_fips`, county, graduates, college enrollees and `pct_college` (100 × enrolled / graduates). Think about how the class of 2020 at public schools differs from the 2025–26 roster sample, which includes public and private schools.
+- **Another county measure.** Use `get_acs()` to retrieve a Maryland county measure from the 2023 five-year ACS, such as median household income (`B19013_001`) or median age (`B01002_001`). You already have geometry, so leave it out of this call.
 
-HINT: The high school data's `local_school_system` column has names like "Anne Arundel" and "Baltimore City", without the word "County". You'll need to make the names match the Census data before you can join them.
+Join the measure to your Q1 data by county code. Check that all 24 jurisdictions matched and make **one** county choropleth of the new measure. Compare it with your existing Q1 map. Name one county that fits your expectations and one that surprises you. What would you report next to check your explanation?
 
 **A3.**
-
-```{r}
-```
-
-**Q4.** You've been assigned a story about the relationship between demographics and youth sports in Maryland. Use tidycensus to retrieve a demographic variable of your choice at the county level for Maryland with geometry -- for example, median household income (B19013_001), percent of the population that is Black (B02001_003 divided by B01001_001), median age (B01002_001), or percent with a bachelor's degree (B15003_022 divided by B15003_001). You can pick any variable you think would be interesting.
-
-Join that demographic data to the player data from Q1 (or reload it). Make a county-level choropleth of your chosen demographic variable AND a second map of a player variable (players per 10,000 residents, players per 10,000 residents under 18, or the number of schools with a match). Compare the two maps.
-
-What geographic patterns do you see? Do any counties stand out as having an unexpected combination of high/low demographics and high/low player production? What would your next reporting steps be?
-
-**A4.**
 
 ```{r}
 ```

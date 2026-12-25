@@ -1,0 +1,117 @@
+year,class,school,score,note,winner_runs,loser_runs
+1978,AA,Bel Air,10-8,,10,8
+1978,A,Meade,7-6,,7,6
+1978,B,Elkton,5-3,,5,3
+1978,C,North Carroll,5-4,,5,4
+1979,AA,Perry Hall,6-3,,6,3
+1979,A,Aberdeen,7-0,,7,0
+1979,B,Chesapeake-B,6-3,,6,3
+1979,C,North Carroll,6-2,,6,2
+1980,AA,Bowie,5-4,,5,4
+1980,A,Surrattsville,9-0,,9,0
+1980,B,Parkside,8-7,,8,7
+1980,C,Mardela,10-3,,10,3
+1981,AA,Overlea,5-1,,5,1
+1981,A,Surrattsville,5-3,,5,3
+1981,B,North Carroll,2-1,,2,1
+1981,C,C. Milton Wright,8-3,,8,3
+1982,AA,Springbrook,2-1,(11 inns.),2,1
+1982,A,Northeast-AA,9-8,,9,8
+1982,B,Parkside,12-0,,12,0
+1982,C,C. Milton Wright,6-2,,6,2
+1983,AA,Arundel,11-1,,11,1
+1983,A,Surrattsville,22-2,,22,2
+1983,B,North East-Cec,7-1,,7,1
+1983,C,Rising Sun,10-8,,10,8
+1984,AA,High Point,12-5,,12,5
+1984,A,C. Milton Wright,13-1,,13,1
+1984,B,Northeast-AA,12-0,,12,0
+1984,C,Rising Sun,12-1,,12,1
+1985,AA,Eleanor Roosevelt,12-5,,12,5
+1985,A,C. Milton Wright,9-6,,9,6
+1985,B,Chopticon,6-5,,6,5
+1985,C,Washington,5-0,,5,0
+1986,AA,Glen Burnie,5-1,,5,1
+1986,A,North Carroll,4-3,,4,3
+1986,B,Northeast-AA,5-1,,5,1
+1986,C,Catoctin,14-5,,14,5
+1987,AA,Severna Park,12-10,,12,10
+1987,A,Paint Branch,2-1,,2,1
+1987,B,Damascus,2-0,,2,0
+1987,C,Smithsburg,6-5,,6,5
+1988,AA,Chesapeake-AA,7-1,,7,1
+1988,A,Surrattsville,1-0,,1,0
+1988,B,Northeast-AA,2-1,,2,1
+1988,C,North Caroline,12-0,,12,0
+1989,4A,Glen Burnie,10-0,,10,0
+1989,3A,Surrattsville,2-0,,2,0
+1989,2A,Northeast-AA,4-0,,4,0
+1989,1A,Brooklyn Park,2-1,,2,1
+1990,4A,Chesapeake-AA,11-3,,11,3
+1990,3A,North Carroll,6-1,,6,1
+1990,2A,Northeast-AA,3-0,,3,0
+1990,1A,Brooklyn Park,2-0,,2,0
+1991,4A,Chesapeake-AA,6-0,,6,0
+1991,3A,North Carroll,5-4,,5,4
+1991,2A,Northeast-AA,1-0,,1,0
+1991,1A,North Caroline,3-0,,3,0
+1992,4A,Chesapeake-AA,2-0,,2,0
+1992,3A,Calvert,7-1,,7,1
+1992,2A,Damascus,5-1,,5,1
+1992,1A,Bohemia Manor,10-3,,10,3
+1993,4A,Chesapeake-AA,1-0,(8 inns.),1,0
+1993,3A,Calvert,3-2,,3,2
+1993,2A,North East-Cec,5-3,,5,3
+1993,1A,Col. Richardson,6-3,,6,3
+1994,4A,Northern-Cal,10-0,,10,0
+1994,3A,Thomas Johnson,8-2,,8,2
+1994,2A,Damascus,6-1,,6,1
+1994,1A,Bohemia Manor,13-2,,13,2
+1995,4A,Northern-Cal,1-0,,1,0
+1995,3A,McDonough,6-4,,6,4
+1995,2A,Parkside,3-2,,3,2
+1995,1A,Bohemia Manor,4-2,,4,2
+1996,4A,Northern-Cal,4-0,,4,0
+1996,3A,McDonough,11-0,,11,0
+1996,2A,Walkersville,4-2,,4,2
+1996,1A,Col. Richardson,8-1,,8,1
+1997,4A,Calvert,1-0,,1,0
+1997,3A,McDonough,4-0,,4,0
+1997,2A,Northeast-AA,6-5,,6,5
+1997,1A,Rising Sun,5-0,(8 inns.),5,0
+1998,4A,Glen Burnie,3-1,,3,1
+1998,3A,Calvert,6-4,(10),6,4
+1998,2A,McDonough,2-0,,2,0
+1998,1A,Rising Sun,4-3,,4,3
+1999,4A,Gaithersburg,1-0,(8 inns.),1,0
+1999,3A,Northeast-AA,9-0,,9,0
+1999,2A,Walkersville,2-1,,2,1
+1999,1A,Allegany,9-1,,9,1
+2000,4A,North County,12-0,(5 inns.),12,0
+2000,3A,Thomas Stone,1-0,,1,0
+2000,2A,Easton,2-1,,2,1
+2000,1A,Rising Sun,2-1,(8 inns.),2,1
+2001,4A,Westminster,1-0,,1,0
+2001,3A,Northern-Cal,4-0,,4,0
+2001,2A,North Caroline,10-0,(5 inns.),10,0
+2001,1A,Southern Garrett,5-0,,5,0
+2002,4A,North County,12-6,,12,6
+2002,3A,Thomas Stone,6-2,,6,2
+2002,2A,Easton,9-2,,9,2
+2002,1A,Southern Garrett,2-0,,2,0
+2003,4A,North County,1-0,,1,0
+2003,3A,Severna Park,1-0,,1,0
+2003,2A,North Caroline,1-0,(8 inns.),1,0
+2003,1A,Rising Sun,5-2,,5,2
+2004,4A,Westminster,4-2,,4,2
+2004,3A,Fallston,3-1,(8 inns.),3,1
+2004,2A,Easton,2-0,,2,0
+2004,1A,Beall,2-0,,2,0
+2005,4A,North County,4-2,,4,2
+2005,3A,Huntingtown,6-1,,6,1
+2005,2A,Calvert,5-0,,5,0
+2005,1A,North Caroline,15-2,,15,2
+2006,4A,C. M. Wright,4-3,,4,3
+2006,3A,Huntingtown,1-0,(5 inns.),1,0
+2006,2A,Calvert,2-1,(9 inns.),2,1
+2006,1A,Catoctin,4-0,,4,0
