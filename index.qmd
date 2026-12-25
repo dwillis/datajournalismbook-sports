@@ -106,6 +106,7 @@ There's some things you should know about it:
 -   Getting data from APIs: Census
 -   Visualizing for reporting: Basics
 -   Visualizing for reporting: Publishing
+-   Geographic data basics
 -   Basic data scraping
 -   Text analysis basics
 -   Basic statistics

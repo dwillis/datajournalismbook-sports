@@ -26,7 +26,7 @@ options(scipen=999)
 
 -   wbb_rosters_2025_26.csv (rosters for 2025-26 women's college basketball teams, from the Sports Roster Data project)
 -   md_wagering_2022_2026.csv (every monthly sports wagering report from the Maryland Lottery and Gaming Control Agency, from the launch of legal betting in November 2022 through October 2026, combined into one file)
--   wbb_players_by_county_2025_26.csv (the number of 2025-26 women's college basketball players from each U.S. county, based on their hometowns)
+-   wbb_players_by_county_2025_26.csv (2025–26 player counts by the county assigned to each roster hometown, regardless of high school or college location)
 
 You will need to use `clean_names()` on the wagering data, whose column names came straight from the agency's spreadsheets. You also will need to turn its `month` column, which is text like "November 2022", into a real date. Look at the lubridate functions we've used before: `ymd()` works on text with a year, month and day in that order. Is there one for text with just a month and a year?
 
@@ -71,13 +71,13 @@ knitr::include_graphics("https://www.mathsisfun.com/data/images/scatter-ice-crea
 
 We're going to use a scatterplot a little differently, to get a visual sense of two key variables:
 
-Our question is: does the median household income in a Maryland county have any relationship to how many college basketball players it produces for its size?
+Our question is: does the median household income in a Maryland county have any relationship to its rate of players identified by hometown?
 
 To answer this question, do the following:
 
 1.  Filter the county player data to Maryland counties only.
 2.  Get data from the Census Bureau showing median household income and total population for Maryland counties using tidycensus. Using `output = "wide"` will put both variables in the same row.
-3.  Join those two dataframes on their FIPS/GEOID columns, starting with the Census dataframe. Remember from the Census chapter that the player data doesn't include counties with no players, and that the two columns may not be the same type. Then calculate the number of players per 10,000 people.
+3.  Join those two dataframes on their FIPS/GEOID columns, starting with the Census dataframe. Make the key types match. Keep all 24 jurisdictions and replace missing counts with zero after checking the join. Each zero means no players were identified by hometown. Then calculate the number of players per 10,000 people.
 4.  Make a scatterplot showing median income and players per 10,000 people.
 5.  Give it an appropriate title, source, and x and y axis titles.
 6.  Add a label for each point that shows the county name using geom_text() - see some examples of its use at <https://ggplot2.tidyverse.org/reference/geom_text.html#ref-examples>. Try to make the names as easy to read as possible by avoiding overlap.
@@ -96,7 +96,7 @@ Using the roster data, create a histogram showing the distribution of player hei
 
 -   A clear title that states the main idea/finding
 -   Good labels for the x & y axis and a caption for the source, which is the Sports Roster Data project.
--   A reasonable bin width. Try at least two different values for `binwidth` and settle on one that tells the clearest story. The binwidth should not be outside the range of actual values for height, and should be on the lower end of that range.
+-   A reasonable bin width. Try at least two different values for `binwidth` and settle on one that tells the clearest story. Bin width is the span of one bar in inches. Try widths of 1 and 2 inches, for example.
 
 In the answer space below, describe the shape of the distribution. Where do most players cluster? Are there outliers? Some players don't have a height listed: how did ggplot handle them, and how would you know? Bonus: try making the histogram for Division I players only, and then for Division III. What changes?
 

@@ -59,7 +59,7 @@ Source: Maryland Lottery and Gaming monthly sports wagering workbooks, mdgaming.
 | File | Notes | Planned chapters |
 |---|---|---|
 | `wbb_hometowns_geocoded.csv` | 6,700 distinct U.S. hometowns from the 2025-26 rosters. 6,213 matched the 2024 Census Gazetteer (places, then county subdivisions); 487 were geocoded with ArcGIS. 6,683 have a county from TIGER 2023. **13 have `flag_state_mismatch`**, mostly upstream `state_clean` errors: "W VA" → VA, "SACRAMENTO, SC", "BETHESDA, MA". Fix those in the roster repo. | census, Datawrapper choropleth, GIS |
-| `md_schools_wbb.csv` | 115 Maryland schools (NCES public and private school locations) that produced at least one 2025-26 player. 249 of the 343 Maryland players were matched. Most unmatched schools are out of state (e.g., Archbishop Carroll in DC, Bishop Ireton in Virginia); the full list is in `_prep/raw/nces/md_unmatched_high_schools.csv`. | GIS (points, spatial join) |
+| `md_schools_wbb.csv` | 115 Maryland schools (NCES public and private school locations) with a 2025–26 roster match. Of 367 players with Maryland hometowns, 343 had a standardized high school entry and 249 matched a Maryland school. Players with out-of-state hometowns were excluded. Most unmatched schools are out of state (e.g., Archbishop Carroll in DC, Bishop Ireton in Virginia); the full list is in `_prep/raw/nces/md_unmatched_high_schools.csv`. | GIS (points, spatial join) |
 | `labs/lab_12/data/pg_schools.csv` | 257 Prince George's County public and private schools: street address, sector, level (derived from the name), NCES locale and `wbb_players`, the number of 2025-26 college players matched to the school (50 players at 17 schools; McNamara and Seton have 10 each). No coordinates, so students geocode them. Replaces `pg_churches.csv`. The Census geocoder misses 18 schools, including Pallotti and Suitland; retrying with OSM leaves 4, and nothing lands outside the county. MPSSAA classification was not available, so sector and player counts serve as the categories. | lab_12 geocoding |
 
 ### PDFs (`pdfs/`, extracted from the MPSSAA record books in `~/code/maryland-high-schools/pdfs/`)
@@ -87,7 +87,7 @@ For the Census chapter (Unit 7). 2025-26 U.S. players, all divisions. FIPS codes
 | File | What it is | Rows |
 |---|---|---|
 | `wbb_players_by_state_2025_26.csv` | state_code, state_name, state_abbr, players, d1/d2/d3_players, players_in_state (play for a school in their home state). Includes DC and Puerto Rico | 54 |
-| `wbb_players_by_county_2025_26.csv` | fips, county_name, state_name, state_abbr, players, d1_players, from `wbb_hometowns_geocoded.csv` (state-mismatch geocodes excluded). Counties with no players are absent, so Maryland has 20 of 24; Baltimore County is undercounted because "Baltimore" hometowns geocode to the city | 1,806 |
+| `wbb_players_by_county_2025_26.csv` | fips, county_name, state_name, state_abbr, players, d1_players, from `wbb_hometowns_geocoded.csv` (state-mismatch geocodes excluded). Counties with no identified hometown matches are absent, so Maryland has 366 players in 20 of 24 jurisdictions; Baltimore County is undercounted because "Baltimore" hometowns geocode to the city | 1,806 |
 
 ### Season averages (`_prep/wbb_season_averages.R`)
 | File | What it is | Rows |
@@ -107,7 +107,7 @@ Team names: `_prep/wbb_team_name_xwalk_2025_26.csv` links roster team names to S
 ### GIS unit (`_prep/unit10_gis.R`)
 | File | What it is | Rows |
 |---|---|---|
-| `md_hs_players.csv` | `md_schools_wbb.csv` without coordinates (students connect schools to places by zip code) plus `county_fips`: nces_id, school, sector, street, city, zip, county, county_fips, locale_label, players. Zip codes that touch Prince George's County also catch 13 players from schools in four neighboring counties, which the chapter uses as a lesson about `st_intersects` | 115 |
+| `md_hs_players.csv` | `md_schools_wbb.csv` without coordinates (students connect schools to places by zip code) plus `county_fips`: nces_id, school, sector, street, city, zip, county, county_fips, locale_label, players. Zip codes that touch Prince George's County also catch 13 players from schools in four neighboring counties, which the chapter uses as a lesson about `st_intersects`. Filter schools by county and ZIP pieces by the county FIPS in characters 2–6 of `ZIPCODE2` before mapping | 115 |
 | `md_players_by_hs_county.csv` | Players and schools by the county of the high school, with names spelled the way `str_to_title()` leaves the Census names ("Baltimore City"). 18 counties; the other 6 had no matched player | 18 |
 
 `md_high_schools.csv` (class of 2020 graduates and college enrollment by public high school) is reused in lab_10 Q3.
@@ -117,12 +117,12 @@ FEC bulk individual-contribution files, 2016–2026 cycles. Rows were pre-filter
 
 | File | What it is | Rows |
 |---|---|---|
-| `pro_sports_contribs.csv` | One row per contribution: cycle, contributor, city, state, zip (text, 5 digits), employer as reported, occupation, date, amount, cmte_id, transaction type, sub_id. About $48M in total | 19,770 |
+| `pro_sports_contribs.csv` | 2016–2026 reporting cycles, including 9,839 positive amounts of $200 or less. One row per record: cycle, contributor, city, state, zip (text, 5 digits), employer as reported, occupation, date, amount, cmte_id, transaction type, sub_id. About $48M in total | 19,770 |
 | `pro_teams.csv` | Lookup from the employer string as reported to team, league, womens, team city and state. One team has many spellings; no employer string appears twice | 489 (163 teams + 7 leagues) |
 | `pro_teams_list.csv` | One row per team in all seven leagues (185): team, league, womens, city, state. For the anti-join in merging.qmd (teams with no employee donors: 29, including 15 of 31 women's teams) | 185 |
 | `fec_committees.csv` | Recipient committees: cmte_id, name, type, designation, party, linked candidate. Every contribution joins | 1,507 |
 
-lab_06 Q6 finds donors who gave to both parties (59, including Roger Goodell, Adam Silver and Jed York) in place of the planned team-owners overlap, so no `team_owners.csv` is needed. Notes for teaching: party is blank for most PACs and super PACs. One family (Houston Texans, about $12M) dominates the dollar totals, so count donors as well as dollars. WNBA and NWSL employers account for only about 170 contributions, which is the honest answer to "is women's-league giving different?" Unmatched spellings (typos such as "NEW YOEK METS") are left out on purpose, as anti-join material.
+lab_06 Q6 finds name/state pairs associated with both parties (59, including Roger Goodell, Adam Silver and Jed York) in place of the planned team-owners overlap, so no `team_owners.csv` is needed. Notes for teaching: party is blank for most PACs and super PACs. One family (Houston Texans, about $12M) dominates the dollar totals, so count donors as well as dollars. WNBA and NWSL employers account for only about 170 contributions, which is the honest answer to "is women's-league giving different?" Unmatched spellings (typos such as "NEW YOEK METS") are left out on purpose, as anti-join material.
 
 ### Press conference transcripts (`_prep/asap_scrape.py`, `_prep/pressers_build.R`)
 Transcripts © [ASAP Sports](https://www.asapsports.com/); credit them wherever the data is used. On 2026-12-08 we decided to bundle them for class use, following the precedent of the sermons corpus they replace. `asap_scrape.py` walks the basketball year pages for 2018–2026, keeps events with WOMEN plus NCAA or BIG TEN in the title and caches every page in `_prep/raw/asap/pages/` (about 3,300 pages, fetched 1.5 seconds apart). It writes `_prep/raw/asap/pressers_turns.csv`, with one row per answer; questions and the moderator are dropped. Rerunning it re-parses the cache without new requests. The `_prep/raw/asap/` folder is not tracked in git, so in a fresh clone the script fetches the pages again. Pages from 2018–2020 separate turns with `<br/>`, not `<p>`.

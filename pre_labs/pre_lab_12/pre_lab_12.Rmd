@@ -11,6 +11,8 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # Scraping data with Rvest
 
+This notebook accompanies Chapter 23 on scraping. Lab 12 uses a separate school directory and builds on the maps in Pre-lab 10 and Chapter 22. You won't need to bring your scraped data into that lab.
+
 Sometimes, organizations put data online on a page or in a searchable database. And when you ask them for a copy of the data underneath the website, they say no.
 
 Why? Because they have a website. That's it. That's their reason. They say they don't have to give you the data because they've already given you the data, never mind that they haven't given it to you in a form you can actually load into R with ease.

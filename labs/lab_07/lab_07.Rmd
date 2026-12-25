@@ -54,7 +54,7 @@ You'll also need to load the list of American Community Survey variables from th
 ```{r}
 ```
 
-**Q2** Now let's join that data with the women's college basketball player data. Load `wbb_players_by_county_2025_26.csv` from your data folder (it counts 2025-26 players from the U.S. by home county) and filter it for Maryland counties. You'll also need each county's total population from the ACS (`B01003_001`) to calculate players per 10,000 people. Join the player data to your education data -- keeping every county, even the ones with no players, and replacing their missing player counts with zero. Look at the top 5 counties by educational attainment and the bottom 5. How do their players per 10,000 people compare? Write a sentence describing what you see.
+**Q2** Now let's join that data with the women's college basketball player data. Load `wbb_players_by_county_2025_26.csv` from your data folder (it counts 2025–26 players by the county we could assign to their listed hometown, regardless of where they attended high school or college) and filter it for Maryland counties. You'll also need each county's total population from the ACS (`B01003_001`) to calculate players per 10,000 people. Join the player data to your education data -- keeping all 24 jurisdictions. Once the FIPS codes match, fill missing counts with zero, meaning no players identified by hometown. Look at the top 5 counties by educational attainment and the bottom 5. How do their players per 10,000 people compare? Write a sentence describing what you see.
 
 **A2**
 
@@ -75,7 +75,7 @@ You'll also need to load the list of American Community Survey variables from th
 ```{r}
 ```
 
-**Q5** Let's compare player production and income across all states. Get state-level median household income and total population from the ACS and join it with the state-level player data (`wbb_players_by_state_2025_26.csv`). Remember you'll need to make the FIPS codes match in format, as we did in the pre_lab.
+**Q5** Let's compare listed home states and income across the 50 states and D.C., excluding territories. Get state-level median household income and total population from the ACS and join it with the state-level player data (`wbb_players_by_state_2025_26.csv`). Remember you'll need to make the FIPS codes match in format, as we did in the pre_lab.
 
 Calculate players per 100,000 people and arrange the states by that rate. Among the 10 states with the highest rates, what is the average median household income? Among the 10 states with the lowest rates, what is the average? What regional patterns do you notice in each group? What other explanations, besides income, might there be for the difference?
 

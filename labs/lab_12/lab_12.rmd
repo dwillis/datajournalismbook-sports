@@ -10,7 +10,9 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 
 ## Introduction
 
-In this notebook we'll take a CSV of every public and private school in Prince George's County, Maryland, use free geocoding services to convert their street addresses into latitude/longitude coordinates, and then plot them on a map with `ggplot2`. Along the way we'll answer a sports question: which of the county's high schools sent players to college women's basketball teams in 2025-26, and where are they?
+This lab builds on Pre-lab 10 and Chapter 22, Geographic data basics. Pre-lab 12 covers scraping separately. The school data you need here is in this lab's data folder.
+
+In this notebook we'll take a CSV of every public and private school in Prince George's County, Maryland, use free geocoding services to convert their street addresses into latitude/longitude coordinates, and then plot them on a map with `ggplot2`. Along the way we'll answer a sports question: where are the county schools we could match to players on 2025–26 women's college basketball rosters?
 
 We'll use **`tidygeocoder`**, which can talk to many geocoding services with the same function. We'll start with the **U.S. Census Bureau's geocoder**, which is free, needs no API key and can handle a whole batch of addresses at once. For addresses the Census geocoder can't find, we'll try OpenStreetMap's **Nominatim** service, which is also free but asks users to send no more than 1 request per second — `tidygeocoder` handles that rate-limiting automatically.
 
@@ -39,7 +41,7 @@ schools <- read_csv("data/pg_schools.csv")
 glimpse(schools)
 ```
 
-The data comes from the National Center for Education Statistics, which keeps a directory of public and private schools. Each row is a school, with its `sector` (public or private), a `level` we derived from the school's name, its street address and NCES's `locale` category. The `wbb_players` column is the number of players on 2025-26 college women's basketball rosters who listed that school as their high school, from the Sports Roster Data project.
+The data comes from the National Center for Education Statistics, which keeps a directory of public and private schools. Each row is a school, with its `sector` (public or private), a `level` we derived from the school's name, its street address and NCES's `locale` category. The `wbb_players` column counts 2025–26 Sports Roster Data players with a Maryland hometown whose listed high school we could match to this school. We map the school's address. Players can live elsewhere, and those with out-of-state hometowns were outside the match. A zero means no identified matches.
 
 The address is split across four columns, and it isn't consistent: the private school names and addresses are in all capital letters, the public ones aren't, and some cities are abbreviated ("FT WASHINGTON"). We'll need to put the address together before sending it to a geocoder.
 
@@ -197,9 +199,9 @@ ggplot() +
   )
 ```
 
-## Where do the county's college players come from?
+## Where are the schools with matched players?
 
-Now the sports question. Let's keep only the high schools -- plus any other school that produced a 2025-26 college player, since a few schools that teach high school grades don't have "High" in their names -- color them by sector and size them by the number of players. We'll label the schools with at least two players.
+Now the sports question. Let's keep only the high schools -- plus any other school with a roster match, since a few schools that teach high school grades don't have "High" in their names -- color them by sector and size them by the number of players. We'll label the schools with at least two players.
 
 ```{r fig.width=10, fig.height=9}
 hs_map <- schools_map |>
@@ -220,8 +222,8 @@ ggplot() +
   scale_color_brewer(palette = "Set1", name = "Sector") +
   scale_size_continuous(range = c(1.5, 8), name = "2025-26 college players") +
   labs(
-    title    = "Prince George's County high schools and the college players they produced",
-    subtitle = "Players on 2025-26 college women's basketball rosters, by high school",
+    title    = "Matched players at Prince George's County schools",
+    subtitle = "2025–26 women's college basketball rosters with Maryland hometowns",
     caption  = "Source: NCES; Sports Roster Data project; basemap from mdmaps",
     x = NULL, y = NULL
   ) +
@@ -263,8 +265,8 @@ ggplot() +
 A few things worth following up on once the data is mapped:
 
 - Which addresses failed to geocode with the Census geocoder, and why? Did OpenStreetMap fix them all? Look up one that still failed: is the address wrong, or is something else going on (a suite number, a military base)?
-- Private schools make up only a handful of the county's high schools. How many of the county's 2025-26 college players came from them, and how many from public schools? What might explain the difference?
-- Do the schools that produce college players cluster in one part of the county? How does that pattern compare to where the county's schools cluster overall?
+- Using `schools` so geocoding failures don't affect your totals, how many players matched private schools and how many matched public schools? What might explain the difference?
+- Do the schools with player matches cluster in one part of the county? How does that pattern compare to where the county's schools cluster overall?
 - Remember that this data only counts players whose high school we could match to an NCES school. What kinds of players or schools might be missing, and how would you find them?
 
 ANSWER HERE

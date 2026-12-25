@@ -9,7 +9,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Chapter 29
+## Chapter 22 — Geographic data basics
 
 Up to now, we've been looking at patterns in data for what is more than this, or what's the middle look like. We've calculated metrics like per capita rates, or looked at how data changes over time.
 
@@ -21,10 +21,10 @@ Go to the console and install it with `install.packages("sf")`
 
 To understand geographic queries, you have to get a few things in your head first:
 
-1.  Your query is using planar space. Usually that's some kind of projection of the world. If you're lucky, your data is projected, and the software will handle projection differences under the hood without you knowing anything about it.
-2.  Projections are cartographers making opinionated decisions about what the world should look like when you take a spheroid -- the earth isn't perfectly round -- and flatten it. Believe it or not, every state in the US has their own geographic projection. There's dozens upon dozens of them.
-3.  Geographic queries work in layers. In most geographic applications, you'll have multiple layers. You'll have a boundary file, and a river file, and a road file, and a flood file and combined together they make the map. But you have to think in layers.
-4.  See 1. With layers, they're all joined together by the planar space. So you don't need to join one to the other like we did earlier -- the space has done that. So you can query how many X are within the boundaries on layer Y. And it's the plane that holds them together.
+1. A coordinate reference system (CRS) tells us how to interpret coordinates. They might be longitude and latitude in degrees or positions on a projected grid in meters or feet.
+2. A projection flattens the earth onto a map. Every projection distorts something, so choose one suited to the distances or areas you want to compare.
+3. Think in layers. We can draw schools, ZIP code areas and county boundaries on one map.
+4. Displaying layers doesn't join their data. For a spatial join, we'll put the layers in the same CRS and specify how features should match.
 
 ```{r, echo=FALSE}
 knitr::include_graphics("images/geolayers.jpg")
@@ -44,7 +44,7 @@ library(sf)
 library(janitor)
 ```
 
-First: an aside on geographic data. There are many formats for geographic data, but data type you'll see the most is called the shapefile. It comes from a company named ERSI, which created the most widely used GIS software in the world. For years, they were the only game in town, really, and the shapefile became ubiquitous, especially so in government and utilities.
+One common format for geographic data is the shapefile, developed by Esri.
 
 More often than not, you'll be dealing with a shapefile. But a shapefile isn't just a single file -- it's a collection of files that combined make up all the data that allow you to use it. There's a .shp file -- that's the main file that pulls it all together -- but it's important to note if your shapefiles has a .prj file, which indicates that the projection is specified. You also might be working with a GeoDatabase, or a .gdb file. That's a slightly different, more compact version of a Shapefile.
 
@@ -64,9 +64,9 @@ md_zips <- st_read("data/md_zips/BNDY_ZIPCodes11Digit_MDP.shp")
 glimpse(md_zips)
 ```
 
-This looks like a normal dataframe, and mostly it is. We have one row per zipcode, and each column is some feature of that zip code: the fipscode, name and more. What sets this data apart from other dataframes we've used is the last column, "geometry", which is of a new data type. It's not a character or a number, it's a "Multipolygon", which is composed of multiple longitude and latitude values. When we plot these on a grid of latitude and longitude, it will draw those shapes on a map.
+The geometry column stores the shapes of the ZIP code areas. Each multipolygon can include several separate pieces. Look at the CRS printed by `st_read()` to see what the coordinates mean.
 
-Let's look at these zip codes We have 526 of them, according to this data.
+Let's look at the ZIP code areas in this file.
 
 ### Task: Run code
 
@@ -76,7 +76,7 @@ Let's look at these zip codes We have 526 of them, according to this data.
 View(md_zips)
 ```
 
-But where in Maryland are these places? We can simply plot them on a longitude-latitude grid using ggplot and geom_sf.
+Where are these areas in Maryland? Let's draw them with `geom_sf()`.
 
 ### Task: Run code
 
@@ -89,7 +89,7 @@ md_zips |>
   theme_minimal()
 ```
 
-Each shape is a zip code, with the boundaries plotted according to its degrees of longitude and latitude.
+Each shape represents a ZIP code area in the state's boundary file.
 
 If you know anything about Maryland, you can pick out the geographic context here. You can basically see where Baltimore is and where the borders of the District of Columbia touch Maryland. But this map is not exactly ideal. It would help to have a county map layered underneath of it, to help make sense of the spatial nature of this data.
 
@@ -118,14 +118,14 @@ Now, let's use the counties() function from tigris to pull down a shapefile of a
 
 ```{r}
 
-counties <- counties()
+counties <- tigris::counties(year = 2024)
 
 glimpse(counties)
 ```
 
 This looks pretty similar to our places shapefile, in that it looked mostly like a normal dataframe with the exception of the new geometry column (this time called `geometry`, which is pretty common).
 
-This county shapefile has all 3233 U.S. counties. We only want the Maryland counties, so we're going to filter the data to only keep Maryland counties. There is no STATE column, but there is a STATEFP column, with each number representing a state. Maryland's FP number is 24.
+The file includes counties and county equivalents, including Baltimore City. Maryland's state FIPS code is "24", so we'll filter on `STATEFP`.
 
 ### Task: Run code
 
@@ -169,7 +169,9 @@ ggplot() +
 
 Notice the subtle differences at the boundaries?
 
-Now let's do something more interesting with geographic data. We have a list of the Maryland high schools that produced at least one 2025-26 women's college basketball player, matched to the federal government's directory of public and private schools. We're going to figure out which of those schools are in Prince George's County -- and then map them. Our school data happens to have a county column, but lots of data doesn't: plenty of records have an address or a zip code and nothing else. So let's pretend we don't have it, and figure out which zip codes are in Prince George's County.
+Let's find Maryland high schools connected to 2025–26 women's college basketball players. We started with players with Maryland hometowns, then matched their listed high schools to Maryland schools in the federal directory. That leaves out players from other states who attended Maryland schools and players whose schools we couldn't match. We're mapping the **school's location** here. A player's hometown and college can each be somewhere else.
+
+The file already gives us each school's county. Let's pretend we have only ZIP codes, then use the county column to check our work.
 
 This is where the power of geographic data comes in. We already have a zip code shapefile with the geographic boundaries of each zip code, and we can get the geographic boundary of Prince George's County from our county data. Using a **spatial join**, we can find which zip codes overlap with Prince George's County -- no county column needed. The geography itself connects the two datasets.
 
@@ -183,7 +185,7 @@ md_schools <- read_csv("data/md_hs_players.csv")
 glimpse(md_schools)
 ```
 
-This is a dataframe of 115 Maryland high schools, public and private, from the National Center for Education Statistics, with a `players` column counting how many 2025-26 college players listed that school on their roster. Notice the `zip` column -- that's the 5-digit zip code we can use to connect this data to our zip code shapefile.
+The 115 schools in the file have 249 matched players. The `zip` column gives us the school's mailing ZIP code.
 
 ### Task: Use a spatial join to find Prince George's County zip codes
 
@@ -231,21 +233,26 @@ pg_schools |>
   summarise(schools = n(), players = sum(players))
 ```
 
-Not every school is in Prince George's County! `st_intersects` keeps any zip code that touches the county at all, including zip codes that straddle the line or just share a border with it. So our "Prince George's County" zip codes reach into Montgomery, Anne Arundel, Charles and Calvert counties. Zip codes are drawn by the Postal Service to deliver mail, not to follow county lines. When you use them to stand in for a county, you'll catch some places that aren't in it, and you should say so -- or use a more precise method, like geocoding addresses into points, which we'll do later in the course.
+The ZIP search also found schools in neighboring counties. A polygon that merely touches the county can qualify, and a ZIP code can cross the county line.
 
 ### Task: Count players per zip code
 
-Now let's add up the players from the schools in each zip code and join that count back to the zip code shapefile. This will let us make a choropleth map -- where the color of each zip code represents the number of players from schools in it.
+We'll keep only schools in Prince George's County and count their players by ZIP. We also need to check the map itself. Maryland's file splits a ZIP that crosses counties into pieces. Joining the count to every piece would repeat it. In this file, characters 2–6 of `ZIPCODE2` give the county FIPS code. We'll keep the piece whose code matches the county's `GEOID` and check that the player total agrees with our school count.
 
 **Task** Run the following code. Describe the output in the space below. **Answer**
 
 ```{r}
 pg_player_counts <- pg_schools |>
+  filter(county == "Prince George's County") |>
   group_by(zip) |>
   summarise(player_count = sum(players))
 
 pg_players_sf <- pg_zips |>
-  left_join(pg_player_counts, by = c("ZIPCODE1" = "zip"))
+  filter(substr(ZIPCODE2, 2, 6) == GEOID) |>
+  left_join(pg_player_counts, by = c("ZIPCODE1" = "zip"), relationship = "one-to-one")
+
+anti_join(pg_player_counts, st_drop_geometry(pg_players_sf), join_by(zip == ZIPCODE1))
+sum(pg_players_sf$player_count, na.rm = TRUE)
 
 pg_players_sf
 ```
@@ -262,18 +269,18 @@ ggplot() +
   geom_sf(data=pg_players_sf, aes(fill=player_count)) +
   scale_fill_viridis_b(option="magma") +
   theme_minimal() +
-  labs(title="College Basketball Players by High School Zip Code",
-       subtitle="Prince George's County zip codes, 2025-26 rosters",
+  labs(title="Matched players by high school ZIP code",
+       subtitle="Prince George's County schools, 2025-26 rosters",
        fill="Number of\nPlayers")
 ```
 
-You should see the outline of Prince George's County with each zip code colored according to how many players came from its schools. Most zip codes are gray: they have no school that produced a player this season, so the join left their count as NA. The players are concentrated in a handful of zip codes, and the darkest ones are home to private schools with strong basketball programs. Look at the map's edges, too: some colored zip codes are mostly outside the county line. That's the `st_intersects` issue from above.
+Gray means no matched player at a county school in that ZIP code. The lightest areas on the magma scale have the largest counts.
 
 This is a common pattern in data journalism: using spatial joins to connect non-geographic data (like our list of schools) to geographic boundaries, and then mapping the results as a choropleth. The key insight is that you don't always need latitude and longitude coordinates to map data -- sometimes a shared geographic identifier like a zip code, combined with a shapefile, is enough.
 
-## Chapter 21
+## County rates with Census data (Chapters 19 and 22)
 
-In the previous chapter, we looked at players from Prince George's County high schools by zip code. Now let's zoom out and look at which Maryland counties produce the most college basketball players for their size, using a choropleth map -- a map where the color of each geographic area represents a data value.
+In the previous section, we looked at players from Prince George's County high schools by zip code. Now let's zoom out and look at which Maryland counties produce the most college basketball players for their size, using a choropleth map -- a map where the color of each geographic area represents a data value.
 
 First, let's load the libraries we'll need. We're also going to load tidycensus and set an API key for tidycensus.
 
@@ -288,9 +295,9 @@ library(janitor)
 library(tidycensus)
 ```
 
-For the rest of this chapter, we're going to work on building a map that will help us gain insight into geographic patterns in where Maryland's college basketball players come from. What geographic patterns can we identify?
+Which counties have the most matched players at local schools relative to population?
 
-First, we'll load a file with the number of 2025-26 players and the number of schools that produced them, by the county where each player went to high school. We'll also get population data for each county using tidycensus. The variable for total population is B01001_001.
+We'll use the 2025–26 school matches grouped by the school's county. Our denominator is total county population from the 2023 five-year ACS (`B01001_001`). These rates describe school locations, even when players commute across county lines.
 
 ### Task: Run code
 
@@ -363,6 +370,9 @@ Now we can join them. We'll need to make sure the county names match. Notice tha
 **Task** Run the following code. Describe the output in the space below. **Answer**
 
 ```{r}
+anti_join(md_county_players, st_drop_geometry(md_county_population),
+          join_by(`County Name` == county)) |> nrow()
+
 md_pop_with_players <- md_county_population |>
   left_join(md_county_players, join_by(county == `County Name`))
 
@@ -378,13 +388,13 @@ Our final step before visualization, let's calculate the number of players per 1
 ```{r}
 md_pop_with_players <- md_county_population |>
   left_join(md_county_players, join_by(county == `County Name`)) |>
-  mutate(rate = Players/population*10000) |>
+  mutate(Players = replace_na(Players, 0), rate = Players/population*10000) |>
   arrange(desc(rate))
 
 md_pop_with_players
 ```
 
-Let's take a look at the result of this table. The top of the list is a surprise: Dorchester County, on the Eastern Shore, has the highest rate, even though it produced only three players. That's the thing about rates for small places: a single player can move a county up or down the list. Prince George's County, which produced the most players, is near the top, too. And at the bottom are six counties with NA for the rate, because they had no players in our data. Is NA the right answer for them, or should it be zero? (Think about what we did about that in the Census chapter.)
+Dorchester County leads with just three matched players. Prince George's County has the most matches overall. Six counties have no school matches. We counted those as zero after checking the county names. What does that zero tell us, and what could be missing?
 
 Okay, now let's visualize. We're going to build a choropleth map, with the color of each county -- the fill -- set according to the number of players per 10K population on a color gradient.
 
@@ -404,7 +414,7 @@ ggplot() +
   theme_minimal()
 ```
 
-This map is okay, but the color scale makes it hard to draw fine-grained differences. Let's try applying the magma color scale we learned in the last chapter.
+This map is okay, but the color scale makes it hard to draw fine-grained differences. Let's try applying the magma color scale from the ZIP code map.
 
 ### Task: Run code
 
@@ -419,7 +429,7 @@ ggplot() +
 
 The highest ranking counties stand out nicely in this version, but it's still hard to make out fine-grained differences between other counties.
 
-So let's change the color scale to a "log" scale, which will help us see those differences a bit more clearly.
+So let's change the color scale to a "log1p" scale (the log of one plus the rate, so we can include zero), which will help us see those differences a bit more clearly.
 
 ### Task: Run code
 
@@ -429,5 +439,5 @@ So let's change the color scale to a "log" scale, which will help us see those d
 ggplot() +
   geom_sf(data=md_pop_with_players, aes(fill=rate)) +
   theme_minimal() +
-  scale_fill_viridis_b(option="magma",trans = "log")
+  scale_fill_viridis_b(option="magma",trans = "log1p")
 ```

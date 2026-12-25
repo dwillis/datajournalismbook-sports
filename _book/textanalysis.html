@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>23&nbsp; An intro to text analysis – Data Journalism with R and the Tidyverse</title>
+<title>24&nbsp; An intro to text analysis – Data Journalism with R and the Tidyverse</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -120,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./textanalysis.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./textanalysis.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -273,32 +273,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./geographic-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Geographic data basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
   <a href="./rvest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./textanalysis.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basicstats.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ai_and_llms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./writingwithdata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
   </div>
 </li>
     </ul>
@@ -311,12 +317,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#comparing-across-teams" id="toc-comparing-across-teams" class="nav-link active" data-scroll-target="#comparing-across-teams"><span class="header-section-number">23.1</span> Comparing across teams</a></li>
-  <li><a href="#going-beyond-a-single-word" id="toc-going-beyond-a-single-word" class="nav-link" data-scroll-target="#going-beyond-a-single-word"><span class="header-section-number">23.2</span> Going beyond a single word</a></li>
-  <li><a href="#comparing-two-coaches" id="toc-comparing-two-coaches" class="nav-link" data-scroll-target="#comparing-two-coaches"><span class="header-section-number">23.3</span> Comparing two coaches</a></li>
-  <li><a href="#nil-the-portal-and-the-money" id="toc-nil-the-portal-and-the-money" class="nav-link" data-scroll-target="#nil-the-portal-and-the-money"><span class="header-section-number">23.4</span> NIL, the portal and the money</a></li>
-  <li><a href="#words-that-mean-two-things" id="toc-words-that-mean-two-things" class="nav-link" data-scroll-target="#words-that-mean-two-things"><span class="header-section-number">23.5</span> Words that mean two things</a></li>
-  <li><a href="#sentiment-analysis" id="toc-sentiment-analysis" class="nav-link" data-scroll-target="#sentiment-analysis"><span class="header-section-number">23.6</span> Sentiment Analysis</a></li>
+  <li><a href="#comparing-across-teams" id="toc-comparing-across-teams" class="nav-link active" data-scroll-target="#comparing-across-teams"><span class="header-section-number">24.1</span> Comparing across teams</a></li>
+  <li><a href="#going-beyond-a-single-word" id="toc-going-beyond-a-single-word" class="nav-link" data-scroll-target="#going-beyond-a-single-word"><span class="header-section-number">24.2</span> Going beyond a single word</a></li>
+  <li><a href="#comparing-two-coaches" id="toc-comparing-two-coaches" class="nav-link" data-scroll-target="#comparing-two-coaches"><span class="header-section-number">24.3</span> Comparing two coaches</a></li>
+  <li><a href="#nil-the-portal-and-the-money" id="toc-nil-the-portal-and-the-money" class="nav-link" data-scroll-target="#nil-the-portal-and-the-money"><span class="header-section-number">24.4</span> NIL, the portal and the money</a></li>
+  <li><a href="#words-that-mean-two-things" id="toc-words-that-mean-two-things" class="nav-link" data-scroll-target="#words-that-mean-two-things"><span class="header-section-number">24.5</span> Words that mean two things</a></li>
+  <li><a href="#sentiment-analysis" id="toc-sentiment-analysis" class="nav-link" data-scroll-target="#sentiment-analysis"><span class="header-section-number">24.6</span> Sentiment Analysis</a></li>
   </ul>
 </nav>
     </div>
@@ -325,7 +331,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></h1>
+<h1 class="title"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></h1>
 </div>
 
 
@@ -496,8 +502,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Those seem like more relevant unique words: “hard,” “proud,” “excited,” “defense,” “tough.” That’s the vocabulary of a coach describing effort and a player thanking her teammates.</p>
-<section id="comparing-across-teams" class="level2" data-number="23.1">
-<h2 data-number="23.1" class="anchored" data-anchor-id="comparing-across-teams"><span class="header-section-number">23.1</span> Comparing across teams</h2>
+<section id="comparing-across-teams" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="comparing-across-teams"><span class="header-section-number">24.1</span> Comparing across teams</h2>
 <p>Raw counts from more than 200 teams mashed together hide the most interesting thing in this data: the teams don’t sound alike. Let’s pick six programs that made deep tournament runs in these years – and Maryland – and split by team. Notice that the team names come from the stats files we’ve used all semester, so UConn is “Connecticut” and LSU is “Louisiana State”:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>big_programs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"South Carolina"</span>, <span class="st">"Connecticut"</span>, <span class="st">"Iowa"</span>, <span class="st">"Louisiana State"</span>, <span class="st">"UCLA"</span>, <span class="st">"Maryland"</span>)</span>
@@ -563,8 +569,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Those are mostly first names and nicknames: “paige” and “azzi” for UConn, “raven” and “zia” for South Carolina, “flau’jae” for LSU. That makes sense – the thing most unique to a team is who is on it – and it’s a good reminder that TF-IDF finds what’s <em>different</em>, which is not always what’s <em>interesting</em>. A reporter who wanted themes rather than names would need to add a list of player names to the stop words, which we could build from the roster data.</p>
 </section>
-<section id="going-beyond-a-single-word" class="level2" data-number="23.2">
-<h2 data-number="23.2" class="anchored" data-anchor-id="going-beyond-a-single-word"><span class="header-section-number">23.2</span> Going beyond a single word</h2>
+<section id="going-beyond-a-single-word" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="going-beyond-a-single-word"><span class="header-section-number">24.2</span> Going beyond a single word</h2>
 <p>The next step in text analysis is using <code>ngrams</code>. An <code>ngram</code> is any combination of words that you specify. Two-word ngrams are called bigrams (bi-grams). Three would be trigrams. And so on.</p>
 <p>The code to make ngrams is similar to what we did above, but involves some more twists.</p>
 <p>This block is going to do the following:</p>
@@ -608,8 +614,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Bigrams give us more nuanced results than single words – we can see phrases that capture framing and context that individual words miss, like the name of an arena or a full player name.</p>
 </section>
-<section id="comparing-two-coaches" class="level2" data-number="23.3">
-<h2 data-number="23.3" class="anchored" data-anchor-id="comparing-two-coaches"><span class="header-section-number">23.3</span> Comparing two coaches</h2>
+<section id="comparing-two-coaches" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="comparing-two-coaches"><span class="header-section-number">24.3</span> Comparing two coaches</h2>
 <p>Dawn Staley of South Carolina and Geno Auriemma of UConn are two of the most successful coaches in the sport, and they’ve met in national championship games. Between them they gave more than 1,500 answers in this data. Do they have different vocabularies?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>two_coaches <span class="ot">&lt;-</span> unique_words <span class="sc">|&gt;</span></span>
@@ -644,8 +650,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Some of that is names again, but not all of it. Staley’s list includes words like “habits,” “elite” and “sacrifice,” and also “black,” which comes from how often she talked about opportunities for Black coaches. Auriemma’s includes “Notre Dame” – UConn’s old rival – and “regionals.” Each of those is a thread a reporter could pull by going back to the full answers.</p>
 </section>
-<section id="nil-the-portal-and-the-money" class="level2" data-number="23.4">
-<h2 data-number="23.4" class="anchored" data-anchor-id="nil-the-portal-and-the-money"><span class="header-section-number">23.4</span> NIL, the portal and the money</h2>
+<section id="nil-the-portal-and-the-money" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="nil-the-portal-and-the-money"><span class="header-section-number">24.4</span> NIL, the portal and the money</h2>
 <p>Few changes have reshaped college sports as fast as the ones that started in July 2021, when the NCAA began allowing athletes to earn money from their name, image and likeness (NIL). The transfer portal, which lets athletes change schools without sitting out a season, opened more widely around the same time, and in 2025 the House v. NCAA settlement let schools share revenue directly with athletes. Coaches and players talk about all of it – and <em>how much</em> they talk about it varies. Let’s dig in.</p>
 <p>We’ll define a vocabulary of words about money and movement and look at it from three angles: which teams use it most, how it moves over time and what two-word phrases surround it.</p>
 <p>First, which teams use this vocabulary most, relative to the total number of words they spoke? A raw count is misleading – South Carolina has far more total words than most teams, because it keeps winning and keeps coming back to the podium, so of course it has more of everything. We want a <em>rate</em>: mentions per 10,000 words. We’ll also limit it to teams with at least 20,000 words, so that one stray mention by a team that lost in the first round doesn’t top the list.</p>
@@ -767,8 +773,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="words-that-mean-two-things" class="level2" data-number="23.5">
-<h2 data-number="23.5" class="anchored" data-anchor-id="words-that-mean-two-things"><span class="header-section-number">23.5</span> Words that mean two things</h2>
+<section id="words-that-mean-two-things" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="words-that-mean-two-things"><span class="header-section-number">24.5</span> Words that mean two things</h2>
 <p>Our money vocabulary has a problem: <strong>ambiguous words</strong>. “Pay” might mean paying players – or it might be the second half of “pay attention,” which coaches say constantly. “House” might mean the House settlement – or “a packed house,” or “my house.” “Collective” might mean an NIL collective, the booster-funded groups that pay athletes – or “a collective effort.” Raw counts can’t tell you which.</p>
 <p>Let’s pull every bigram containing those three words and see what’s actually being said:</p>
 <div class="cell">
@@ -827,8 +833,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>The rate rises in 2020-21 and stays high through 2023-24, then drops in 2024-25, after Clark left for the WNBA. But “attention” has the same problem as “pay” – some of those are coaches telling players to pay attention – and the 2017-18 and 2020-21 seasons have very few Iowa words, so a handful of mentions can swing the rate. Small denominators are a trap in text analysis just as they are in per capita calculations.</p>
 </section>
-<section id="sentiment-analysis" class="level2" data-number="23.6">
-<h2 data-number="23.6" class="anchored" data-anchor-id="sentiment-analysis"><span class="header-section-number">23.6</span> Sentiment Analysis</h2>
+<section id="sentiment-analysis" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="sentiment-analysis"><span class="header-section-number">24.6</span> Sentiment Analysis</h2>
 <p>Another popular use of text analysis is to measure the sentiment of a word – whether it expresses a positive or negative idea – and tidytext has built-in tools to make that possible. We bring in a dataframe of words (called a lexicon) along with their sentiments using <code>get_sentiments</code>. The most common lexicon is called “bing,” which has nothing to do with the Microsoft search engine.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>bing <span class="ot">&lt;-</span> <span class="fu">get_sentiments</span>(<span class="st">"bing"</span>)</span>
@@ -1312,12 +1318,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./rvest.html" class="pagination-link" aria-label="Scraping data with Rvest">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./basicstats.html" class="pagination-link" aria-label="Basic Stats: Linear Regression and The T-Test">
-        <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./basicstats.html" class="pagination-link" aria-label="Basic Stats: Correlation, Regression and T-Tests">
+        <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

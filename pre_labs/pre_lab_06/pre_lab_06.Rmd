@@ -13,9 +13,9 @@ knitr::opts_chunk$set(echo = TRUE)
 
 1.  Review of fifth lab questions/problems.
 2.  Demonstration of combining, pivoting, and joining data
-3.  Always compare row counts before and after a join
+3.  Check row counts and unmatched keys at each join
 
-## Chapter 22
+## Chapter 18 — Combining and joining
 
 ### Task 1: Load libraries and settings
 
@@ -126,7 +126,7 @@ glimpse(handle_long)
 
 More complicated is when you have two separate tables that are connected by a common element or elements. But there's a verb for that, too: `join`.
 
-Our contributions data comes from the Federal Election Commission: donations of more than $200 to federal candidates and committees, 2015 to 2026, by people who said they worked for a team or league in the NFL, NBA, WNBA, MLB, NHL, MLS or NWSL. The `employer` column is whatever the donor wrote down. A lookup table, `pro_teams`, connects every employer spelling to a team, and `fec_committees` has information about the committees that received the money.
+Our Federal Election Commission file covers the 2016–2026 election cycles. We matched the employer listed on each record to a professional sports team or league (NFL, NBA, WNBA, MLB, NHL, MLS or NWSL). A cycle is a reporting period, so check the actual dates before describing a time span. The file includes owners and smaller contributions. Of 19,770 records, 9,839 show a positive amount of $200 or less. We can't see every gift or everyone who works in sports.
 
 ### Task 8: Loading the contribution data
 
@@ -162,11 +162,14 @@ pro_teams |>
 **Task** Run the following code to perform an inner join between the contributions and the team lookup. How many rows does the result have? How does that compare to the number of contributions? Why? **Answer**
 
 ```{r}
+# Each contribution should match at most one lookup row.
+# anti_join() counts here tell us how many had no match.
 contribs_with_teams <- pro_sports_contribs |>
-  inner_join(pro_teams, join_by(employer))
+  inner_join(pro_teams, join_by(employer), relationship = "many-to-one")
 
 nrow(pro_sports_contribs)
 nrow(contribs_with_teams)
+anti_join(pro_sports_contribs, pro_teams, join_by(employer)) |> nrow()
 ```
 
 ### Task 11: Left join
@@ -175,9 +178,10 @@ nrow(contribs_with_teams)
 
 ```{r}
 contribs_full <- contribs_with_teams |>
-  left_join(fec_committees, join_by(cmte_id))
+  left_join(fec_committees, join_by(cmte_id), relationship = "many-to-one")
 
 nrow(contribs_full)
+anti_join(contribs_with_teams, fec_committees, join_by(cmte_id)) |> nrow()
 glimpse(contribs_full)
 ```
 
@@ -212,7 +216,7 @@ teams_without_donors |>
 
 ### Task 14: Analyzing giving by league and party
 
-**Task** Using the joined data, calculate the total amount given by each league's employees to Democratic and Republican committees (`cmte_party`). Which league leans most toward each party? How does women's league giving compare, in dollars and in donors? **Answer**
+**Task** Compare dollars and distinct donor name/state pairs by league for Democratic and Republican committees. Which party received more money in each league? How do the women's leagues compare? A committee's party describes the recipient. Many committees have no party listed, and name/state pairs are only an estimate of the number of people. **Answer**
 
 ```{r}
 

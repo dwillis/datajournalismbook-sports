@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>25&nbsp; AI and Data Journalism – Data Journalism with R and the Tidyverse</title>
+<title>26&nbsp; AI and Data Journalism – Data Journalism with R and the Tidyverse</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -120,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ai_and_llms.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ai_and_llms.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -273,32 +273,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./geographic-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Geographic data basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
   <a href="./rvest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./textanalysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basicstats.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ai_and_llms.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./writingwithdata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
   </div>
 </li>
     </ul>
@@ -311,13 +317,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup"><span class="header-section-number">25.1</span> Setup</a></li>
-  <li><a href="#three-uses-of-ai-in-data-journalism" id="toc-three-uses-of-ai-in-data-journalism" class="nav-link" data-scroll-target="#three-uses-of-ai-in-data-journalism"><span class="header-section-number">25.2</span> Three Uses of AI in Data Journalism</a>
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup"><span class="header-section-number">26.1</span> Setup</a></li>
+  <li><a href="#three-uses-of-ai-in-data-journalism" id="toc-three-uses-of-ai-in-data-journalism" class="nav-link" data-scroll-target="#three-uses-of-ai-in-data-journalism"><span class="header-section-number">26.2</span> Three Uses of AI in Data Journalism</a>
   <ul class="collapse">
-  <li><a href="#turning-unstructured-information-into-data" id="toc-turning-unstructured-information-into-data" class="nav-link" data-scroll-target="#turning-unstructured-information-into-data"><span class="header-section-number">25.2.1</span> Turning Unstructured Information into Data</a></li>
-  <li><a href="#helping-with-code-debugging-and-explanation" id="toc-helping-with-code-debugging-and-explanation" class="nav-link" data-scroll-target="#helping-with-code-debugging-and-explanation"><span class="header-section-number">25.2.2</span> Helping with Code Debugging and Explanation</a></li>
-  <li><a href="#brainstorming-about-strategies-for-data-analysis-and-visualization" id="toc-brainstorming-about-strategies-for-data-analysis-and-visualization" class="nav-link" data-scroll-target="#brainstorming-about-strategies-for-data-analysis-and-visualization"><span class="header-section-number">25.2.3</span> Brainstorming about Strategies for Data Analysis and Visualization</a></li>
-  <li><a href="#cant-i-just-ask-it-to-do-data-analysis-for-me" id="toc-cant-i-just-ask-it-to-do-data-analysis-for-me" class="nav-link" data-scroll-target="#cant-i-just-ask-it-to-do-data-analysis-for-me"><span class="header-section-number">25.2.4</span> Can’t I just ask it to do data analysis for me?</a></li>
+  <li><a href="#turning-unstructured-information-into-data" id="toc-turning-unstructured-information-into-data" class="nav-link" data-scroll-target="#turning-unstructured-information-into-data"><span class="header-section-number">26.2.1</span> Turning Unstructured Information into Data</a></li>
+  <li><a href="#helping-with-code-debugging-and-explanation" id="toc-helping-with-code-debugging-and-explanation" class="nav-link" data-scroll-target="#helping-with-code-debugging-and-explanation"><span class="header-section-number">26.2.2</span> Helping with Code Debugging and Explanation</a></li>
+  <li><a href="#brainstorming-about-strategies-for-data-analysis-and-visualization" id="toc-brainstorming-about-strategies-for-data-analysis-and-visualization" class="nav-link" data-scroll-target="#brainstorming-about-strategies-for-data-analysis-and-visualization"><span class="header-section-number">26.2.3</span> Brainstorming about Strategies for Data Analysis and Visualization</a></li>
+  <li><a href="#cant-i-just-ask-it-to-do-data-analysis-for-me" id="toc-cant-i-just-ask-it-to-do-data-analysis-for-me" class="nav-link" data-scroll-target="#cant-i-just-ask-it-to-do-data-analysis-for-me"><span class="header-section-number">26.2.4</span> Can’t I just ask it to do data analysis for me?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -327,7 +333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></h1>
+<h1 class="title"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></h1>
 </div>
 
 
@@ -355,8 +361,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>But they are - mostly - very useful for people who write code and for those trying to work through complex problems. That’s you. At its core, what a large language model does is predict the next word in a phrase or sentence. They are probabilistic prediction machines based on a huge set of training data. This chapter goes through some tasks and examples using LLMs.</p>
-<section id="setup" class="level2" data-number="25.1">
-<h2 data-number="25.1" class="anchored" data-anchor-id="setup"><span class="header-section-number">25.1</span> Setup</h2>
+<section id="setup" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="setup"><span class="header-section-number">26.1</span> Setup</h2>
 <p>We’ll be using a service called Groq for the examples here. You should <a href="https://www.groq.com">sign up for a free account</a> and <a href="https://console.groq.com/docs/quickstart">create an API key</a>. Make sure you copy that key. We’ll also need to install an R package to handle the responses:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("devtools")</span></span>
@@ -391,8 +397,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>I guess you’re getting a lemur?</p>
 </section>
-<section id="three-uses-of-ai-in-data-journalism" class="level2" data-number="25.2">
-<h2 data-number="25.2" class="anchored" data-anchor-id="three-uses-of-ai-in-data-journalism"><span class="header-section-number">25.2</span> Three Uses of AI in Data Journalism</h2>
+<section id="three-uses-of-ai-in-data-journalism" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="three-uses-of-ai-in-data-journalism"><span class="header-section-number">26.2</span> Three Uses of AI in Data Journalism</h2>
 <p>There are at least three good uses of AI in data journalism:</p>
 <ul>
 <li>turning unstructured information into data</li>
@@ -400,8 +406,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>brainstorming about strategies for data analysis and visualization</li>
 </ul>
 <p>If you’ve tried to use a large language model to actually do data analysis, it <em>can</em> work, but often the results can be frustrating. Think of AI as a potentially useful assistant for the work you’re doing. If you have a clear idea of the question you want to ask or the direction you want to go, they can help. If you don’t have a clear idea or question, they probably will be less helpful. Let’s go over a quick example of each use.</p>
-<section id="turning-unstructured-information-into-data" class="level3" data-number="25.2.1">
-<h3 data-number="25.2.1" class="anchored" data-anchor-id="turning-unstructured-information-into-data"><span class="header-section-number">25.2.1</span> Turning Unstructured Information into Data</h3>
+<section id="turning-unstructured-information-into-data" class="level3" data-number="26.2.1">
+<h3 data-number="26.2.1" class="anchored" data-anchor-id="turning-unstructured-information-into-data"><span class="header-section-number">26.2.1</span> Turning Unstructured Information into Data</h3>
 <p>News organizations are sitting on a trove of valuable raw materials - the words, images, audio and video that they produce every day. We can (hopefully) search it, but search doesn’t always deliver meaning, let alone elevate patterns. For that, often it helps to turn that information into structured data. Athletic departments produce the same kind of raw material: every week, they post press releases about game results, awards and honors. Here’s one from the University of Maryland, announcing that a women’s basketball player was named the school’s athlete of the week.</p>
 <p>This release is a story, but it’s also data - or it should be. It has a player’s name, her class, her team’s record, her statistics and the team’s next game. What if we could extract those pieces of the text into, say, a CSV file? That’s something that LLMs are pretty good at. Let’s give it a shot using the full text of that release:</p>
 <div class="cell">
@@ -420,8 +426,8 @@ Nunu Agara,senior,women's basketball,7-1,13.0,12.0,10.1,6.6,No. 6 Connecticut,Ba
 </div>
 <p>A brief word about that “no yapping” bit; it’s a way to tell your friendly LLM to cut down on the chattiness in its response. What we care about is the data, not the narrative. And look at the results: without providing an example or explaining what an athlete of the week is, the LLM should do a solid job. But check it carefully: the release has two sets of averages – one for the week and one for the season – and that’s exactly the kind of thing an LLM can mix up. Now imagine if you could do this with hundreds or thousands of similar releases from every school in a conference. You’ve just built a database.</p>
 </section>
-<section id="helping-with-code-debugging-and-explanation" class="level3" data-number="25.2.2">
-<h3 data-number="25.2.2" class="anchored" data-anchor-id="helping-with-code-debugging-and-explanation"><span class="header-section-number">25.2.2</span> Helping with Code Debugging and Explanation</h3>
+<section id="helping-with-code-debugging-and-explanation" class="level3" data-number="26.2.2">
+<h3 data-number="26.2.2" class="anchored" data-anchor-id="helping-with-code-debugging-and-explanation"><span class="header-section-number">26.2.2</span> Helping with Code Debugging and Explanation</h3>
 <p>When you’re writing code and run into error messages, you should read them. But if they do not make sense to you, you can ask an LLM to do some translation, which is another great use case for AI. As with any debugging exercise, you should provide some context, things like “Using R and the tidyverse …” and describing what you’re trying to do, but you also can ask LLMs to explain an error message in a different way. Here’s an example:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>debug_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask_groq</span>(</span>
@@ -440,8 +446,8 @@ Update R to version 4.1.0 or newer.</code></pre>
 </div>
 <p>The trouble is that if you run that several times, it will give you slightly different answers. Not fact machines. But you should be able to try some of the suggested solutions and see if any of them work. An even better use could be to pass in working code that you’re not fully understanding and ask the LLM to explain it to you.</p>
 </section>
-<section id="brainstorming-about-strategies-for-data-analysis-and-visualization" class="level3" data-number="25.2.3">
-<h3 data-number="25.2.3" class="anchored" data-anchor-id="brainstorming-about-strategies-for-data-analysis-and-visualization"><span class="header-section-number">25.2.3</span> Brainstorming about Strategies for Data Analysis and Visualization</h3>
+<section id="brainstorming-about-strategies-for-data-analysis-and-visualization" class="level3" data-number="26.2.3">
+<h3 data-number="26.2.3" class="anchored" data-anchor-id="brainstorming-about-strategies-for-data-analysis-and-visualization"><span class="header-section-number">26.2.3</span> Brainstorming about Strategies for Data Analysis and Visualization</h3>
 <p>Let’s say that you have some data that you want to interview, but aren’t sure how to proceed. LLMs can provide some direction, but you may not want to follow their directions exactly. You shouldn’t accept their judgments uncritically; you’ll still need to think for yourself. Here’s an example of how that might go:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>idea_response <span class="ot">&lt;-</span> axolotr<span class="sc">::</span><span class="fu">ask_groq</span>(</span>
@@ -648,8 +654,8 @@ These analyses will help you identify actionable insights and patterns in the da
 </div>
 <p>Note that the column names may not match your data; the LLM is making predictions about your data, so you could provide the column names.</p>
 </section>
-<section id="cant-i-just-ask-it-to-do-data-analysis-for-me" class="level3" data-number="25.2.4">
-<h3 data-number="25.2.4" class="anchored" data-anchor-id="cant-i-just-ask-it-to-do-data-analysis-for-me"><span class="header-section-number">25.2.4</span> Can’t I just ask it to do data analysis for me?</h3>
+<section id="cant-i-just-ask-it-to-do-data-analysis-for-me" class="level3" data-number="26.2.4">
+<h3 data-number="26.2.4" class="anchored" data-anchor-id="cant-i-just-ask-it-to-do-data-analysis-for-me"><span class="header-section-number">26.2.4</span> Can’t I just ask it to do data analysis for me?</h3>
 <p>Well, you can try, but I’m not confident you’ll like the results. As <a href="https://pudding.cool/2024/07/ai/">this story from The Pudding</a> makes clear, the potential for using LLMs to not just assist with but perform data analysis is real. What will make the difference is how much context you can provide and how clear your ideas and questions are. You still have to do the work.</p>
 
 
@@ -1059,13 +1065,13 @@ These analyses will help you identify actionable insights and patterns in the da
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./basicstats.html" class="pagination-link" aria-label="Basic Stats: Linear Regression and The T-Test">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></span>
+      <a href="./basicstats.html" class="pagination-link" aria-label="Basic Stats: Correlation, Regression and T-Tests">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./writingwithdata.html" class="pagination-link" aria-label="Writing with numbers">
-        <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

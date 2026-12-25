@@ -106,7 +106,7 @@ md_players_county <- read_csv("data/md_players_choropleth.csv")
 
 In order to make a map, we need to tell Datawrapper that a certain column contains geographic information (besides the name of the county). The easiest way to do that for U.S. maps is to use something called a [FIPS Code](https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html). You should read about them so you understand what they are, and think of them as a unique identifier for some geographical entity like a state or county. Our `md_players_county` dataframe already has a FIPS code for each county.
 
-Right now, we have the number of players, but mapping that would mostly show us where people live: the biggest counties would be dark and the smallest would be light, no matter what. We need a rate.
+We're mapping roster hometowns, which can differ from where players attended high school or college. A zero means we couldn't assign any players to that county. More populous places tend to have more players, so let's compare rates per 10,000 residents.
 
 **Task** Run the code to create a new column called `players_per_10k` -- the number of players per 10,000 residents -- then write the dataframe back to the CSV file in the data folder. Why do we need a rate here instead of the number of players? **Answer**
 
@@ -149,7 +149,7 @@ That's better, but check out the tooltip by hovering over a county. It's not sup
 
 **Task** Click the "Customize tooltips" button so it expands down. Change `{{ fips }}` to `{{ county_name }}` and change the rate to `{{ FORMAT(players_per_10k, "0.00") }}` players per 10,000 residents. (Datawrapper turns column names into lowercase with underscores, so "County Name" becomes `county_name`.) Add `{{ players }}` too, so readers can see the raw number behind each rate. **Answer** Describe the changes from the previous map.
 
-**Task** Add a note that says players are counted by the hometown listed on their college roster, and that "Baltimore" hometowns were assigned to Baltimore City, so Baltimore County is undercounted. Then add an alternative description for screen readers — a simple sentence describing what your map shows. Experiment with the "Show labels" button, choosing the "by column" option for Type to display some or all of the county names.
+**Task** Add a note that says players are counted by the hometown listed on their college roster, and that "Baltimore" hometowns were assigned to Baltimore City, so Baltimore County may be undercounted. Then add an alternative description for screen readers — a simple sentence describing what your map shows. Experiment with the "Show labels" button, choosing the "by column" option for Type to display some or all of the county names.
 
 Ok, that looks better. Let's publish!
 

@@ -47,7 +47,7 @@ sf3
 
 Yes. That's more than 16,000 variables to choose from. I told you. Astonishing.
 
-So let's try to answer a question using the Census. What is the fastest growing state since 2000?
+So let's try to answer a question using the Census. Which state grew fastest from 2000 to 2010?
 
 To answer this, we need to pull the total population by state in each of the decennial census. Here's 2000.
 
@@ -68,7 +68,7 @@ Let's take a peek at 2010.
 p10
 ```
 
-As you can see, we have a GEOID, NAME, then variable and value. Variable and value are going to be the same. Because those are named the same thing, to merge them together, we need to rename them.
+As you can see, we have a GEOID, NAME, then variable and value. Both tables use the column names variable and value. Because those are named the same thing, to merge them together, we need to rename them.
 
 ```{r, eval=FALSE}
 p10 |> select(GEOID, NAME, value) |> rename(Population2010=value) -> p2010
@@ -90,7 +90,7 @@ alldata |> mutate(change = ((Population2010-Population2000)/Population2000)*100)
 
 And just like that: Nevada.
 
-You may be asking: hey, wasn't there a 2020 Census? Where's that data? The answer is that it's coming, slowly - the Census Bureau has a [schedule of releases](https://www.census.gov/programs-surveys/popest/about/schedule.html).
+We'll use the 2020 Census later in this chapter.
 
 ## The ACS
 
@@ -98,9 +98,9 @@ In 2010, the Census Bureau replaced SF3 with the American Community Survey. The 
 
 Here's an example using the 5-year ACS estimates:
 
-What is Maryland's richest county?
+Which Maryland county has the highest estimated median household income?
 
-We can measure this by median household income. That variable is `B19013_001`, so we can get that data like this (I'm narrowing it to the top 20 for simplicity):
+We can measure this by median household income. That variable is `B19013_001`, so we can get that data like this:
 
 ```{r}
 md <- get_acs(geography = "county",
@@ -108,13 +108,13 @@ md <- get_acs(geography = "county",
               state = "MD",
               year = 2024)
 
-md <- md |> arrange(desc(estimate)) |> top_n(20, estimate)
+md <- md |> arrange(desc(estimate))
 
 md
 
 ```
 
-Howard, Calvert, Montgomery, Anne Arundel, Charles. What do they all have in common? Lots of suburban flight from DC and Baltimore. But do the margins of error let us say one county is richer than the other. We can find this out visually using error bars. Don't worry much about the code here -- we'll cover that soon enough.
+Can we distinguish the top counties once we account for sampling error? The bars show 90% confidence intervals. We'll check specific comparisons below.
 
 ```{r}
 md |>
@@ -128,9 +128,32 @@ md |>
        x = "ACS estimate (bars represent margin of error)")
 ```
 
-As you can see, some of the error bars are quite wide. Some are narrow. But if the bars overlap, it means the difference between the two counties is within the margin of error, and the differences aren't statistically significant. So is the difference between Calvert and Montgomery significant? Nope. Is the difference between Howard and everyone else significant? Yes it is.
+Overlapping bars alone can't settle the question. For two independent estimates, compare the absolute gap to the square root of the sum of the squared margins of error. If the gap is larger, the difference is statistically significant at the ACS's 90% level for that pair. See the [Census Bureau's worked examples](https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020_ch07.pdf#page=4).
 
-Let's ask another question of the ACS -- has every Maryland county's median income recovered from the time of the global financial crisis to the current 5-year window?
+For example, the bars for Anne Arundel and St. Mary's overlap. The income gap is $5,465 and the combined margin is about $4,838. The difference clears that threshold.
+
+```{r county-comparisons}
+# Compare each county with the leader and compare the second and third.
+md |>
+  arrange(desc(estimate)) |>
+  mutate(
+    gap_from_first = first(estimate) - estimate,
+    moe_gap = sqrt(first(moe)^2 + moe^2),
+    differs_from_first = gap_from_first > moe_gap
+  ) |>
+  select(NAME, gap_from_first, moe_gap, differs_from_first) |>
+  slice(-1) |>
+  print(n = Inf)
+
+md |>
+  filter(NAME %in% c("Calvert County, Maryland", "Montgomery County, Maryland")) |>
+  summarize(gap = abs(diff(estimate)), moe_gap = sqrt(sum(moe^2)),
+            significant = gap > moe_gap)
+```
+
+These are individual comparisons. Testing many pairs increases the chance of a false positive. Calvert and Montgomery are too close to call. Howard's estimate exceeds each other county's in the pairwise comparisons.
+
+How did median household income change between the 2006–2010 and 2020–2024 five-year ACS periods after accounting for inflation?
 
 Let's re-label our first household income data.
 
@@ -150,23 +173,26 @@ md10 <- get_acs(geography = "county",
               year = 2010)
 ```
 
-What I'm going to do next is a lot, but each step is simple. I'm going to join the data together, so each county has one line of data. Then I'm going to rename some fields that repeat. Then I'm going to calculate the minimum and maximum value of the estimate using the margin of error. That'll help me later. After that, I'm going to calculate a percent change and sort it by that change.
+The ACS expresses each period's income in dollars from its final year. We'll use the [2010 index](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/accuracy/2019_2023AccuracyPUMS.pdf#page=24) of 319.8 and the [2024 index](https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html) of 462.5 from the all-items R-CPI-U-RS. Multiply both the earlier estimate and its margin of error by the same factor. Now both periods are in 2024 dollars.
 
 ```{r}
+to_2024 <- 462.5 / 319.8
+
 md10 |>
-  inner_join(md24, join_by(GEOID, NAME)) |>
-  rename(estimate2010=estimate.x, estimate2024=estimate.y) |>
-  mutate(min2010 = estimate2010-moe.x, max2010 = estimate2010+moe.x, min2024 = estimate2024-moe.y, max2024 = estimate2024+moe.y) |>
-  select(-variable.x, -variable.y, -moe.x, -moe.y) |>
-  mutate(change = ((estimate2024-estimate2010)/estimate2010)*100) |>
-  arrange(change)
+  inner_join(md24, join_by(GEOID), suffix = c("_10", "_24")) |>
+  mutate(
+    income_10 = estimate_10 * to_2024,
+    difference = estimate_24 - income_10,
+    change_pct = 100 * difference / income_10,
+    moe_gap = sqrt((moe_10 * to_2024)^2 + moe_24^2),
+    significant = abs(difference) > moe_gap
+  ) |>
+  select(NAME_24, income_10, estimate_24, change_pct, difference, moe_gap, significant) |>
+  arrange(change_pct) |>
+  print(n = Inf)
 ```
 
-So according to this, Somerset and Caroline counties had the smallest change between 2010 and 2024, while all other jurisdictions saw double-digit percentage increases.
-
-But did they?
-
-Look at the min and max values for both. Is the change statistically significant?
+Caroline County's median rose from $58,799 to $68,457 in the original figures. But the earlier median was about $85,000 in 2024 dollars. That's a drop of about 19.5% in purchasing power. The dollar gap also exceeds its combined margin of error. A story based on the unadjusted amounts would have gotten the direction wrong.
 
 The ACS data has lots of variables, just like the decennial Census does. To browse them, you can do this:
 
@@ -203,15 +229,16 @@ md_high_schools <- read_csv("data/md_high_schools.csv") |>
   mutate(zip = as.character(zip))
 ```
 
-The Census Bureau has Zip Code Tabulation Areas - they are mostly identical to what we know as zip codes, with some small differences. In most cases we can use them interchangeably. Let's get ZCTA household income data from the ACS using tidycensus for each zip code in `md_high_schools`. Run the following codeblock to retrieve household income data for all Maryland ZCTAs first, then join them to `md_high_schools` using the GEOID column. We'll also create min and max values and drop any rows where we don't have income estimates. What's one question we could ask of this data now that we have enrollment percentages and household income for the high school's zip code? What might make the answer harder to interpret?
+Census ZIP Code Tabulation Areas (ZCTAs) approximate postal ZIP codes. Some ZIPs have no matching ZCTA, and a school's mailing address may tell us little about where students live. Let's get ZCTA household income data from the ACS using tidycensus for each zip code in `md_high_schools`. Run the following codeblock to retrieve household income data for all Maryland ZCTAs first, then join them to `md_high_schools` using the GEOID column. We'll also create min and max values and drop any rows where we don't have income estimates. What's one question we could ask of this data now that we have enrollment percentages and household income for the high school's zip code? What might make the answer harder to interpret?
 
 ```{r}
 md_zipcodes <- get_acs(geography="zcta", variables = "B19013_001", state='MD', year=2019)
+anti_join(md_high_schools, md_zipcodes, join_by(zip == GEOID)) |> nrow()
 md_high_schools_with_acs <- md_high_schools |> left_join(md_zipcodes, by=c('zip'='GEOID'))
-md_high_schools_with_acs <- md_high_schools_with_acs |> mutate(min=(estimate-moe), max=(estimate+moe)) |> drop_na()
+md_high_schools_with_acs <- md_high_schools_with_acs |> mutate(min=(estimate-moe), max=(estimate+moe)) |> drop_na(estimate)
 ```
 
-Now let's look at the average household income for high schools that have 60% or more graduates immediately enrolling in college, and then look at those with less than 40%. What do you see here?
+Compare schools where at least 60% of graduates enrolled immediately with schools where 40% or fewer did. We're averaging the median household incomes of the schools' ZIP code areas, weighting each school equally. This can't tell us the incomes of the graduates' families.
 
 ```{r}
 md_high_schools_with_acs |>
@@ -225,7 +252,7 @@ md_high_schools_with_acs |>
 
 ## Joining Census Data with Player Data
 
-Now that we've learned how to work with Census API data, let's combine it with data about where college basketball players come from. Every women's college basketball roster lists each player's hometown. We've counted the 2025-26 players from the United States by home state and, after looking up each hometown's location, by home county. That will let us ask a question that a raw count can't answer: which places produce the most players *for their size*?
+Now that we've learned how to work with Census API data, let's combine it with data about where college basketball players come from. We're using hometowns where schools reported them and we could identify the location. We've counted the 2025-26 players from the United States by home state and, after looking up each hometown's location, by home county. That will let us ask a question that a raw count can't answer: which places produce the most players *for their size*?
 
 The key to joining these datasets is the FIPS code - a standardized geographic identifier used by the Census Bureau. State FIPS codes are 2 digits, and county FIPS codes are 5 digits (state + county).
 
@@ -298,7 +325,7 @@ Pennsylvania keeps more than 70 percent of its players. Maryland keeps fewer tha
 
 Now let's work with county-level data to explore Maryland counties specifically. We'll join ACS income and population data with the player counts to see if there's a relationship between median household income and how many players a county produces.
 
-Maryland counties produce far fewer players than states, so a per-100,000 rate would give us small fractions for the smaller counties. Kent County, for example, has about 19,000 people; a rate per 100,000 imagines a county five times its size. A per-10,000 rate is easier to grasp. And because some counties have no players at all, they won't be in the player data. To keep them in our results, we'll start with the Census data and use a `left_join()`, then replace the missing player counts with zero using `replace_na()`.
+We count players by the state or county of their listed hometown. Their high school and college might be in different places. Of 367 players with Maryland hometowns in the 2025–26 rosters, 366 could be assigned to a Maryland county. A county absent from the player file had **zero identified players**. Check that the keys match before filling those gaps with zero. A missing or ambiguous hometown can still hide a player. We'll start with all 24 Census jurisdictions and use a left join. A rate per 10,000 is one-tenth of a rate per 100,000. Either scale gives the same rankings.
 
 We'll also ask `get_acs()` for two variables at once and use `output = "wide"`, which gives each variable its own column. The estimate columns end in "E" and the margins of error end in "M".
 
@@ -318,6 +345,9 @@ md_players <- players_county |>
   mutate(fips = as.character(fips))
 
 # Join the data
+# All player county codes should exist in the Census table.
+anti_join(md_players, md_county_acs, join_by(fips == GEOID)) |> nrow()
+
 md_combined <- md_county_acs |>
   left_join(md_players, join_by(GEOID == fips)) |>
   mutate(
@@ -343,7 +373,7 @@ md_combined |>
   arrange(desc(players_per_10k))
 ```
 
-Charles County and Baltimore City produce the most players per capita, and they have very different incomes. Four counties produced no players at all. There's no obvious pattern here, and with counts this small, one or two players can move a county up or down the list.
+Charles County and Baltimore City have the highest rates of identified players, and they have very different incomes. Four counties have no identified players. There's no obvious pattern here, and with counts this small, one or two players can move a county up or down the list.
 
 There's also a data problem to think about. Baltimore County has more than 850,000 people but only 16 players. Many players from the suburbs around Baltimore list their hometown as just "Baltimore," and when we looked up those locations, they landed in Baltimore City. A county-level analysis is only as good as the hometown information behind it.
 

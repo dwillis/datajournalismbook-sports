@@ -59,7 +59,7 @@ What do you think the story here is? Which teams stand out as outliers? Put the 
 
 **Q3.** You want to understand where women's college basketball players come from across the entire United States at the county level. To do that, you'll make a choropleth map in Datawrapper. You will need to:
 
--   Load the `county_players_choropleth.csv` file, which has the number of 2025-26 players (all divisions) from each county, based on their hometowns, and each county's population. Create a column that calculates the number of players per 100,000 residents. Also create a column that converts the FIPS code to a zero-padded 5-character string (e.g. `1001` becomes `"01001"`) — Datawrapper needs this format to match counties. Hint: `str_pad()` can zero-pad a numeric column to a fixed width; you should Google it.
+-   Load the `county_players_choropleth.csv` file, which pairs 2023 five-year ACS population estimates with 2025–26 players (all divisions) assigned to counties by roster hometown. A zero means no hometown matches. An unmatched map area can also mean a problem with the geographic identifier. Create a column that calculates the number of players per 100,000 residents. Also create a column that converts the FIPS code to a zero-padded 5-character string (e.g. `1001` becomes `"01001"`) — Datawrapper needs this format to match counties. Hint: `str_pad()` can zero-pad a numeric column to a fixed width; you should Google it.
 -   Export that dataframe to a CSV file using `write_csv`.
 -   In Datawrapper, create a new map. Search for "USA >> Counties (2022)" as the base map.
 -   Upload the CSV file.

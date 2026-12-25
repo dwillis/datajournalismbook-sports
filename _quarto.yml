@@ -2,7 +2,6 @@ project:
   type: book
   render:
     - "*.qmd"
-    - "!geographic-basics.qmd"
     - "!labs/"
     - "!pre_labs/"
     - "!data/"
@@ -36,6 +35,7 @@ book:
     - census.qmd
     - visualizing-for-reporting.qmd
     - visualizing-for-publication.qmd
+    - geographic-basics.qmd
     - rvest.qmd
     - textanalysis.qmd
     - basicstats.qmd

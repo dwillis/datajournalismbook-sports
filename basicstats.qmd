@@ -1,12 +1,12 @@
-# Basic Stats: Linear Regression and The T-Test
+# Basic Stats: Correlation, Regression and T-Tests
 
 Many stories that rely on data use basic descriptive statistics: journalists often are calculating rates, creating rankings and computing averages. That's often in service of finding patterns that could yield interesting stories, but there are useful ways to go beyond patterns and try to establish whether there is a relationship between two things and, if so, how strong that relationship is.
 
-Here's an example: a coach says that the modern women's game is won from beyond the arc -- teams that shoot more 3-pointers win more games -- and that taking care of the ball matters, too. How can we test whether those ideas - 3-point shooting, turnovers and winning - are related? How do we estimate how strong any relationship between them is? To do that, we'll use two slightly more advanced statistical analysis methods to look for patterns: linear regression, to examine relationships, and a t.test, to confirm the statistical validity of an average between two groups. So, let's do that here.
+A coach says that teams that shoot more often from beyond the arc win more games, and that taking care of the ball matters, too. We'll use correlations to measure the strength of each linear relationship, a regression line to put one of them in basketball terms and t-tests to compare group averages.
 
 We'll be using team-by-team data for every NCAA Division I women's basketball team in the 2025-26 season, calculated from the season statistics we've used throughout the book, plus whether each team plays in one of the four "power" conferences: the ACC, Big 12, Big Ten and SEC.
 
-First, let's load libraries. We're going to load janitor, the tidyverse and a new package, [corrr](https://corrr.tidymodels.org/), which will help us do linear regression a bit easier than base R.
+Let's load janitor, the tidyverse and [corrr](https://corrr.tidymodels.org/) for calculating correlations.
 
 ```{r}
 #| output: false
@@ -33,7 +33,7 @@ team_data
 
 ```
 
-# Linear Regression
+## Correlation and linear regression
 
 Let's start with this question: did teams that committed fewer turnovers win more games? We can answer it by examining the relationship or correlation between two variables, turnovers_per_game and win_pct. How much do they move in tandem?
 
@@ -63,15 +63,7 @@ team_data |>
 
 This one is messier. There may be a slight upward slope in this blob of dots, but it's not nearly as apparent. Teams that take a lot of 3-pointers and teams that take very few are scattered from the top of the chart to the bottom. It seems less certain that there's a relationship between these two variables.
 
-We can be a bit more precise by calculating a statistic called the correlation coefficient, also called "r". r is a value between 1 and -1. An r of 1 indicates a strong positive correlation.
-
-An increase in air temperature and air conditioning use at home is strongly-positively correlated: the hotter it gets, the more we have to use air conditioning. If we were to plot those two variables, we might not get 1, but we'd get close to it.
-
-An r of -1 indicates a strong negative correlation. An increase in temperature and home heating use is strongly negatively correlated: the hotter it gets, the less heat we use indoors. We might not hit -1, but we'd probably get close to it.
-
-A correlation of 0 indicates no relationship.
-
-All r values will fall somewhere on this scale, and how to interpret them isn't always straightforward. They're best used to give general guidance when exploring patterns.
+Pearson's correlation coefficient, or *r*, measures the direction and strength of a **linear** relationship. A perfect upward line gives us +1 and a perfect downward line gives us −1. A value near zero means there's little linear association. A U-shaped pattern can have a correlation of zero, so always look at the scatterplot.
 
 We can calculate r with a function from the corrr package called "correlate()". First, we remove the non-numeric values from our team_data (team, conference and power_conference), then we correlate.
 
@@ -86,7 +78,20 @@ The table this function produces generally confirms our interpretation of the tw
 
 The relationship between turnovers and winning is much stronger, and negative: -0.62. The more turnovers a team commits, the lower its winning percentage tends to be. Assists are about as strongly related to winning, in a positive direction, at 0.64. And look at the relationship between assists and turnovers, which is moderate and negative at -0.45: teams that share the ball well also tend to hold on to it.
 
-Is the turnover finding statistically valid? We can get a general sense of that by calculating the p-value of this correlation, a test of statistical significance. For that, we can use the cor.test function.
+How big is the difference? Let's fit the same straight line we drew on the first scatterplot. The outcome we want to describe goes to the left of the tilde in `lm()`.
+
+```{r turnover-model}
+turnover_model <- lm(win_pct ~ turnovers_per_game, data = team_data)
+coef(turnover_model)
+```
+
+The slope is about −0.054. Across these teams, one more turnover per game was associated with a winning percentage about **5.4 percentage points lower**. That's a comparison between teams. It doesn't tell a coach how many games her team would win by eliminating a turnover.
+
+## What does a p-value tell us?
+
+We've described the whole season. To generalize beyond it, we need assumptions. For example, Pearson's correlation test treats the teams as independent observations from a larger population with a bivariate normal distribution. Teams play each other and share opponents, so independence is questionable here. Treat these tests as illustrations.
+
+For this two-sided test, suppose the population correlation is zero. Under that assumption and the test's other assumptions, the p-value is the probability of seeing a correlation at least as far from zero as ours, in either direction. [The American Statistical Association explains why a p-value can't tell us the probability that chance caused a finding.](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf)
 
 ```{r}
 
@@ -94,7 +99,7 @@ cor.test(team_data$turnovers_per_game, team_data$win_pct)
 
 ```
 
-This output is quite a bit uglier, but for our purposes there are two key pieces of information from this chunk of unfamiliar words. First, it shows the correlation calculated above: r -0.6173881. Two, it shows the p-value, which is less than 2.2e-16 -- a number with 15 zeros after the decimal point. That's extremely low, as far as p-values go, which indicates that there's a very slim chance that our finding is a statistical aberration; that is, that it happened solely by chance.
+With *r* around −0.62, the p-value is below 2.2 × 10⁻¹⁶. A correlation this extreme would be very unusual under that model.
 
 Now let's test another one, the relationship between three_point_rate and win_pct.
 
@@ -104,15 +109,11 @@ cor.test(team_data$three_point_rate, team_data$win_pct)
 
 ```
 
-Again, it shows our r value of 0.07, which was weak. And the p-value here is a much larger 0.1824. That indicates a much greater chance of our finding being a statistical aberration, high enough that I wouldn't rely on its validity. In other words, this data doesn't support the coach's claim that shooting more 3-pointers wins more games -- at least not across all of Division I in one season.
+For the share of shots taken from three-point range, *r* is about 0.07 and *p* is 0.1824. We have little evidence of a linear association with winning this season. A different question, like how often those shots went in, might yield a different answer.
 
-p \< .05 is accepted in many scientific disciplines -- and by many data journalists -- as the cutoff for statistical significance. But there's heated debate about that level, and some academics question whether p-values should be relied on so heavily.
+A cutoff such as 0.05 can't tell us whether a difference matters to readers. Look at the size of the association and ask what else might explain it. For instance, weaker teams might face stronger opponents who both force turnovers and win games.
 
-And to be clear, a low p-value does not prove that we've found what we set out to find. There's nothing on this graph or in the regression model output that proves that turnovers alone cause teams to lose. It's entirely possible that there's some other variable -- or variables -- not considered here that explain this pattern. Better teams have better players, and better players both win more and turn the ball over less. Weaker teams also play stronger opponents who force more turnovers.
-
-All we know is that we've been able to explore the relationship between multiple variables, and the results can help us develop better questions or provide some context to the coach's claims. One of the best uses of techniques like regression and significance testing is to see just how much stock we should put into a claim or conclusion.
-
-# T-tests
+## T-tests
 
 Let's suppose we want to ask a related set of questions: do teams in the power conferences shoot more 3-pointers than everyone else? Do they commit fewer turnovers?
 
@@ -132,17 +133,15 @@ team_data |>
 
 ```
 
-Examining this, it appears that in all three categories there's a difference.
+The 68 power conference teams had a higher average winning percentage (.606 vs. .485). They took a slightly smaller share of their shots from three-point range and averaged fewer turnovers. How large were those differences?
 
-The average winning percentage was higher for power conference teams (.606 to .485), which makes sense: those 68 teams have the biggest budgets and recruit the best players, and they play many of their non-conference games against weaker opponents. Power conference teams took a slightly smaller share of their shots from 3-point range -- 33.1% to 34.2% -- and committed fewer turnovers, about 15.1 per game to 16.4. Should we report these as meaningful findings?
-
-A t-test can help us answer that question. It can tell us where there's a statistically significant difference between the means of two groups. Have we found a real difference, or have we chanced upon a statistical aberration? Let's see by calculating it for the 3-point rate.
+R's default two-sample Welch t-test compares means without requiring equal variances. It reports the difference in the order Other minus Power, a 95% confidence interval for that difference, and a test of the hypothesis that the population means are equal. The same concerns about independence apply here.
 
 ```{r}
 t.test(three_point_rate ~ power_conference, data = team_data)
 ```
 
-We see our two means, for Other and Power, the same as we calculated above. The t-value is approximately 1.5, and the p-value here is 0.1446, both of which should give us pause that we've found something meaningful. [More on t-tests here](https://conjointly.com/kb/statistical-student-t-test/)
+Other teams took about 34.2% of their shots from three-point range, compared with 33.1% for power conference teams. The difference is about 1.16 percentage points. The 95% interval runs from −0.41 to 2.73 points and includes zero (*p* = 0.1446). Even the direction of a difference beyond this season is uncertain.
 
 Let's try turnovers.
 
@@ -150,4 +149,4 @@ Let's try turnovers.
 t.test(turnovers_per_game ~ power_conference, data = team_data)
 ```
 
-This is more promising. T is much stronger -- about 5.6 -- and the p-value is a very low 0.0000001. Both of these should give us assurance that we've found something statistically meaningful. Again, this doesn't prove that playing in a power conference makes teams more careful with the ball, or that cutting turnovers would get a team into a power conference. It just suggests there's a pattern worth following up on.
+Other teams averaged about 1.34 more turnovers per game (16.43 vs. 15.09). The 95% interval runs from 0.87 to 1.82 turnovers and *p* is about 0.00000011. How much does a turnover a game matter? Before attributing the gap to conference membership, I'd check how many possessions each team had and who it played.

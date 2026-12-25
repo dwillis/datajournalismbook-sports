@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>24&nbsp; Basic Stats: Linear Regression and The T-Test – Data Journalism with R and the Tidyverse</title>
+<title>25&nbsp; Basic Stats: Correlation, Regression and T-Tests – Data Journalism with R and the Tidyverse</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -120,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basicstats.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basicstats.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -273,32 +273,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./geographic-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Geographic data basics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
   <a href="./rvest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Scraping data with Rvest</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./textanalysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basicstats.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ai_and_llms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./writingwithdata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Writing with numbers</span></span></a>
   </div>
 </li>
     </ul>
@@ -311,8 +317,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#linear-regression" id="toc-linear-regression" class="nav-link active" data-scroll-target="#linear-regression"><span class="header-section-number">25</span> Linear Regression</a></li>
-  <li><a href="#t-tests" id="toc-t-tests" class="nav-link" data-scroll-target="#t-tests"><span class="header-section-number">26</span> T-tests</a></li>
+  <li><a href="#correlation-and-linear-regression" id="toc-correlation-and-linear-regression" class="nav-link active" data-scroll-target="#correlation-and-linear-regression"><span class="header-section-number">25.1</span> Correlation and linear regression</a></li>
+  <li><a href="#what-does-a-p-value-tell-us" id="toc-what-does-a-p-value-tell-us" class="nav-link" data-scroll-target="#what-does-a-p-value-tell-us"><span class="header-section-number">25.2</span> What does a p-value tell us?</a></li>
+  <li><a href="#t-tests" id="toc-t-tests" class="nav-link" data-scroll-target="#t-tests"><span class="header-section-number">25.3</span> T-tests</a></li>
   </ul>
 </nav>
     </div>
@@ -321,7 +328,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Basic Stats: Linear Regression and The T-Test</span></h1>
+<h1 class="title"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Basic Stats: Correlation, Regression and T-Tests</span></h1>
 </div>
 
 
@@ -339,9 +346,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Many stories that rely on data use basic descriptive statistics: journalists often are calculating rates, creating rankings and computing averages. That’s often in service of finding patterns that could yield interesting stories, but there are useful ways to go beyond patterns and try to establish whether there is a relationship between two things and, if so, how strong that relationship is.</p>
-<p>Here’s an example: a coach says that the modern women’s game is won from beyond the arc – teams that shoot more 3-pointers win more games – and that taking care of the ball matters, too. How can we test whether those ideas - 3-point shooting, turnovers and winning - are related? How do we estimate how strong any relationship between them is? To do that, we’ll use two slightly more advanced statistical analysis methods to look for patterns: linear regression, to examine relationships, and a t.test, to confirm the statistical validity of an average between two groups. So, let’s do that here.</p>
+<p>A coach says that teams that shoot more often from beyond the arc win more games, and that taking care of the ball matters, too. We’ll use correlations to measure the strength of each linear relationship, a regression line to put one of them in basketball terms and t-tests to compare group averages.</p>
 <p>We’ll be using team-by-team data for every NCAA Division I women’s basketball team in the 2025-26 season, calculated from the season statistics we’ve used throughout the book, plus whether each team plays in one of the four “power” conferences: the ACC, Big 12, Big Ten and SEC.</p>
-<p>First, let’s load libraries. We’re going to load janitor, the tidyverse and a new package, <a href="https://corrr.tidymodels.org/">corrr</a>, which will help us do linear regression a bit easier than base R.</p>
+<p>Let’s load janitor, the tidyverse and <a href="https://corrr.tidymodels.org/">corrr</a> for calculating correlations.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
@@ -388,8 +395,8 @@ dbl (4): win_pct, three_point_rate, turnovers_per_game, assists_per_game
 # ℹ 1 more variable: power_conference &lt;chr&gt;</code></pre>
 </div>
 </div>
-<section id="linear-regression" class="level1" data-number="25">
-<h1 data-number="25"><span class="header-section-number">25</span> Linear Regression</h1>
+<section id="correlation-and-linear-regression" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="correlation-and-linear-regression"><span class="header-section-number">25.1</span> Correlation and linear regression</h2>
 <p>Let’s start with this question: did teams that committed fewer turnovers win more games? We can answer it by examining the relationship or correlation between two variables, turnovers_per_game and win_pct. How much do they move in tandem?</p>
 <p>Let’s start by plotting them to get a sense of the pattern.</p>
 <div class="cell">
@@ -427,11 +434,7 @@ dbl (4): win_pct, three_point_rate, turnovers_per_game, assists_per_game
 </div>
 </div>
 <p>This one is messier. There may be a slight upward slope in this blob of dots, but it’s not nearly as apparent. Teams that take a lot of 3-pointers and teams that take very few are scattered from the top of the chart to the bottom. It seems less certain that there’s a relationship between these two variables.</p>
-<p>We can be a bit more precise by calculating a statistic called the correlation coefficient, also called “r”. r is a value between 1 and -1. An r of 1 indicates a strong positive correlation.</p>
-<p>An increase in air temperature and air conditioning use at home is strongly-positively correlated: the hotter it gets, the more we have to use air conditioning. If we were to plot those two variables, we might not get 1, but we’d get close to it.</p>
-<p>An r of -1 indicates a strong negative correlation. An increase in temperature and home heating use is strongly negatively correlated: the hotter it gets, the less heat we use indoors. We might not hit -1, but we’d probably get close to it.</p>
-<p>A correlation of 0 indicates no relationship.</p>
-<p>All r values will fall somewhere on this scale, and how to interpret them isn’t always straightforward. They’re best used to give general guidance when exploring patterns.</p>
+<p>Pearson’s correlation coefficient, or <em>r</em>, measures the direction and strength of a <strong>linear</strong> relationship. A perfect upward line gives us +1 and a perfect downward line gives us −1. A value near zero means there’s little linear association. A U-shaped pattern can have a correlation of zero, so always look at the scatterplot.</p>
 <p>We can calculate r with a function from the corrr package called “correlate()”. First, we remove the non-numeric values from our team_data (team, conference and power_conference), then we correlate.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>team_data <span class="sc">|&gt;</span></span>
@@ -454,9 +457,23 @@ dbl (4): win_pct, three_point_rate, turnovers_per_game, assists_per_game
 </div>
 <p>The table this function produces generally confirms our interpretation of the two graphs above. The relationship between a team’s win_pct and its three_point_rate is barely positive at 0.07 (on a scale of -1 to 1), which is close to no relationship at all. That’s why the second graphic above was messier than the first.</p>
 <p>The relationship between turnovers and winning is much stronger, and negative: -0.62. The more turnovers a team commits, the lower its winning percentage tends to be. Assists are about as strongly related to winning, in a positive direction, at 0.64. And look at the relationship between assists and turnovers, which is moderate and negative at -0.45: teams that share the ball well also tend to hold on to it.</p>
-<p>Is the turnover finding statistically valid? We can get a general sense of that by calculating the p-value of this correlation, a test of statistical significance. For that, we can use the cor.test function.</p>
+<p>How big is the difference? Let’s fit the same straight line we drew on the first scatterplot. The outcome we want to describe goes to the left of the tilde in <code>lm()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(team_data<span class="sc">$</span>turnovers_per_game, team_data<span class="sc">$</span>win_pct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>turnover_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(win_pct <span class="sc">~</span> turnovers_per_game, <span class="at">data =</span> team_data)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(turnover_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       (Intercept) turnovers_per_game
+        1.37976780        -0.05387408 </code></pre>
+</div>
+</div>
+<p>The slope is about −0.054. Across these teams, one more turnover per game was associated with a winning percentage about <strong>5.4 percentage points lower</strong>. That’s a comparison between teams. It doesn’t tell a coach how many games her team would win by eliminating a turnover.</p>
+</section>
+<section id="what-does-a-p-value-tell-us" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="what-does-a-p-value-tell-us"><span class="header-section-number">25.2</span> What does a p-value tell us?</h2>
+<p>We’ve described the whole season. To generalize beyond it, we need assumptions. For example, Pearson’s correlation test treats the teams as independent observations from a larger population with a bivariate normal distribution. Teams play each other and share opponents, so independence is questionable here. Treat these tests as illustrations.</p>
+<p>For this two-sided test, suppose the population correlation is zero. Under that assumption and the test’s other assumptions, the p-value is the probability of seeing a correlation at least as far from zero as ours, in either direction. <a href="https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf">The American Statistical Association explains why a p-value can’t tell us the probability that chance caused a finding.</a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(team_data<span class="sc">$</span>turnovers_per_game, team_data<span class="sc">$</span>win_pct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Pearson's product-moment correlation
@@ -471,10 +488,10 @@ sample estimates:
 -0.6173881 </code></pre>
 </div>
 </div>
-<p>This output is quite a bit uglier, but for our purposes there are two key pieces of information from this chunk of unfamiliar words. First, it shows the correlation calculated above: r -0.6173881. Two, it shows the p-value, which is less than 2.2e-16 – a number with 15 zeros after the decimal point. That’s extremely low, as far as p-values go, which indicates that there’s a very slim chance that our finding is a statistical aberration; that is, that it happened solely by chance.</p>
+<p>With <em>r</em> around −0.62, the p-value is below 2.2 × 10⁻¹⁶. A correlation this extreme would be very unusual under that model.</p>
 <p>Now let’s test another one, the relationship between three_point_rate and win_pct.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(team_data<span class="sc">$</span>three_point_rate, team_data<span class="sc">$</span>win_pct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(team_data<span class="sc">$</span>three_point_rate, team_data<span class="sc">$</span>win_pct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Pearson's product-moment correlation
@@ -489,25 +506,23 @@ sample estimates:
 0.07013825 </code></pre>
 </div>
 </div>
-<p>Again, it shows our r value of 0.07, which was weak. And the p-value here is a much larger 0.1824. That indicates a much greater chance of our finding being a statistical aberration, high enough that I wouldn’t rely on its validity. In other words, this data doesn’t support the coach’s claim that shooting more 3-pointers wins more games – at least not across all of Division I in one season.</p>
-<p>p &lt; .05 is accepted in many scientific disciplines – and by many data journalists – as the cutoff for statistical significance. But there’s heated debate about that level, and some academics question whether p-values should be relied on so heavily.</p>
-<p>And to be clear, a low p-value does not prove that we’ve found what we set out to find. There’s nothing on this graph or in the regression model output that proves that turnovers alone cause teams to lose. It’s entirely possible that there’s some other variable – or variables – not considered here that explain this pattern. Better teams have better players, and better players both win more and turn the ball over less. Weaker teams also play stronger opponents who force more turnovers.</p>
-<p>All we know is that we’ve been able to explore the relationship between multiple variables, and the results can help us develop better questions or provide some context to the coach’s claims. One of the best uses of techniques like regression and significance testing is to see just how much stock we should put into a claim or conclusion.</p>
+<p>For the share of shots taken from three-point range, <em>r</em> is about 0.07 and <em>p</em> is 0.1824. We have little evidence of a linear association with winning this season. A different question, like how often those shots went in, might yield a different answer.</p>
+<p>A cutoff such as 0.05 can’t tell us whether a difference matters to readers. Look at the size of the association and ask what else might explain it. For instance, weaker teams might face stronger opponents who both force turnovers and win games.</p>
 </section>
-<section id="t-tests" class="level1" data-number="26">
-<h1 data-number="26"><span class="header-section-number">26</span> T-tests</h1>
+<section id="t-tests" class="level2" data-number="25.3">
+<h2 data-number="25.3" class="anchored" data-anchor-id="t-tests"><span class="header-section-number">25.3</span> T-tests</h2>
 <p>Let’s suppose we want to ask a related set of questions: do teams in the power conferences shoot more 3-pointers than everyone else? Do they commit fewer turnovers?</p>
 <p>We can do this because, in our data, we have a column with two possible categorical values, Power or Other, for each team.</p>
 <p>We could just calculate the averages like we’re used to doing.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>team_data <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(power_conference) <span class="sc">|&gt;</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">teams =</span> <span class="fu">n</span>(),</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_win_pct =</span> <span class="fu">mean</span>(win_pct),</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_three_point_rate =</span> <span class="fu">mean</span>(three_point_rate),</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_turnovers =</span> <span class="fu">mean</span>(turnovers_per_game)</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>team_data <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(power_conference) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">teams =</span> <span class="fu">n</span>(),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_win_pct =</span> <span class="fu">mean</span>(win_pct),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_three_point_rate =</span> <span class="fu">mean</span>(three_point_rate),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_turnovers =</span> <span class="fu">mean</span>(turnovers_per_game)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   power_conference teams mean_win_pct mean_three_point_rate mean_turnovers
@@ -516,11 +531,10 @@ sample estimates:
 2 Power               68        0.606                  33.1           15.1</code></pre>
 </div>
 </div>
-<p>Examining this, it appears that in all three categories there’s a difference.</p>
-<p>The average winning percentage was higher for power conference teams (.606 to .485), which makes sense: those 68 teams have the biggest budgets and recruit the best players, and they play many of their non-conference games against weaker opponents. Power conference teams took a slightly smaller share of their shots from 3-point range – 33.1% to 34.2% – and committed fewer turnovers, about 15.1 per game to 16.4. Should we report these as meaningful findings?</p>
-<p>A t-test can help us answer that question. It can tell us where there’s a statistically significant difference between the means of two groups. Have we found a real difference, or have we chanced upon a statistical aberration? Let’s see by calculating it for the 3-point rate.</p>
+<p>The 68 power conference teams had a higher average winning percentage (.606 vs.&nbsp;.485). They took a slightly smaller share of their shots from three-point range and averaged fewer turnovers. How large were those differences?</p>
+<p>R’s default two-sample Welch t-test compares means without requiring equal variances. It reports the difference in the order Other minus Power, a 95% confidence interval for that difference, and a test of the hypothesis that the population means are equal. The same concerns about independence apply here.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(three_point_rate <span class="sc">~</span> power_conference, <span class="at">data =</span> team_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(three_point_rate <span class="sc">~</span> power_conference, <span class="at">data =</span> team_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -535,10 +549,10 @@ mean in group Other mean in group Power
            34.21458            33.05294 </code></pre>
 </div>
 </div>
-<p>We see our two means, for Other and Power, the same as we calculated above. The t-value is approximately 1.5, and the p-value here is 0.1446, both of which should give us pause that we’ve found something meaningful. <a href="https://conjointly.com/kb/statistical-student-t-test/">More on t-tests here</a></p>
+<p>Other teams took about 34.2% of their shots from three-point range, compared with 33.1% for power conference teams. The difference is about 1.16 percentage points. The 95% interval runs from −0.41 to 2.73 points and includes zero (<em>p</em> = 0.1446). Even the direction of a difference beyond this season is uncertain.</p>
 <p>Let’s try turnovers.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(turnovers_per_game <span class="sc">~</span> power_conference, <span class="at">data =</span> team_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(turnovers_per_game <span class="sc">~</span> power_conference, <span class="at">data =</span> team_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -553,7 +567,7 @@ mean in group Other mean in group Power
            16.43356            15.09118 </code></pre>
 </div>
 </div>
-<p>This is more promising. T is much stronger – about 5.6 – and the p-value is a very low 0.0000001. Both of these should give us assurance that we’ve found something statistically meaningful. Again, this doesn’t prove that playing in a power conference makes teams more careful with the ball, or that cutting turnovers would get a team into a power conference. It just suggests there’s a pattern worth following up on.</p>
+<p>Other teams averaged about 1.34 more turnovers per game (16.43 vs.&nbsp;15.09). The 95% interval runs from 0.87 to 1.82 turnovers and <em>p</em> is about 0.00000011. How much does a turnover a game matter? Before attributing the gap to conference membership, I’d check how many possessions each team had and who it played.</p>
 
 
 </section>
@@ -962,12 +976,12 @@ mean in group Other mean in group Power
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./textanalysis.html" class="pagination-link" aria-label="An intro to text analysis">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">An intro to text analysis</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./ai_and_llms.html" class="pagination-link" aria-label="AI and Data Journalism">
-        <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI and Data Journalism</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -15,7 +15,7 @@ knitr::opts_chunk$set(echo = TRUE)
 2.  Show students how to download and install Open Refine and confirm install before they leave class.
 3.  Stress that clustering proposes changes; a person decides. "Lake Forest HS" and "Forest Lake HS" are different schools.
 
-## Chapter 22
+## Chapter 16 — OpenRefine
 
 ### Task 1: Install refinr package
 

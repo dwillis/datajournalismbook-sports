@@ -29,7 +29,7 @@ The chapter order is set in [`_quarto.yml`](_quarto.yml).
 
 | Path | What's there |
 |---|---|
-| `*.qmd` | Book chapters. Only the files listed under `chapters:` in `_quarto.yml` are rendered. `geographic-basics.qmd` is an unrendered draft for the GIS unit. |
+| `*.qmd` | Book chapters. Only the files listed under `chapters:` in `_quarto.yml` are rendered. The GIS unit uses `geographic-basics.qmd`. |
 | `pre_labs/pre_lab_NN/` | Guided walkthroughs students do before class: an `.Rmd`, its data and images, and `pre_lab_NN.zip` for students to download |
 | `labs/lab_NN/` | Graded assignments, set up the same way as the pre-labs |
 | `data/` | Data files the chapters read. [`data/sports_data.md`](data/sports_data.md) documents each file: where it came from, how it was built, known problems, and which chapters use it |
